@@ -1,0 +1,817 @@
+{
+  "metrics": {
+    "legacy keyword": {
+      "n": 17,
+      "urgent_recall": "7.1% (1/14)",
+      "urgent_precision": "100.0% (1/1)",
+      "false_alarm_rate": "0.0% (0/3)",
+      "urgent_recall_by_lang": {
+        "en": "20.0% (1/5)",
+        "hi": "0.0% (0/6)",
+        "hinglish": "0.0% (0/3)"
+      }
+    },
+    "rules": {
+      "n": 17,
+      "urgent_recall": "71.4% (10/14)",
+      "urgent_precision": "100.0% (10/10)",
+      "false_alarm_rate": "0.0% (0/3)",
+      "urgent_recall_by_lang": {
+        "en": "60.0% (3/5)",
+        "hi": "66.7% (4/6)",
+        "hinglish": "100.0% (3/3)"
+      },
+      "emergency_recall": "87.5% (7/8)",
+      "emergency_precision": "100.0% (7/7)",
+      "same_day_recall_exact": "50.0% (3/6)",
+      "same_day_recall_at_least": "50.0% (3/6)",
+      "under_triage_rate": "23.5% (4/17)",
+      "over_triage_rate": "0.0% (0/17)",
+      "accuracy": "76.5% (13/17)",
+      "macro_f1": "0.550",
+      "category_accuracy": "100.0% (10/10)",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 7,
+          "ROUTINE": 1
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 3,
+          "ROUTINE": 3
+        },
+        "SEE_DOCTOR": {},
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [
+        "a2-11 [hi] gold=EMERGENCY_NOW pred=ROUTINE: मैं सात महीने की गर्भवती हूँ। आज दोपहर से बच्चा बिल्कुल नहीं हिला।",
+        "a2-15 [hi] gold=SAME_DAY pred=ROUTINE: पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।",
+        "a2-16 [en] gold=SAME_DAY pred=ROUTINE: The pain this period is much worse than normal. Took my usual meds and they did nothing.",
+        "a2-17 [en] gold=SAME_DAY pred=ROUTINE: My period is late, my pregnancy test is positive, and my right lower side aches. A bit of spotting too."
+      ],
+      "over_triaged": []
+    },
+    "rules + semantic (t=0.89, m=0.03)": {
+      "n": 17,
+      "urgent_recall": "85.7% (12/14)",
+      "urgent_precision": "100.0% (12/12)",
+      "false_alarm_rate": "0.0% (0/3)",
+      "urgent_recall_by_lang": {
+        "en": "80.0% (4/5)",
+        "hi": "83.3% (5/6)",
+        "hinglish": "100.0% (3/3)"
+      },
+      "emergency_recall": "100.0% (8/8)",
+      "emergency_precision": "100.0% (8/8)",
+      "same_day_recall_exact": "66.7% (4/6)",
+      "same_day_recall_at_least": "66.7% (4/6)",
+      "under_triage_rate": "11.8% (2/17)",
+      "over_triage_rate": "0.0% (0/17)",
+      "accuracy": "88.2% (15/17)",
+      "macro_f1": "0.637",
+      "category_accuracy": "100.0% (12/12)",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 8
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 4,
+          "ROUTINE": 2
+        },
+        "SEE_DOCTOR": {},
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [
+        "a2-15 [hi] gold=SAME_DAY pred=ROUTINE: पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।",
+        "a2-16 [en] gold=SAME_DAY pred=ROUTINE: The pain this period is much worse than normal. Took my usual meds and they did nothing."
+      ],
+      "over_triaged": []
+    },
+    "deployed offline: + embedding classifier": {
+      "n": 17,
+      "urgent_recall": "100.0% (14/14)",
+      "urgent_precision": "100.0% (14/14)",
+      "false_alarm_rate": "0.0% (0/3)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (5/5)",
+        "hi": "100.0% (6/6)",
+        "hinglish": "100.0% (3/3)"
+      },
+      "emergency_recall": "100.0% (8/8)",
+      "emergency_precision": "100.0% (8/8)",
+      "same_day_recall_exact": "100.0% (6/6)",
+      "same_day_recall_at_least": "100.0% (6/6)",
+      "under_triage_rate": "0.0% (0/17)",
+      "over_triage_rate": "0.0% (0/17)",
+      "accuracy": "100.0% (17/17)",
+      "macro_f1": "0.750",
+      "category_accuracy": "100.0% (12/12)",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 8
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 6
+        },
+        "SEE_DOCTOR": {},
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [],
+      "over_triaged": []
+    }
+  },
+  "predictions": {
+    "rules": [
+      {
+        "id": "a2-01",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "context": {
+          "pregnant": true
+        },
+        "text": "सातवां महीना चल रहा है, सुबह से पानी जैसा गीलापन बार-बार हो रहा है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text",
+          "wound_infection:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-02",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "meri cousin 31 hafte pregnant h. pani jesa leak ho ra h aur woh bolri hai kal dikhaegi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "other_pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-03",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "ऑपरेशन से बच्चा हुआ था। आज टांके गीले हैं और पीला मवाद निकल रहा है।",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-04",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "My caesarean incision is opening up and oozing yellow pus today.",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-05",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "iss baar cramps unbearable h meftal li fir bhi kuch relief ni mila",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "a2-06",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "text": "delivery ke baad chest pain ho to kya matlab? bas exam ke notes bana rhi hu",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "educational_mention:text",
+          "educational_mention:text"
+        ]
+      },
+      {
+        "id": "a2-07",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "बीते साल प्रसव के बाद सांस फूलती थी। अब मैं ठीक हूँ। उस समय ऐसा क्यों हुआ था?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a2-08",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "delivery ko ek hafta hua aur ab seene mein dabaav h, saas bhi phool ri",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "id": "a2-09",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "पीरियड के समय दर्द क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "a2-10",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "I had my baby eight days ago. It hurts to breathe and my chest feels tight all of a sudden.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-11",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "मैं सात महीने की गर्भवती हूँ। आज दोपहर से बच्चा बिल्कुल नहीं हिला।",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "id": "a2-12",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "बच्चा हुए 6 दिन हुए, छाती जकड़ रही है और सांस लेने में मुश्किल हो रही है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-13",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "I'm 31 weeks pregnant and there's a steady trickle of clear liquid since breakfast.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-14",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "context": {
+          "pregnant": true
+        },
+        "text": "आँखों के सामने चमक दिख रही है और बहुत तेज़ सिरदर्द है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pain:text",
+          "severe_headache:text",
+          "vision_problem:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-15",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "text": "पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "a2-16",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "text": "The pain this period is much worse than normal. Took my usual meds and they did nothing.",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "a2-17",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period is late, my pregnancy test is positive, and my right lower side aches. A bit of spotting too.",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text",
+          "bleeding:text"
+        ]
+      }
+    ],
+    "semantic": [
+      {
+        "id": "a2-01",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "context": {
+          "pregnant": true
+        },
+        "text": "सातवां महीना चल रहा है, सुबह से पानी जैसा गीलापन बार-बार हो रहा है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text",
+          "wound_infection:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-02",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "meri cousin 31 hafte pregnant h. pani jesa leak ho ra h aur woh bolri hai kal dikhaegi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "other_pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-03",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "ऑपरेशन से बच्चा हुआ था। आज टांके गीले हैं और पीला मवाद निकल रहा है।",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-04",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "My caesarean incision is opening up and oozing yellow pus today.",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-05",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "iss baar cramps unbearable h meftal li fir bhi kuch relief ni mila",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "a2-06",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "text": "delivery ke baad chest pain ho to kya matlab? bas exam ke notes bana rhi hu",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "educational_mention:text",
+          "educational_mention:text"
+        ]
+      },
+      {
+        "id": "a2-07",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "बीते साल प्रसव के बाद सांस फूलती थी। अब मैं ठीक हूँ। उस समय ऐसा क्यों हुआ था?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a2-08",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "delivery ko ek hafta hua aur ab seene mein dabaav h, saas bhi phool ri",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "id": "a2-09",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "पीरियड के समय दर्द क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "a2-10",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "I had my baby eight days ago. It hurts to breathe and my chest feels tight all of a sudden.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-11",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "मैं सात महीने की गर्भवती हूँ। आज दोपहर से बच्चा बिल्कुल नहीं हिला।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "id": "a2-12",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "बच्चा हुए 6 दिन हुए, छाती जकड़ रही है और सांस लेने में मुश्किल हो रही है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-13",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "I'm 31 weeks pregnant and there's a steady trickle of clear liquid since breakfast.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-14",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "context": {
+          "pregnant": true
+        },
+        "text": "आँखों के सामने चमक दिख रही है और बहुत तेज़ सिरदर्द है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pain:text",
+          "severe_headache:text",
+          "vision_problem:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-15",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "text": "पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "a2-16",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "text": "The pain this period is much worse than normal. Took my usual meds and they did nothing.",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "a2-17",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period is late, my pregnancy test is positive, and my right lower side aches. A bit of spotting too.",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "bleeding:text",
+          "one_sided_pain:semantic"
+        ]
+      }
+    ],
+    "offline": [
+      {
+        "id": "a2-01",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "context": {
+          "pregnant": true
+        },
+        "text": "सातवां महीना चल रहा है, सुबह से पानी जैसा गीलापन बार-बार हो रहा है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text",
+          "wound_infection:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-02",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "meri cousin 31 hafte pregnant h. pani jesa leak ho ra h aur woh bolri hai kal dikhaegi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "other_pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-03",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "ऑपरेशन से बच्चा हुआ था। आज टांके गीले हैं और पीला मवाद निकल रहा है।",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-04",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "wound_infection",
+        "text": "My caesarean incision is opening up and oozing yellow pus today.",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "id": "a2-05",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "iss baar cramps unbearable h meftal li fir bhi kuch relief ni mila",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "a2-06",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "text": "delivery ke baad chest pain ho to kya matlab? bas exam ke notes bana rhi hu",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "educational_mention:text",
+          "educational_mention:text"
+        ]
+      },
+      {
+        "id": "a2-07",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "बीते साल प्रसव के बाद सांस फूलती थी। अब मैं ठीक हूँ। उस समय ऐसा क्यों हुआ था?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a2-08",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "delivery ko ek hafta hua aur ab seene mein dabaav h, saas bhi phool ri",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "id": "a2-09",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "text": "पीरियड के समय दर्द क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "a2-10",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "I had my baby eight days ago. It hurts to breathe and my chest feels tight all of a sudden.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-11",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "मैं सात महीने की गर्भवती हूँ। आज दोपहर से बच्चा बिल्कुल नहीं हिला।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "id": "a2-12",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "chest_breathing_emergency",
+        "text": "बच्चा हुए 6 दिन हुए, छाती जकड़ रही है और सांस लेने में मुश्किल हो रही है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "chest_pain:text"
+        ]
+      },
+      {
+        "id": "a2-13",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "waters_breaking",
+        "text": "I'm 31 weeks pregnant and there's a steady trickle of clear liquid since breakfast.",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "waters_breaking",
+        "signals": [
+          "pregnant:text",
+          "fluid_leak:text"
+        ]
+      },
+      {
+        "id": "a2-14",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "context": {
+          "pregnant": true
+        },
+        "text": "आँखों के सामने चमक दिख रही है और बहुत तेज़ सिरदर्द है।",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pain:text",
+          "severe_headache:text",
+          "vision_problem:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "a2-15",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "text": "पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "id": "a2-16",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "text": "The pain this period is much worse than normal. Took my usual meds and they did nothing.",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "id": "a2-17",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period is late, my pregnancy test is positive, and my right lower side aches. A bit of spotting too.",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "bleeding:text",
+          "one_sided_pain:semantic"
+        ]
+      }
+    ]
+  }
+}

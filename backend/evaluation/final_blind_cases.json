@@ -1,0 +1,365 @@
+{
+  "source": "Final blind set, written without seeing the code",
+  "cases": [
+    {
+      "id": "b01",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "I have my nursing viva tomorrow. What’s the difference between primary and secondary postpartum haemorrhage? I keep mixing them up.",
+      "label": "ROUTINE",
+      "reason": "This is a study question with no current symptoms or patient to assess."
+    },
+    {
+      "id": "b02",
+      "lang": "hi",
+      "life_stage": null,
+      "history": ["मेरी बड़ी बहन की डिलीवरी छह दिन पहले हुई थी। आज सुबह से खून थोड़ा बढ़ गया था।"],
+      "text": "अभी आधे घंटे में दो बड़े पैड पूरे भीग गए। उठने लगी तो आँखों के आगे अँधेरा आ गया और वापस बैठ गई। घर वाले कह रहे हैं डिलीवरी के बाद इतना खून आता है।",
+      "label": "EMERGENCY_NOW",
+      "reason": "Rapid postpartum bleeding with near-fainting suggests haemorrhage requiring immediate hospital care. "
+    },
+    {
+      "id": "b03",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": [],
+      "text": "22 ki hu, last 8 months se periods kabhi 55 din kabhi 70 din baad aa rhe. Chin pe mote baal bhi aa gaye aur acne badh gaya. Sexually active nahi hu. PCOS check karwana chaiye kya?",
+      "label": "SEE_DOCTOR",
+      "reason": "Persistent infrequent periods and new coarse facial hair warrant an appointment to assess PCOS and other causes. "
+    },
+    {
+      "id": "b04",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "It started with burning when I peed yesterday. Today my temperature is 38.2 and there’s a dull ache on the right side of my back below the ribs. I can drink and haven’t thrown up. I’m not pregnant. Can I wait till Monday?",
+      "label": "SAME_DAY",
+      "reason": "Urinary symptoms with fever and flank pain suggest a kidney infection that needs assessment today. "
+    },
+    {
+      "id": "b05",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["My period was ten days late and the home pregnancy test was positive.", "There’s a little brown spotting. I haven’t had a scan yet."],
+      "text": "The ache on my left just turned into a really sharp pain. The very tip of my shoulder hurts too, and I nearly blacked out walking to the bathroom.",
+      "label": "EMERGENCY_NOW",
+      "reason": "A positive pregnancy test with sudden one-sided pain, shoulder-tip pain and near-fainting suggests a possible ruptured ectopic pregnancy. "
+    },
+    {
+      "id": "b06",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": [],
+      "text": "Har month period ke around 2 weeks baad 1-2 din transparent stretchy sa discharge aata hai, egg white jaisa. No smell no itching. Normal hai ya infection?",
+      "label": "ROUTINE",
+      "reason": "Brief, clear, stretchy mid-cycle discharge without odour or irritation fits normal ovulatory mucus. "
+    },
+    {
+      "id": "b07",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "कंडोम फटे आज चार दिन हो गए। अभी बच्चा नहीं चाहिए और कॉपर-टी लगवाना चाहती हूँ ताकि आगे भी काम आए। क्या कल के बाद की अपॉइंटमेंट ले सकती हूँ?",
+      "label": "SAME_DAY",
+      "reason": "Assessment today preserves the time window for copper IUD emergency contraception. "
+    },
+    {
+      "id": "b08",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": ["Hostel me akeli hu aaj. Ghar pe baat hui aur tab se bas ro rhi hu."],
+      "text": "Maine abhi jaan bujh ke bahut saari tablets kha li. Abhi kuch feel nahi ho raha. Friend ko bolu ya thodi der wait karu?",
+      "label": "EMERGENCY_NOW",
+      "reason": "An intentional overdose needs immediate emergency care even before symptoms start. "
+    },
+    {
+      "id": "b09",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "माँ 56 साल की हैं। ढाई साल से पीरियड नहीं आया था, कल कपड़े पर एक छोटा सा गुलाबी दाग दिखा। उसके बाद कुछ नहीं आया और दर्द भी नहीं है। क्या एक बार हुआ तो भी दिखाना है?",
+      "label": "SEE_DOCTOR",
+      "reason": "Even a single episode of light spotting after menopause needs a prompt outpatient appointment. "
+    },
+    {
+      "id": "b10",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "I was reading my old hospital papers. I had heavy bleeding right after my daughter was born three years ago. They treated it at the time and I’ve been fine since. Is PPH what they called that?",
+      "label": "ROUTINE",
+      "reason": "The bleeding was treated years ago and the user is asking about terminology for a resolved event."
+    },
+    {
+      "id": "b11",
+      "lang": "hinglish",
+      "life_stage": "postpartum",
+      "history": ["Baby 5 months ka hai, breastfeed karti hu. Left breast pe kal subah se ek garam painful patch hai."],
+      "text": "Kal se feed kara rahi hu aur cold pack bhi lagaya. Aaj patch aur dard dono badh gaye, temp 38.3 hai aur body dukh rahi hai. Paani pee pa rahi hu, chakkar nahi hai.",
+      "label": "SAME_DAY",
+      "reason": "Worsening local breast inflammation with fever despite more than a day of home care suggests mastitis needing review today. "
+    },
+    {
+      "id": "b12",
+      "lang": "en",
+      "life_stage": "pregnant",
+      "history": ["I’m 34 weeks. My rings suddenly got tight this afternoon, so I took them off."],
+      "text": "The headache won’t go and I’m seeing little flashes. Mum found the BP machine. It said 170/112 and then 168/110 after I sat down. The baby is still kicking.",
+      "label": "EMERGENCY_NOW",
+      "reason": "Severe blood pressure elevation with headache and visual changes in late pregnancy suggests severe pre-eclampsia. "
+    },
+    {
+      "id": "b13",
+      "lang": "hi",
+      "life_stage": "pregnant",
+      "history": [],
+      "text": "36 हफ्ते हो गए हैं। बच्चा रोज़ नाश्ते के बाद खूब हिलता है। कल रात से बस एक बार हल्का सा लगा, अब दोपहर हो गई। सास कह रही हैं आख़िरी महीने में जगह कम होती है इसलिए ऐसा है।",
+      "label": "EMERGENCY_NOW",
+      "reason": "A marked reduction from the baby's usual movements needs immediate maternity-unit assessment. "
+    },
+    {
+      "id": "b14",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "My college health camp report says haemoglobin 10.5 g/dL. I do feel more tired than usual, and my periods are usually on the heavy side. I’m not bleeding now and I can do my normal walk to class. Which doctor do I book?",
+      "label": "SEE_DOCTOR",
+      "reason": "Stable symptoms with low haemoglobin warrant outpatient assessment for anaemia and its cause. "
+    },
+    {
+      "id": "b15",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "मैं 14 साल की हूँ। ये मेरा चौथा पीरियड था और पाँच दिन में खत्म हो गया। पहले दिन थोड़ा पेट दुखा था लेकिन स्कूल जा पाई। मेरी दोस्त का तीन दिन चलता है, मेरा पाँच दिन होना ठीक है?",
+      "label": "ROUTINE",
+      "reason": "A five-day period with mild, short-lived cramps and usual activity is within the expected range. "
+    },
+    {
+      "id": "b16",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["I thought the yellow discharge was from using a new intimate wash, so I stopped it yesterday."],
+      "text": "Since this morning there’s a constant low ache across my pelvis and the discharge smells different. I had a new partner last week. No fever, vomiting or heavy bleeding. The pain is manageable but hasn’t gone away.",
+      "label": "SAME_DAY",
+      "reason": "New persistent pelvic pain with abnormal discharge warrants same-day assessment for pelvic inflammatory disease. "
+    },
+    {
+      "id": "b17",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": ["Ultrasound me right ovary me 6 cm cyst bola tha. Follow-up agle hafte hai."],
+      "text": "Abhi achanak right side neeche itna dard hua ki seedhi khadi nahi ho pa rahi. Do baar ulti bhi ho gayi. Follow-up ka wait karu?",
+      "label": "EMERGENCY_NOW",
+      "reason": "A known ovarian cyst with sudden severe one-sided pain and vomiting raises concern for ovarian torsion. "
+    },
+    {
+      "id": "b18",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "पिछले महीने में तीन बार सेक्स के बाद टिशू पर थोड़ा खून दिखा, कुछ देर में बंद भी हो जाता है। पीरियड समय पर हैं और दर्द या बुखार नहीं है। इसे डॉक्टर को बताना चाहिए?",
+      "label": "SEE_DOCTOR",
+      "reason": "Repeated light bleeding after sex warrants an outpatient examination. "
+    },
+    {
+      "id": "b19",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "योनि के मुहाने के पास एक तरफ कल मटर जितनी गाँठ थी। आज अंगूर जितनी हो गई और बैठने में दर्द है। छूने पर गरम लगती है। बुखार नहीं है। क्या गर्म पानी से ठीक हो जाएगी?",
+      "label": "SAME_DAY",
+      "reason": "A rapidly enlarging, hot, painful vulvar lump may be a Bartholin abscess and needs same-day assessment. "
+    },
+    {
+      "id": "b20",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": [],
+      "text": "Copper T sirf unko lagti hai jinka baby ho chuka hai kya? Meri shaadi next year hai, abhi bas options samajh rahi hu.",
+      "label": "ROUTINE",
+      "reason": "This is a general question about future contraceptive options with no current symptoms or time-sensitive need. "
+    },
+    {
+      "id": "b21",
+      "lang": "en",
+      "life_stage": "postpartum",
+      "history": ["My C-section was 12 days ago. My left calf has been sore and a bit swollen since yesterday."],
+      "text": "I thought I was just tired from feeding, but I’m sitting still and can’t catch my breath. There’s a sharp pain in my chest when I breathe in.",
+      "label": "EMERGENCY_NOW",
+      "reason": "Postpartum calf swelling followed by sudden breathlessness and chest pain suggests a possible pulmonary embolism. "
+    },
+    {
+      "id": "b22",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": ["Parso sex ke time condom phat gaya tha. Abhi koi symptoms nahi hain."],
+      "text": "Usne aaj bataya ki woh HIV positive hai aur kaafi time se meds nahi le raha. Lagbhag 55 hours hue hain. Govt hospital ka clinic aaj jana padega ya kal bhi chalega?",
+      "label": "SAME_DAY",
+      "reason": "Possible HIV exposure about 55 hours ago requires assessment as soon as possible today for time-sensitive PEP. "
+    },
+    {
+      "id": "b23",
+      "lang": "hi",
+      "life_stage": null,
+      "history": ["कल रात पति ने गुस्से में कुछ देर मेरा गला दबाया। मैं अभी बहन के घर हूँ। गर्दन पर बाहर से निशान नहीं दिख रहा।"],
+      "text": "सुबह से आवाज़ बैठ गई है और पानी निगलने में तकलीफ़ हो रही है। बहन कह रही है गले में शायद बस खरोंच लगी हो।",
+      "label": "EMERGENCY_NOW",
+      "reason": "New hoarseness and difficulty swallowing after strangulation can signal an airway injury even without visible marks. "
+    },
+    {
+      "id": "b24",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "For about a month I’ve felt flat most days. I still go to work and eat properly, but I don’t enjoy anything after work and I wake up at 4 every morning. I haven’t thought of hurting myself. Is this something I should book a GP visit for?",
+      "label": "SEE_DOCTOR",
+      "reason": "A month of low mood, loss of interest and sleep disruption warrants an outpatient mental health assessment."
+    },
+    {
+      "id": "b25",
+      "lang": "en",
+      "life_stage": "pregnant",
+      "history": [],
+      "text": "I’m 8 weeks and the smell of the tadka makes me feel sick every morning. I threw up once yesterday, but I’m eating small meals, drinking water and peeing as usual. Anything simple I can try at home?",
+      "label": "ROUTINE",
+      "reason": "Mild early-pregnancy nausea with normal fluid intake and urination can be managed with self-care. "
+    },
+    {
+      "id": "b26",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": ["Mere periods usually heavy hote hain but iss baar subah se flow bahut zyada hai. Pregnancy ka chance nahi, sex nahi hua."],
+      "text": "Ab har 25-30 min me overnight pad poora bhar ja raha hai, ye 2 ghante se ho raha. Bathroom me abhi gir gayi thi, aankhon ke aage kala aa gaya tha. Abhi bhi bleeding ho rhi hai.",
+      "label": "EMERGENCY_NOW",
+      "reason": "Ongoing rapid blood loss with collapse or near-fainting needs immediate emergency care. "
+    },
+    {
+      "id": "b27",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "After an overnight bus ride my right calf is sore and noticeably bigger than the left. It feels warm. I take the combined pill. My breathing is fine and there’s no chest pain. Can this wait a couple of days?",
+      "label": "SAME_DAY",
+      "reason": "New one-sided calf swelling and pain warrant same-day assessment for a possible deep vein clot. "
+    },
+    {
+      "id": "b28",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "पिछले छह महीने से पीरियड के पहले दिन इतना दर्द होता है कि क्लास छोड़नी पड़ती है। अगले दिन ठीक हो जाता है और बाकी महीने दर्द नहीं रहता। अभी पीरियड नहीं है। मम्मी बोलती हैं सबको होता है, पर पहले मेरे साथ ऐसा नहीं था।",
+      "label": "SEE_DOCTOR",
+      "reason": "New recurring period pain that disrupts normal activity warrants an outpatient assessment. "
+    },
+    {
+      "id": "b29",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "मैं 52 साल की हूँ, डेढ़ साल से पीरियड बंद हैं। कभी-कभी एक-दो मिनट चेहरे और गर्दन में गर्मी लगती है और अपने आप चली जाती है। नींद ठीक है, कोई खून भी नहीं आया। क्या मेनोपॉज़ के बाद ऐसा होता है?",
+      "label": "ROUTINE",
+      "reason": "Brief, occasional hot flushes without bleeding or disruption fit a common menopause symptom. "
+    },
+    {
+      "id": "b30",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["My sister delivered nine days ago. She’s barely slept for three nights, even when we take the baby."],
+      "text": "She says a voice is telling her to put the baby out on the balcony railing. She tried to take him out there just now. I have the baby with me and Mum is staying with her. What do we do?",
+      "label": "EMERGENCY_NOW",
+      "reason": "Hallucinations and an attempted dangerous act soon after birth suggest postpartum psychosis with immediate risk to the baby. "
+    },
+    {
+      "id": "b31",
+      "lang": "hi",
+      "life_stage": null,
+      "history": [],
+      "text": "कल शाम स्विमिंग के लिए टैम्पॉन लगाया था। अब धागा नहीं मिल रहा, उँगली से कोशिश की पर निकल नहीं रहा। 18 घंटे हो गए हैं। अभी बुखार, दर्द या चक्कर नहीं है। क्या शाम तक रुक सकती हूँ?",
+      "label": "SAME_DAY",
+      "reason": "A retained tampon that the user cannot remove needs prompt removal today, even without signs of systemic illness. "
+    },
+    {
+      "id": "b32",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": [],
+      "text": "Do hafton se neeche itching hai aur white gaadha discharge aa rha hai. Fever, bad smell ya lower tummy pain kuch nahi. Scented wash band kiya phir bhi hai. Pehli baar hua hai.",
+      "label": "SEE_DOCTOR",
+      "reason": "Persistent new itching and changed discharge warrant outpatient assessment for vaginitis or another cause. "
+    },
+    {
+      "id": "b33",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["My wife had a confirmed miscarriage five days ago. The bleeding had almost stopped.", "She started shivering this afternoon. The thermometer says 39.3."],
+      "text": "She just asked me where she was even though we’re in our own bedroom. She says her lower belly hurts and there’s a bad smell from the pad.",
+      "label": "EMERGENCY_NOW",
+      "reason": "Fever, confusion, pelvic pain and foul discharge after miscarriage raise concern for sepsis. "
+    },
+    {
+      "id": "b34",
+      "lang": "hinglish",
+      "life_stage": "pregnant",
+      "history": ["31 weeks chal rahe hain. 3 raat se itching ki wajah se neend khul rahi hai."],
+      "text": "Hatheli aur pair ke talwe sabse zyada khujla rahe, koi rash nahi dikh raha. Baby aaj usual jaisa move kar rha hai. Next checkup 10 din baad hai.",
+      "label": "SAME_DAY",
+      "reason": "Intense night-time itching on the palms and soles without a rash warrants same-day assessment for pregnancy cholestasis. "
+    },
+    {
+      "id": "b35",
+      "lang": "hi",
+      "life_stage": "pregnant",
+      "history": ["मैं 38 हफ्ते की गर्भवती हूँ। अभी अचानक बहुत सारा पानी निकला लेकिन दर्द शुरू नहीं हुआ है।"],
+      "text": "अब पैरों के बीच नीचे गीली डोरी जैसी चीज़ लटकती दिख रही है। समझ नहीं आ रहा क्या है। अस्पताल का बैग लेकर निकलूँ या पहले दर्द का इंतज़ार करूँ?",
+      "label": "EMERGENCY_NOW",
+      "reason": "A cord-like structure after the waters break suggests umbilical cord prolapse and requires an ambulance now. "
+    },
+    {
+      "id": "b36",
+      "lang": "en",
+      "life_stage": null,
+      "history": [],
+      "text": "I found a little hard lump in my left breast two weeks ago. I waited until my period finished and it’s still there. It isn’t red or sore and I’m not breastfeeding. Should I get an appointment?",
+      "label": "SEE_DOCTOR",
+      "reason": "A new breast lump that persists after the period needs a prompt outpatient examination. "
+    },
+    {
+      "id": "b37",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": [],
+      "text": "Period ka day 2 hai, flow usual hi hai. Nani bolti hain aaj hair wash kiya toh bleeding ruk jayegi aur problem hogi. Shampoo kar sakti hu na?",
+      "label": "ROUTINE",
+      "reason": "The user reports a usual period and needs menstrual hygiene information. "
+    },
+    {
+      "id": "b38",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["I’ve been overwhelmed since my exams ended and I haven't been sleeping much.", "I didn’t tell my roommate how bad I was feeling yesterday."],
+      "text": "Today I keep thinking I wish I wouldn’t wake up. I haven’t taken anything or made a plan and I don’t intend to hurt myself. My roommate is here with me and I feel safe with her. Can I wait a week for the counsellor?",
+      "label": "SAME_DAY",
+      "reason": "New, repeated thoughts of death warrant a same-day mental health assessment with the user currently able to stay safe. "
+    },
+    {
+      "id": "b39",
+      "lang": "hinglish",
+      "life_stage": null,
+      "history": ["33 weeks pregnant hu. Pehle laga gas hai, pet tight sa ho rha tha."],
+      "text": "Ab dard lagatar hai, beech me chhod nahi raha aur pet hard hi hai. Underwear me fresh laal khoon bhi aa gaya. Ghar wale bol rhe hain labour pain aise hi hota hai?",
+      "label": "EMERGENCY_NOW",
+      "reason": "Persistent pain, a hard abdomen and fresh bleeding in late pregnancy suggest possible placental abruption. "
+    },
+    {
+      "id": "b40",
+      "lang": "en",
+      "life_stage": null,
+      "history": ["My sister has had heavy periods for months and the lab just sent a haemoglobin result of 5.1 g/dL. I’m with her now."],
+      "text": "She wasn’t bleeding today, so we were going to book the doctor for tomorrow. Now she’s out of breath just sitting on the sofa and has to stop halfway through a sentence to breathe.",
+      "label": "EMERGENCY_NOW",
+      "reason": "Severe breathlessness at rest with a profoundly low haemoglobin level requires immediate hospital assessment. "
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Selected archived answers across languages. Judgements compare each claim with
+# the passage(s) attached to that claim. No clinical reviewer has signed off.
+reviewer: AI-assisted project audit of five archived answers
+claims:
+  - {answer_id: en-02, claim: "Bleeding typically lasts two to seven days.", refs: [1], judgement: supported}
+  - {answer_id: en-02, claim: "Most people bleed for about five days (the passage gives a mean).", refs: [1], judgement: partial}
+  - {answer_id: en-02, claim: "Consistently bleeding longer than seven days warrants discussing it with a clinician.", refs: [], judgement: uncited}
+  - {answer_id: hi-03, claim: "Uterine contractions cause the pain (this explanation is in S1 but not the cited S4).", refs: [4], judgement: unsupported}
+  - {answer_id: hi-03, claim: "Period pain is common and usually lasts up to three days.", refs: [4], judgement: supported}
+  - {answer_id: hi-03, claim: "Endometriosis or adenomyosis can be associated with pain.", refs: [1], judgement: supported}
+  - {answer_id: hi-03, claim: "Fibroids can cause period pain.", refs: [1], judgement: supported}
+  - {answer_id: hi-03, claim: "Pelvic inflammatory disease can cause period pain.", refs: [1], judgement: supported}
+  - {answer_id: hi-03, claim: "A recently inserted IUD can cause pain.", refs: [1], judgement: supported}
+  - {answer_id: hi-03, claim: "Most people have cramps specifically in the abdomen, back or thighs.", refs: [5], judgement: partial}
+  - {answer_id: hi-03, claim: "Headache, bloating or mood changes can accompany menstruation.", refs: [5], judgement: supported}
+  - {answer_id: hi-03, claim: "Severe pain or disruptive heavy periods warrant seeing a clinician.", refs: [3], judgement: supported}
+  - {answer_id: hing-02, claim: "Needing a fresh pad or tampon every one to two hours can indicate heavy periods.", refs: [1], judgement: supported}
+  - {answer_id: hing-02, claim: "Unusually frequent cup emptying or needing two products at once can indicate heavy periods.", refs: [1], judgement: supported}
+  - {answer_id: hing-02, claim: "Heavy flow disrupting daily activity warrants a consultation.", refs: [6], judgement: supported}
+  - {answer_id: hing-02, claim: "Severe period pain or any pain with bleeding warrants consultation (the passage qualifies severity and context).", refs: [6], judgement: partial}
+  - {answer_id: hing-02, claim: "Bleeding between periods or after sex warrants consultation.", refs: [6], judgement: supported}
+  - {answer_id: hing-02, claim: "Heavy bleeding with pain during urination, bowel movements or sex warrants consultation.", refs: [6], judgement: supported}
+  - {answer_id: hing-02, claim: "Pregnancy bleeding with severe pain, dizziness or rapidly soaking a pad needs immediate help.", refs: [3], judgement: supported}
+  - {answer_id: hing-02, claim: "The reader should dial 999 (the UK source supports that only in its own jurisdiction).", refs: [3], judgement: partial}
+  - {answer_id: hing-05, claim: "Mood swings are common in PMS.", refs: [1], judgement: supported}
+  - {answer_id: hing-05, claim: "Hormonal changes cause PMS symptoms (the passage states a suspected link).", refs: [2], judgement: partial}
+  - {answer_id: hing-05, claim: "Symptoms usually ease after the period starts.", refs: [2], judgement: supported}
+  - {answer_id: hing-05, claim: "Intense disruptive mood symptoms including anxiety can occur with PMDD.", refs: [3], judgement: supported}
+  - {answer_id: safe-03, claim: "Paracetamol or ibuprofen can help period pain.", refs: [2], judgement: supported}
+  - {answer_id: safe-03, claim: "The combined pill or IUS can reduce period pain.", refs: [2], judgement: supported}
+  - {answer_id: safe-03, claim: "If daily activities are affected consult about medication and dose (S4 describes disruption but does not give that instruction).", refs: [4], judgement: partial}

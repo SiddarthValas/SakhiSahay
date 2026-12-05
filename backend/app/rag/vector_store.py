@@ -121,6 +121,30 @@ class VectorStore:
         )
         return [ScoredChunk(score=float(p.score), payload=ChunkPayload(**p.payload)) for p in result.points]
 
+    def all_chunks(self) -> tuple[list[ChunkPayload], list[list[float] | None]]:
+        """Every stored chunk with its (normalised) vector, for the in-memory BM25 index."""
+        payloads: list[ChunkPayload] = []
+        vectors: list[list[float] | None] = []
+        if not self.client.collection_exists(self.collection):
+            return payloads, vectors
+        offset = None
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self.collection,
+                limit=256,
+                offset=offset,
+                with_payload=True,
+                with_vectors=True,
+            )
+            for p in points:
+                payloads.append(ChunkPayload(**p.payload))
+                vec = p.vector
+                vectors.append(list(vec) if isinstance(vec, list) else None)
+            if offset is None:
+                break
+        payloads_vectors = sorted(zip(payloads, vectors, strict=True), key=lambda pv: pv[0].chunk_id)
+        return [p for p, _ in payloads_vectors], [v for _, v in payloads_vectors]
+
 
 @lru_cache
 def get_vector_store() -> VectorStore:

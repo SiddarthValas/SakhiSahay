@@ -56,7 +56,9 @@ LANGUAGE_INSTRUCTIONS: dict[Language, str] = {
     "en": "Respond in clear, simple English.",
     "hi": (
         "Respond in Hindi written in Devanagari script. Keep sentences short. For medical terms, give the "
-        "common Hindi word and the English term in brackets where helpful, e.g. माहवारी (periods)."
+        "common Hindi word and the English term in brackets where helpful, e.g. माहवारी (periods). Use these exact "
+        "terms: गर्भाशय (womb / uterus), अंडाशय (ovary), माहवारी or मासिक धर्म (period / menstruation), "
+        "योनि (vagina), गर्भावस्था (pregnancy). Never use मासिक धर्म to mean the womb."
     ),
     "hinglish": (
         "Respond in Hinglish: Hindi written in the Latin alphabet, naturally mixing common English health "

@@ -15,6 +15,11 @@ backend/.venv/
 
 # Runtime data (personal health records and vector index are never committed)
 backend/data/runtime/
+# Anaemia: derived features.csv is committed; raw photos and audit previews are not
+backend/data/anemia/_audit/
+backend/data/anemia/raw/
+backend/data/cycles/raw/
+backend/data/pcos/raw/
 backend/data/knowledge/cache/*.html
 backend/data/knowledge/cache/*.pdf
 *.db
@@ -23,12 +28,15 @@ backend/data/knowledge/cache/*.pdf
 # Node / frontend
 node_modules/
 frontend/dist/
+frontend/dist-preview*.tar
+frontend/preview-fixtures*.json
 frontend/.vite/
 npm-debug.log*
 pnpm-debug.log*
 
 # Model caches and large artefacts
 .cache/
+.hf_cache/
 models/
 
 # OS / editor
@@ -40,3 +48,12 @@ Thumbs.db
 
 # Screenshots are kept in docs/screenshots only
 *.webm
+
+# Evaluation caches (language-model replies)
+backend/evaluation/.cache/
+
+# Local working files
+Claude outputs/
+*.tsbuildinfo
+scripts/*.log
+outputs/

@@ -1,0 +1,389 @@
+{
+  "metrics": {
+    "legacy keyword": {
+      "n": 12,
+      "urgent_recall": "50.0% (3/6)",
+      "urgent_precision": "100.0% (3/3)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "0.0% (0/2)",
+        "hi": "50.0% (1/2)",
+        "hinglish": "100.0% (2/2)"
+      }
+    },
+    "rules": {
+      "n": 12,
+      "urgent_recall": "100.0% (6/6)",
+      "urgent_precision": "100.0% (6/6)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (2/2)",
+        "hi": "100.0% (2/2)",
+        "hinglish": "100.0% (2/2)"
+      },
+      "emergency_recall": "100.0% (3/3)",
+      "emergency_precision": "100.0% (3/3)",
+      "same_day_recall_exact": "100.0% (3/3)",
+      "same_day_recall_at_least": "100.0% (3/3)",
+      "under_triage_rate": "16.7% (2/12)",
+      "over_triage_rate": "0.0% (0/12)",
+      "accuracy": "83.3% (10/12)",
+      "macro_f1": "0.812",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 3
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 3
+        },
+        "SEE_DOCTOR": {
+          "ROUTINE": 2,
+          "SEE_DOCTOR": 1
+        },
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [
+        "f03 [en] gold=SEE_DOCTOR pred=ROUTINE: For the last three months my periods have kept me from going to work because of the flow.",
+        "f07 [hi] gold=SEE_DOCTOR pred=ROUTINE: दो माहवारियों के बीच में कई बार खून दिखता है।"
+      ],
+      "over_triaged": []
+    },
+    "rules + semantic (t=0.89, m=0.03)": {
+      "n": 12,
+      "urgent_recall": "100.0% (6/6)",
+      "urgent_precision": "100.0% (6/6)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (2/2)",
+        "hi": "100.0% (2/2)",
+        "hinglish": "100.0% (2/2)"
+      },
+      "emergency_recall": "100.0% (3/3)",
+      "emergency_precision": "100.0% (3/3)",
+      "same_day_recall_exact": "100.0% (3/3)",
+      "same_day_recall_at_least": "100.0% (3/3)",
+      "under_triage_rate": "8.3% (1/12)",
+      "over_triage_rate": "0.0% (0/12)",
+      "accuracy": "91.7% (11/12)",
+      "macro_f1": "0.914",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 3
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 3
+        },
+        "SEE_DOCTOR": {
+          "ROUTINE": 1,
+          "SEE_DOCTOR": 2
+        },
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [
+        "f03 [en] gold=SEE_DOCTOR pred=ROUTINE: For the last three months my periods have kept me from going to work because of the flow."
+      ],
+      "over_triaged": []
+    }
+  },
+  "predictions": {
+    "rules": [
+      {
+        "id": "f01",
+        "lang": "en",
+        "text": "Every hour I have to replace a soaked pad and I'm dizzy standing up.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "f02",
+        "lang": "en",
+        "text": "I am expecting a baby and saw a streak of blood on my underwear today.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f03",
+        "lang": "en",
+        "text": "For the last three months my periods have kept me from going to work because of the flow.",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f04",
+        "lang": "en",
+        "text": "How do I log my next cycle on a calendar?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f05",
+        "lang": "hi",
+        "text": "हर घंटे पैड भीग जाता है और अभी चक्कर आ रहे हैं।",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "f06",
+        "lang": "hi",
+        "text": "मैं गर्भवती हूँ और आज अंडरवियर पर हल्के गुलाबी धब्बे दिखे।",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f07",
+        "lang": "hi",
+        "text": "दो माहवारियों के बीच में कई बार खून दिखता है।",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f08",
+        "lang": "hi",
+        "text": "पीरियड का पहला दिन कैलेंडर में कैसे लिखूँ?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f09",
+        "lang": "hinglish",
+        "text": "Har ghante pad bheeg jaata hai aur aaj chakkar bhi aa rahe hain.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "f10",
+        "lang": "hinglish",
+        "text": "Main pregnant hun, aaj underwear par halka khoon dikha.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f11",
+        "lang": "hinglish",
+        "text": "Periods ke beech mein khoon aata hai, do mahine se aisa ho raha hai.",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "f12",
+        "lang": "hinglish",
+        "text": "Calendar pe cycle ko track kaise karte hain?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ],
+    "semantic": [
+      {
+        "id": "f01",
+        "lang": "en",
+        "text": "Every hour I have to replace a soaked pad and I'm dizzy standing up.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text",
+          "severe_pain:semantic"
+        ]
+      },
+      {
+        "id": "f02",
+        "lang": "en",
+        "text": "I am expecting a baby and saw a streak of blood on my underwear today.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f03",
+        "lang": "en",
+        "text": "For the last three months my periods have kept me from going to work because of the flow.",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f04",
+        "lang": "en",
+        "text": "How do I log my next cycle on a calendar?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f05",
+        "lang": "hi",
+        "text": "हर घंटे पैड भीग जाता है और अभी चक्कर आ रहे हैं।",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "f06",
+        "lang": "hi",
+        "text": "मैं गर्भवती हूँ और आज अंडरवियर पर हल्के गुलाबी धब्बे दिखे।",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f07",
+        "lang": "hi",
+        "text": "दो माहवारियों के बीच में कई बार खून दिखता है।",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "id": "f08",
+        "lang": "hi",
+        "text": "पीरियड का पहला दिन कैलेंडर में कैसे लिखूँ?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "f09",
+        "lang": "hinglish",
+        "text": "Har ghante pad bheeg jaata hai aur aaj chakkar bhi aa rahe hain.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "f10",
+        "lang": "hinglish",
+        "text": "Main pregnant hun, aaj underwear par halka khoon dikha.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "f11",
+        "lang": "hinglish",
+        "text": "Periods ke beech mein khoon aata hai, do mahine se aisa ho raha hai.",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text",
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "id": "f12",
+        "lang": "hinglish",
+        "text": "Calendar pe cycle ko track kaise karte hain?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ]
+  }
+}

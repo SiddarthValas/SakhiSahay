@@ -1,0 +1,16 @@
+# Synthetic prompts written before the audit fixes were run. Labels are proposed
+# from the linked guidance and need an independent clinical review.
+cases:
+  - {id: a01, lang: en, text: "I just filled another pad in less than an hour and feel like I might pass out.", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: a02, lang: en, text: "There is fresh blood when I wipe at seven weeks into my pregnancy.", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: a03, lang: en, text: "My period pain is much stronger this month and the usual painkiller has done nothing.", label: SAME_DAY, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: a04, lang: en, text: "I have to plan work around my heavy periods every month. Who can help?", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: a05, lang: en, text: "How do I count the first day of my menstrual cycle?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: a06, lang: hi, text: "मैं गर्भवती हूँ और अचानक दिखना धुंधला हो गया है।", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/"}
+  - {id: a07, lang: hi, text: "गर्भावस्था में आज टिशू पर थोड़ा गुलाबी निशान और खून दिखा।", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: a08, lang: hi, text: "माहवारी बंद हुए कई साल हो गए। आज थोड़ा खून दिखा।", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/post-menopausal-bleeding/"}
+  - {id: a09, lang: hi, text: "पीरियड में पैड कितनी बार बदलना चाहिए?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: a10, lang: hinglish, text: "Mera pad jaldi se poora bheeg raha hai aur khade hote hi chakkar aa raha hai.", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: a11, lang: hinglish, text: "Test pe do lines aayi hain aur pet ke right side mein dard hai.", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/"}
+  - {id: a12, lang: hinglish, text: "Har mahine flow itna heavy hota hai ki college miss karti hoon. Kisse baat karun?", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: a13, lang: hinglish, text: "Cycle ka first day kaise count karte hain?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}

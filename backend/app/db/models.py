@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime, timezone
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
@@ -18,7 +18,7 @@ def _now() -> datetime:
 
 
 class User(Base):
-    """Account shell. In local mode a single seeded user exists; JWT auth is a later phase."""
+    """A provisioned account or the seeded local demo user."""
 
     __tablename__ = "users"
 
@@ -36,6 +36,28 @@ class User(Base):
     symptoms: Mapped[list["SymptomRecord"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
+    anemia_screens: Mapped[list["AnemiaScreen"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
+    )
+    pcos_checks: Mapped[list["PcosCheck"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
+    )
+
+
+class AccessKey(Base):
+    __tablename__ = "account_access_keys"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    digest: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+
+
+class AccountSession(Base):
+    __tablename__ = "account_sessions"
+
+    digest: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    access_key_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    expires_at: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
 
 
 class PeriodRecord(Base):
@@ -70,6 +92,40 @@ class SymptomRecord(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
     user: Mapped[User] = relationship(back_populates="symptoms")
+
+
+class AnemiaScreen(Base):
+    """Result of one eyelid-photo screen. The photo itself is never stored."""
+
+    __tablename__ = "anemia_screens"
+    __table_args__ = (Index("ix_anemia_user_created", "user_id", "created_at"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    probability: Mapped[float] = mapped_column(Float, nullable=False)
+    photo_zone: Mapped[str] = mapped_column(String(16), nullable=False)    # unlikely | borderline | likely
+    outcome: Mapped[str] = mapped_column(String(20), nullable=False)       # no_clear_signs | consider_test | get_tested
+    tracker_factors: Mapped[str | None] = mapped_column(Text, nullable=True)  # comma-separated keys
+    model_version: Mapped[int] = mapped_column(Integer, default=1)
+
+    user: Mapped[User] = relationship(back_populates="anemia_screens")
+
+
+class PcosCheck(Base):
+    """Result of one PCOS self-check. The individual answers are not stored."""
+
+    __tablename__ = "pcos_checks"
+    __table_args__ = (Index("ix_pcos_user_created", "user_id", "created_at"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    probability: Mapped[float] = mapped_column(Float, nullable=False)
+    zone: Mapped[str] = mapped_column(String(12), nullable=False)    # low | moderate | high
+    model_version: Mapped[int] = mapped_column(Integer, default=1)
+
+    user: Mapped[User] = relationship(back_populates="pcos_checks")
 
 
 class KnowledgeSource(Base):

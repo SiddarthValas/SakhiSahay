@@ -9,7 +9,36 @@
       content="SakhiSahay - your AI-powered women's health companion. Source-grounded answers, gentle cycle tracking, and a path to professional care."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SakhiSahay" />
     <title>SakhiSahay - Your AI-powered women's health companion</title>
+    <script>
+      /* Theme before first paint (no flash): light, dark or the device setting. */
+      try {
+        var t = localStorage.getItem("ss.theme");
+        if (t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+        if (sessionStorage.getItem("ss.anon") === "1") document.documentElement.classList.add("anon");
+      } catch (e) {}
+    </script>
+    <script>
+      /* Discreet mode: show a neutral tab title before the app loads (settings live in this browser only). */
+      try {
+        var p = JSON.parse(localStorage.getItem("ss.privacy.v1") || "{}");
+        if (p.discreet) {
+          document.title = "Notes";
+          var l = document.querySelector("link[rel='icon']");
+          if (l) l.remove();
+          /* Installed from discreet mode, the home-screen icon and name say "Notes". */
+          document.querySelector("link[rel='manifest']").setAttribute("href", "/manifest-notes.webmanifest");
+          document.querySelector("link[rel='apple-touch-icon']").setAttribute("href", "/icons/notes-apple-touch-icon.png");
+          document.querySelector("meta[name='apple-mobile-web-app-title']").setAttribute("content", "Notes");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { todayIso } from "@/lib/dates";
 import type { SymptomCatalogueItem, SymptomInput, SymptomRecord } from "@/lib/types";
 
-const GROUP_LABEL: Record<string, string> = { pain: "Pain", body: "Body", bleeding: "Bleeding", mood: "Mood & sleep" };
+const GROUP_LABEL: Record<string, string> = { pain: "Pain", body: "Body", bleeding: "Bleeding", mood: "Mood & sleep", cycle: "Cycle" };
 const SEVERITY = [
   { value: 1, label: "Mild" },
   { value: 2, label: "Moderate" },
@@ -72,7 +72,7 @@ export function SymptomForm({
         <div className="space-y-3">
           {Object.entries(groups).map(([group, items]) => (
             <div key={group}>
-              <p className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-ink-400">{GROUP_LABEL[group] ?? group}</p>
+              <p className="mb-1.5 text-[0.7rem] font-semibold text-ink-400">{GROUP_LABEL[group] ?? group}</p>
               <div className="flex flex-wrap gap-2">
                 {items.map((item) => (
                   <button

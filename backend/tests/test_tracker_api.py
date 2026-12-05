@@ -130,7 +130,5 @@ def test_chat_validates_question_length(client):
     assert client.post("/api/chat", json={"question": "hi"}).status_code == 422
 
 
-def test_doctor_directory_is_clearly_demo(client):
-    body = client.get("/api/doctors").json()
-    assert "Demonstration only" in body["notice"]
-    assert all(d["is_demo"] for d in body["doctors"])
+def test_doctor_connect_has_no_fictional_doctors(client):
+    assert client.get("/api/doctors").status_code == 404

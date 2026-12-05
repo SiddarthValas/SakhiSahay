@@ -13,6 +13,7 @@ from collections import Counter
 from datetime import date, timedelta
 from statistics import mean, median
 
+from app.cycles.forecast import build_prediction
 from app.db import models
 from app.schemas.insights import CycleStats, DataRequirement, Insight, InsightsResponse
 from app.schemas.tracker import SYMPTOM_CATALOGUE
@@ -237,4 +238,9 @@ def build_insights(
             DataRequirement(metric="symptoms", message="Log symptoms on a few days to see which ones recur for you.")
         )
 
-    return InsightsResponse(stats=stats, insights=insights, requirements=requirements)
+    return InsightsResponse(
+        stats=stats,
+        insights=insights,
+        requirements=requirements,
+        prediction=build_prediction(periods, symptoms, today),
+    )

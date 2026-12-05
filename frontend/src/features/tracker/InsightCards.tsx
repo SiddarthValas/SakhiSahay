@@ -63,7 +63,7 @@ export function InsightsPanel({ data }: { data: InsightsResponse }) {
       )}
       {data.requirements.length > 0 && (
         <div className="rounded-2xl border border-ivory-300 bg-ivory-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">What unlocks more</p>
+          <p className="text-xs font-semibold text-ink-500">What unlocks more</p>
           <ul className="mt-2 space-y-1.5 text-sm text-ink-700">
             {data.requirements.map((r) => (
               <li key={r.metric} className="flex gap-2">

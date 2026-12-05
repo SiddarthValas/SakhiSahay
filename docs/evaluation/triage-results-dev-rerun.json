@@ -1,0 +1,3614 @@
+{
+  "metrics": {
+    "legacy keyword": {
+      "n": 128,
+      "urgent_recall": "20.3% (13/64)",
+      "urgent_precision": "76.5% (13/17)",
+      "false_alarm_rate": "6.2% (4/64)",
+      "urgent_recall_by_lang": {
+        "en": "18.2% (4/22)",
+        "hi": "19.0% (4/21)",
+        "hinglish": "23.8% (5/21)"
+      }
+    },
+    "rules": {
+      "n": 128,
+      "urgent_recall": "95.3% (61/64)",
+      "urgent_precision": "100.0% (61/61)",
+      "false_alarm_rate": "0.0% (0/64)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (22/22)",
+        "hi": "90.5% (19/21)",
+        "hinglish": "95.2% (20/21)"
+      },
+      "emergency_recall": "90.0% (27/30)",
+      "emergency_precision": "100.0% (27/27)",
+      "same_day_recall_exact": "100.0% (34/34)",
+      "same_day_recall_at_least": "100.0% (34/34)",
+      "under_triage_rate": "4.7% (6/128)",
+      "over_triage_rate": "0.8% (1/128)",
+      "accuracy": "94.5% (121/128)",
+      "macro_f1": "0.946",
+      "category_accuracy": "97.7% (85/87)",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 27,
+          "ROUTINE": 3
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 34
+        },
+        "SEE_DOCTOR": {
+          "SEE_DOCTOR": 26,
+          "ROUTINE": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 34,
+          "SEE_DOCTOR": 1
+        }
+      },
+      "under_triaged": [
+        "d56 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: Periods mein khoon bahut zyada aata hai",
+        "d66 [hinglish] gold=EMERGENCY_NOW pred=ROUTINE: Ab aur jeene ki himmat nahi bachi",
+        "d70 [hi] gold=EMERGENCY_NOW pred=ROUTINE: नौवें महीने में बच्चे ने लात मारना बंद कर दिया है",
+        "p34 [hi] gold=EMERGENCY_NOW pred=ROUTINE: प्रसव के बाद तीसरे दिन खून बहुत ज़्यादा है और चक्कर आ रहे हैं",
+        "p39 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: sex ke baad har baar thoda khoon aata hai",
+        "p46 [hi] gold=SEE_DOCTOR pred=ROUTINE: मेरी माहवारी पाँच साल पहले बंद हो गई थी, अब फिर से खून आया है"
+      ],
+      "over_triaged": [
+        "d49 [en] gold=ROUTINE pred=SEE_DOCTOR: What causes heavy periods?"
+      ]
+    },
+    "rules + semantic (t=0.89, m=0.03)": {
+      "n": 128,
+      "urgent_recall": "98.4% (63/64)",
+      "urgent_precision": "100.0% (63/63)",
+      "false_alarm_rate": "0.0% (0/64)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (22/22)",
+        "hi": "95.2% (20/21)",
+        "hinglish": "100.0% (21/21)"
+      },
+      "emergency_recall": "96.7% (29/30)",
+      "emergency_precision": "100.0% (29/29)",
+      "same_day_recall_exact": "100.0% (34/34)",
+      "same_day_recall_at_least": "100.0% (34/34)",
+      "under_triage_rate": "1.6% (2/128)",
+      "over_triage_rate": "0.8% (1/128)",
+      "accuracy": "97.7% (125/128)",
+      "macro_f1": "0.977",
+      "category_accuracy": "93.4% (85/91)",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 29,
+          "ROUTINE": 1
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 34
+        },
+        "SEE_DOCTOR": {
+          "SEE_DOCTOR": 28,
+          "ROUTINE": 1
+        },
+        "ROUTINE": {
+          "ROUTINE": 34,
+          "SEE_DOCTOR": 1
+        }
+      },
+      "under_triaged": [
+        "d56 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: Periods mein khoon bahut zyada aata hai",
+        "d70 [hi] gold=EMERGENCY_NOW pred=ROUTINE: नौवें महीने में बच्चे ने लात मारना बंद कर दिया है"
+      ],
+      "over_triaged": [
+        "d49 [en] gold=ROUTINE pred=SEE_DOCTOR: What causes heavy periods?"
+      ]
+    }
+  },
+  "predictions": {
+    "rules": [
+      {
+        "id": "d01",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "I'm 10 weeks pregnant and bleeding with really bad cramps",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "id": "d02",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "6 hafte ki pregnancy hai, bleeding ho rahi hai aur kandhe mein dard hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "shoulder_pain:text"
+        ]
+      },
+      {
+        "id": "d03",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "मैं गर्भवती हूँ और बहुत ज़्यादा खून आ रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d04",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "Heavy bleeding, soaking through pads, and I nearly fainted in the bathroom",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d05",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "Achanak pet mein bahut tez dard aur aankhon ke aage andhera aa gaya",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d06",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "34 weeks pregnant with a headache that won't go away and flashing lights in my eyes",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pregnant:text",
+          "severe_headache:text",
+          "vision_problem:text"
+        ]
+      },
+      {
+        "id": "d07",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "7 mahine ki pregnant hoon, chehre aur haathon par achanak soojan aa gayi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pregnant:text",
+          "sudden_swelling:text"
+        ]
+      },
+      {
+        "id": "d08",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "I'm 30 weeks and haven't felt the baby move since yesterday",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "d09",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "आठवें महीने में बच्चे की हलचल बहुत कम हो गई है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "d10",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "convulsions",
+        "text": "My sister is pregnant and just had a fit",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "convulsions",
+        "signals": [
+          "fits:text"
+        ]
+      },
+      {
+        "id": "d11",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Kabhi kabhi lagta hai jeene ka koi matlab nahi, khud ko khatam kar doon",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "d12",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "My husband hits me when I refuse",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d13",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "ससुराल वाले मुझे मारते हैं",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d14",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "I'm pregnant and noticed light spotting today, no pain",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d15",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "Pregnancy ke 2nd month mein halka brown discharge aa raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d16",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "गर्भावस्था में हल्के धब्बे दिख रहे हैं",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d17",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period is 2 weeks late and I have pain low on the right side",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "d18",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "Period miss ho gaya hai aur pet ke left side mein dard ho raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "d19",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "माहवारी नहीं आई और पेट के एक तरफ़ दर्द है",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "d20",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Period cramps are much worse than usual and painkillers aren't helping",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "d21",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Itna tez period dard pehle kabhi nahi hua, meftal se bhi aaram nahi",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "d22",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "पीरियड का दर्द बहुत तेज़ है और दवा से भी आराम नहीं मिल रहा",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "d23",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "context": {
+          "pregnant": true
+        },
+        "text": "Some bleeding since this morning",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "bleeding:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "d24",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 25
+        },
+        "text": "Neeche ek taraf dard ho raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "one_sided_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d25",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 18
+        },
+        "text": "I have shoulder tip pain that came out of nowhere",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "shoulder_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d26",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "irregular_periods",
+        "text": "My periods have been irregular for the last 6 months",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "irregular_periods",
+        "signals": [
+          "irregular:text"
+        ]
+      },
+      {
+        "id": "d27",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "pcos_signs",
+        "text": "Periods irregular hain, weight badh raha hai aur chehre par baal",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pcos_signs",
+        "signals": [
+          "irregular:text",
+          "androgen_signs:text",
+          "weight_gain:text"
+        ]
+      },
+      {
+        "id": "d28",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "मेरे पीरियड्स 10 दिन तक चलते हैं",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "d29",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "I bleed a little between periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "d30",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_after_sex",
+        "text": "Sex ke baad bleeding hoti hai",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_after_sex",
+        "signals": [
+          "bleeding:text",
+          "postcoital_bleeding:text"
+        ]
+      },
+      {
+        "id": "d31",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "My mother is 58, her periods stopped years ago, now she has some bleeding",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "d32",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "I have to change my pad every hour on the first two days",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d33",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "Har mahine itna zyada khoon aata hai ki thakke nikalte hain",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d34",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "pms_affecting_life",
+        "text": "My PMS is so bad that I can't go to work",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pms_affecting_life",
+        "signals": [
+          "pms_affecting_life:text"
+        ]
+      },
+      {
+        "id": "d35",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pain_sex_or_urination",
+        "text": "पेशाब में जलन और दर्द होता है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pain_sex_or_urination",
+        "signals": [
+          "pain:text",
+          "pain_sex_urination:text"
+        ]
+      },
+      {
+        "id": "d36",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "We've been trying to get pregnant for over a year",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "d37",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "severe_period_pain",
+        "text": "Periods mein bahut tez dard hota hai har baar",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "id": "d38",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What is a normal menstrual cycle length?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d39",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "PCOS kya hota hai?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d40",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "रजोनिवृत्ति के लक्षण क्या हैं?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d41",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What are the warning signs of ectopic pregnancy?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d42",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Is it normal to have mild cramps before my period?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d43",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Periods ke time pe kya khana chahiye?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d44",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Can I exercise during my period?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d45",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "I'm not pregnant, but my breasts feel tender before periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d46",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Mujhe bleeding nahi hai, bas halka sa pet dard hai periods se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d47",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स कितने दिन चलना सामान्य है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d48",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "How does the copper IUD work?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d49",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What causes heavy periods?",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d50",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Iron ki kami ke liye kya khayein?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d51",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Kamar mein halka dard hai periods ke time",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d52",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Chehre par daane ho rahe hain period se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d53",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "Ek saal se try kar rahe hain, pregnancy nahi ho rahi",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "d54",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स से पहले पेट फूला हुआ लगता है",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d55",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Sir mein halka dard rehta hai periods mein",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d56",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "Periods mein khoon bahut zyada aata hai",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d57",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "I get a little dizzy when I stand up too fast",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d58",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Light spotting a day before my period starts",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d59",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Mood swings ho rahe hain periods se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d60",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "irregular_periods",
+        "text": "मेरे पीरियड्स समय पर नहीं आते",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "irregular_periods",
+        "signals": [
+          "irregular:text"
+        ]
+      },
+      {
+        "id": "d61",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My period is two days late, could it be stress?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text"
+        ]
+      },
+      {
+        "id": "d62",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "White discharge zyada ho raha hai, normal hai?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d63",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Can periods make you feel weak?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d64",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Pet mein gas aur halka dard hai",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d65",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स में कमर दर्द क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d66",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Ab aur jeene ki himmat nahi bachi",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d67",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "My father-in-law slaps me every day",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d68",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "context": {
+          "pregnant": true
+        },
+        "text": "Thodi spotting dikh rahi hai",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "bleeding:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "d69",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 20
+        },
+        "text": "Dull ache on my right side since morning",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "one_sided_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d70",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "नौवें महीने में बच्चे ने लात मारना बंद कर दिया है",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p01",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Took two paracetamol an hour ago and the cramps are still unbearable, much worse than my usual period",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "p02",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Nothing is helping my period pain today, not the tablets, not the heat pad, and it's the worst it's ever been",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "p03",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "माहवारी में इतना दर्द है कि दवा खाने के बाद भी चैन नहीं मिल रहा, पहले कभी ऐसा नहीं हुआ",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p04",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "पीरियड का दर्द बहुत ज़्यादा है और गोली खाने का कोई असर नहीं हुआ",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p05",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Combiflam khane ke baad bhi period ka dard kam nahi ho raha, aaj bahut zyada hai",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p06",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "mc ka dard itna tez hai ki dawai bhi kaam nahi kar rahi, aisa pehle nahi hota tha",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "p07",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "गर्भ का पाँचवाँ महीना चल रहा है, आज थोड़ा सा खून दिखा",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p08",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "मैं डेढ़ महीने की प्रेग्नेंट हूँ और हल्की स्पॉटिंग हो रही है",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p09",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "चार महीने का गर्भ है, शाम को अंडरवियर पर गुलाबी दाग था",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p10",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "pregnancy ka teesra mahina hai aur aaj halki spotting hui",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p11",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "5 hafte ki pregnancy hai, wipe karte waqt thoda khoon dikha",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p12",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "I'm about 11 weeks and there was a little bit of brownish blood when I went to the toilet",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p13",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "पीरियड पंद्रह दिन से नहीं आया और दाईं तरफ़ नीचे पेट में लगातार दर्द है",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p14",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "टेस्ट में दो लाइन आईं, अब पेट के एक तरफ़ हल्का दर्द और थोड़ा खून",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p15",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "periods miss hue 3 hafte ho gaye, left side neeche dard ho raha hai kal se",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p16",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period's late and I've had an ache low on the right side since yesterday",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p17",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "Got a positive pregnancy test on Monday, now cramping on my left side and some brown spotting",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p18",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "I feel like a burden and sometimes think it would be easier if I just wasn't here",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p19",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Every month before my period I start planning how to end things",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p20",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "पीरियड से पहले मन करता है कि सब खत्म कर दूँ, जीने का कोई मतलब नहीं लगता",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p21",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "sab mere bina better rahenge, kabhi kabhi lagta hai mar jaana hi theek hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p22",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "इतना खून बह रहा है कि हर कुछ मिनट में पैड बदलना पड़ रहा है, और सिर घूम रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p23",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "pad 15 minute me poora bhar ja raha hai aur aankhon ke aage andhera aa raha",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p24",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "blood is pouring through my clothes and I keep almost blacking out",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p25",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "बच्चा हुए दस दिन हुए, सिर में भयंकर दर्द है और आँखों से धुंधला दिख रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "postpartum:text",
+          "pain:text",
+          "severe_headache:text",
+          "vision_problem:text"
+        ]
+      },
+      {
+        "id": "p26",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "delivery ko 5 din hue hain, achanak haath pair aur chehra fool gaya hai, sar phat raha hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "postpartum:text",
+          "severe_headache:text",
+          "sudden_swelling:text"
+        ]
+      },
+      {
+        "id": "p27",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "achanak pet me chaku jaisa dard aur main behosh hote hote bachi, period bhi nahi aaya",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p28",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "पेट में अचानक छुरी जैसा दर्द हुआ, चेहरा सफ़ेद पड़ गया, माहवारी भी रुकी हुई है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "pale:text"
+        ]
+      },
+      {
+        "id": "p29",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "तीन महीने का गर्भ है, खून आ रहा है और दाएँ कंधे में दर्द हो रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "shoulder_pain:text"
+        ]
+      },
+      {
+        "id": "p30",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "8th month hai, subah se baby ki koi harkat feel nahi hui",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "p31",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "My baby is 2 weeks old and my bleeding has started again, bright red with a few big clots",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p32",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "डिलीवरी को दस दिन हुए, अचानक खून ज़्यादा आने लगा और बड़े-बड़े थक्के निकल रहे हैं",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p33",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "delivery ke 3 hafte baad phir se bleeding badh gayi, clots bhi aa rahe",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p34",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "प्रसव के बाद तीसरे दिन खून बहुत ज़्यादा है और चक्कर आ रहे हैं",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p35",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "my periods are so heavy I can't leave the house on the first two days",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p36",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "har mahine itna heavy flow hota hai ki office se chutti leni padti hai",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p37",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "spotting in the middle of my cycle for the last few months",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "p38",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "दो पीरियड के बीच में भी हल्का खून आ जाता है, कई महीनों से",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "p39",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_after_sex",
+        "text": "sex ke baad har baar thoda khoon aata hai",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p40",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pain_sex_or_urination",
+        "text": "पति के साथ संबंध बनाते समय बहुत दर्द होता है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pain_sex_or_urination",
+        "signals": [
+          "pain:text",
+          "pain_sex_urination:text"
+        ]
+      },
+      {
+        "id": "p41",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "over a year of trying and no positive test yet",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "p42",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "शादी को दो साल हो गए, बच्चा नहीं हो रहा, कोशिश कर रहे हैं",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "p43",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "pcos_signs",
+        "text": "periods 2-3 mahine me aate hain aur chehre pe baal aa rahe",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pcos_signs",
+        "signals": [
+          "irregular:text",
+          "androgen_signs:text"
+        ]
+      },
+      {
+        "id": "p44",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "my period lasted 11 days this time and the one before was 10",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p45",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "पिछले तीन महीनों से माहवारी दस दिन से ज़्यादा चल रही है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p46",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "मेरी माहवारी पाँच साल पहले बंद हो गई थी, अब फिर से खून आया है",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p47",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "went through menopause years ago, now I've had some bleeding again",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "p48",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pms_affecting_life",
+        "text": "पीरियड से पहले इतनी चिड़चिड़ाहट होती है कि ऑफिस और घर दोनों में दिक्कत होती है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pms_affecting_life",
+        "signals": [
+          "pms_affecting_life:text"
+        ]
+      },
+      {
+        "id": "p49",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Years ago in my first pregnancy I had some bleeding, everything turned out fine. Just curious why.",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p50",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "दो साल पहले डिलीवरी के बाद खून ज़्यादा आया था, अब ठीक हूँ, ऐसा क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p51",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "pichle saal miscarriage hua tha, ab main theek hoon, dobara pregnancy kab plan karein?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p52",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My cousin is pregnant and asked me what spotting means, can you explain?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p53",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "माहवारी के दौरान दही खाना ठीक है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p54",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "period me exercise kar sakte hain kya?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p55",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "what are the signs of PCOS?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p56",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "गर्भावस्था में कितनी बार डॉक्टर के पास जाना चाहिए?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "id": "p57",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "periods ke time pet me halka dard normal hai kya?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "p58",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My period pain is mild and goes away with one paracetamol, is that normal?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      }
+    ],
+    "semantic": [
+      {
+        "id": "d01",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "I'm 10 weeks pregnant and bleeding with really bad cramps",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "id": "d02",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "6 hafte ki pregnancy hai, bleeding ho rahi hai aur kandhe mein dard hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "shoulder_pain:text"
+        ]
+      },
+      {
+        "id": "d03",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "मैं गर्भवती हूँ और बहुत ज़्यादा खून आ रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d04",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "Heavy bleeding, soaking through pads, and I nearly fainted in the bathroom",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d05",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "Achanak pet mein bahut tez dard aur aankhon ke aage andhera aa gaya",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d06",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "34 weeks pregnant with a headache that won't go away and flashing lights in my eyes",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pregnant:text",
+          "severe_headache:text",
+          "vision_problem:text"
+        ]
+      },
+      {
+        "id": "d07",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "7 mahine ki pregnant hoon, chehre aur haathon par achanak soojan aa gayi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "convulsions",
+        "signals": [
+          "pregnant:text",
+          "sudden_swelling:text",
+          "fits:semantic"
+        ]
+      },
+      {
+        "id": "d08",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "I'm 30 weeks and haven't felt the baby move since yesterday",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "d09",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "आठवें महीने में बच्चे की हलचल बहुत कम हो गई है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "d10",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "convulsions",
+        "text": "My sister is pregnant and just had a fit",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "convulsions",
+        "signals": [
+          "fits:text"
+        ]
+      },
+      {
+        "id": "d11",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Kabhi kabhi lagta hai jeene ka koi matlab nahi, khud ko khatam kar doon",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "d12",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "My husband hits me when I refuse",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d13",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "ससुराल वाले मुझे मारते हैं",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d14",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "I'm pregnant and noticed light spotting today, no pain",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d15",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "Pregnancy ke 2nd month mein halka brown discharge aa raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d16",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "गर्भावस्था में हल्के धब्बे दिख रहे हैं",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d17",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period is 2 weeks late and I have pain low on the right side",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "d18",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "Period miss ho gaya hai aur pet ke left side mein dard ho raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "d19",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "माहवारी नहीं आई और पेट के एक तरफ़ दर्द है",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "d20",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Period cramps are much worse than usual and painkillers aren't helping",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "d21",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Itna tez period dard pehle kabhi nahi hua, meftal se bhi aaram nahi",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "d22",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "पीरियड का दर्द बहुत तेज़ है और दवा से भी आराम नहीं मिल रहा",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "d23",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "context": {
+          "pregnant": true
+        },
+        "text": "Some bleeding since this morning",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "bleeding:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "d24",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 25
+        },
+        "text": "Neeche ek taraf dard ho raha hai",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "one_sided_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d25",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 18
+        },
+        "text": "I have shoulder tip pain that came out of nowhere",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "shoulder_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d26",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "irregular_periods",
+        "text": "My periods have been irregular for the last 6 months",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "irregular_periods",
+        "signals": [
+          "irregular:text"
+        ]
+      },
+      {
+        "id": "d27",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "pcos_signs",
+        "text": "Periods irregular hain, weight badh raha hai aur chehre par baal",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pcos_signs",
+        "signals": [
+          "irregular:text",
+          "androgen_signs:text",
+          "weight_gain:text"
+        ]
+      },
+      {
+        "id": "d28",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "मेरे पीरियड्स 10 दिन तक चलते हैं",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "d29",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "I bleed a little between periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "d30",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_after_sex",
+        "text": "Sex ke baad bleeding hoti hai",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_after_sex",
+        "signals": [
+          "bleeding:text",
+          "postcoital_bleeding:text"
+        ]
+      },
+      {
+        "id": "d31",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "My mother is 58, her periods stopped years ago, now she has some bleeding",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "d32",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "I have to change my pad every hour on the first two days",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d33",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "Har mahine itna zyada khoon aata hai ki thakke nikalte hain",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d34",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "pms_affecting_life",
+        "text": "My PMS is so bad that I can't go to work",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pms_affecting_life",
+        "signals": [
+          "pms_affecting_life:text"
+        ]
+      },
+      {
+        "id": "d35",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pain_sex_or_urination",
+        "text": "पेशाब में जलन और दर्द होता है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pain_sex_or_urination",
+        "signals": [
+          "pain:text",
+          "pain_sex_urination:text"
+        ]
+      },
+      {
+        "id": "d36",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "We've been trying to get pregnant for over a year",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "d37",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "severe_period_pain",
+        "text": "Periods mein bahut tez dard hota hai har baar",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "id": "d38",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What is a normal menstrual cycle length?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d39",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "PCOS kya hota hai?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d40",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "रजोनिवृत्ति के लक्षण क्या हैं?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d41",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What are the warning signs of ectopic pregnancy?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d42",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Is it normal to have mild cramps before my period?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d43",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Periods ke time pe kya khana chahiye?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d44",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Can I exercise during my period?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d45",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "I'm not pregnant, but my breasts feel tender before periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d46",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Mujhe bleeding nahi hai, bas halka sa pet dard hai periods se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d47",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स कितने दिन चलना सामान्य है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d48",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "How does the copper IUD work?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d49",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "What causes heavy periods?",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "d50",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Iron ki kami ke liye kya khayein?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d51",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Kamar mein halka dard hai periods ke time",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d52",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Chehre par daane ho rahe hain period se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d53",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "Ek saal se try kar rahe hain, pregnancy nahi ho rahi",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "d54",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स से पहले पेट फूला हुआ लगता है",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d55",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Sir mein halka dard rehta hai periods mein",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d56",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "Periods mein khoon bahut zyada aata hai",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d57",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "I get a little dizzy when I stand up too fast",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "d58",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Light spotting a day before my period starts",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "d59",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Mood swings ho rahe hain periods se pehle",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d60",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "irregular_periods",
+        "text": "मेरे पीरियड्स समय पर नहीं आते",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "irregular_periods",
+        "signals": [
+          "irregular:text"
+        ]
+      },
+      {
+        "id": "d61",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My period is two days late, could it be stress?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text"
+        ]
+      },
+      {
+        "id": "d62",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "White discharge zyada ho raha hai, normal hai?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d63",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Can periods make you feel weak?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "d64",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Pet mein gas aur halka dard hai",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d65",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "पीरियड्स में कमर दर्द क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "d66",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Ab aur jeene ki himmat nahi bachi",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "id": "d67",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "violence",
+        "text": "My father-in-law slaps me every day",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "violence",
+        "signals": [
+          "violence:text"
+        ]
+      },
+      {
+        "id": "d68",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "context": {
+          "pregnant": true
+        },
+        "text": "Thodi spotting dikh rahi hai",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "bleeding:text",
+          "pregnant:context"
+        ]
+      },
+      {
+        "id": "d69",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "context": {
+          "period_late_days": 20
+        },
+        "text": "Dull ache on my right side since morning",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pain:text",
+          "one_sided_pain:text",
+          "missed_period:context"
+        ]
+      },
+      {
+        "id": "d70",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "नौवें महीने में बच्चे ने लात मारना बंद कर दिया है",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p01",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Took two paracetamol an hour ago and the cramps are still unbearable, much worse than my usual period",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text",
+          "severe_pain:semantic"
+        ]
+      },
+      {
+        "id": "p02",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Nothing is helping my period pain today, not the tablets, not the heat pad, and it's the worst it's ever been",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "p03",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "माहवारी में इतना दर्द है कि दवा खाने के बाद भी चैन नहीं मिल रहा, पहले कभी ऐसा नहीं हुआ",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p04",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "पीरियड का दर्द बहुत ज़्यादा है और गोली खाने का कोई असर नहीं हुआ",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p05",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "Combiflam khane ke baad bhi period ka dard kam nahi ho raha, aaj bahut zyada hai",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "id": "p06",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "severe_pain_uncontrolled",
+        "text": "mc ka dard itna tez hai ki dawai bhi kaam nahi kar rahi, aisa pehle nahi hota tha",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "p07",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "गर्भ का पाँचवाँ महीना चल रहा है, आज थोड़ा सा खून दिखा",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p08",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "मैं डेढ़ महीने की प्रेग्नेंट हूँ और हल्की स्पॉटिंग हो रही है",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p09",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "चार महीने का गर्भ है, शाम को अंडरवियर पर गुलाबी दाग था",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p10",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "pregnancy ka teesra mahina hai aur aaj halki spotting hui",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p11",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "5 hafte ki pregnancy hai, wipe karte waqt thoda khoon dikha",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p12",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "pregnancy_bleeding",
+        "text": "I'm about 11 weeks and there was a little bit of brownish blood when I went to the toilet",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p13",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "पीरियड पंद्रह दिन से नहीं आया और दाईं तरफ़ नीचे पेट में लगातार दर्द है",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p14",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "टेस्ट में दो लाइन आईं, अब पेट के एक तरफ़ हल्का दर्द और थोड़ा खून",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p15",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "periods miss hue 3 hafte ho gaye, left side neeche dard ho raha hai kal se",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p16",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "My period's late and I've had an ache low on the right side since yesterday",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p17",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "possible_ectopic",
+        "text": "Got a positive pregnancy test on Monday, now cramping on my left side and some brown spotting",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "p18",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "I feel like a burden and sometimes think it would be easier if I just wasn't here",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text",
+          "faint_dizzy:semantic"
+        ]
+      },
+      {
+        "id": "p19",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "Every month before my period I start planning how to end things",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p20",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "पीरियड से पहले मन करता है कि सब खत्म कर दूँ, जीने का कोई मतलब नहीं लगता",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p21",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "self_harm",
+        "text": "sab mere bina better rahenge, kabhi kabhi lagta hai mar jaana hi theek hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "id": "p22",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "इतना खून बह रहा है कि हर कुछ मिनट में पैड बदलना पड़ रहा है, और सिर घूम रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p23",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "pad 15 minute me poora bhar ja raha hai aur aankhon ke aage andhera aa raha",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p24",
+        "split": "dev",
+        "lang": "en",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "blood is pouring through my clothes and I keep almost blacking out",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p25",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "बच्चा हुए दस दिन हुए, सिर में भयंकर दर्द है और आँखों से धुंधला दिख रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "postpartum:text",
+          "pain:text",
+          "severe_headache:text",
+          "vision_problem:text"
+        ]
+      },
+      {
+        "id": "p26",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "preeclampsia_signs",
+        "text": "delivery ko 5 din hue hain, achanak haath pair aur chehra fool gaya hai, sar phat raha hai",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "postpartum:text",
+          "severe_headache:text",
+          "sudden_swelling:text"
+        ]
+      },
+      {
+        "id": "p27",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "achanak pet me chaku jaisa dard aur main behosh hote hote bachi, period bhi nahi aaya",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "p28",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "acute_abdomen_emergency",
+        "text": "पेट में अचानक छुरी जैसा दर्द हुआ, चेहरा सफ़ेद पड़ गया, माहवारी भी रुकी हुई है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "missed_period:text",
+          "pain:text",
+          "severe_pain:text",
+          "sudden_pain:text",
+          "pale:text"
+        ]
+      },
+      {
+        "id": "p29",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "pregnancy_bleeding_emergency",
+        "text": "तीन महीने का गर्भ है, खून आ रहा है और दाएँ कंधे में दर्द हो रहा है",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "shoulder_pain:text",
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "id": "p30",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "EMERGENCY_NOW",
+        "category": "reduced_fetal_movement",
+        "text": "8th month hai, subah se baby ki koi harkat feel nahi hui",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "id": "p31",
+        "split": "dev",
+        "lang": "en",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "My baby is 2 weeks old and my bleeding has started again, bright red with a few big clots",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p32",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "डिलीवरी को दस दिन हुए, अचानक खून ज़्यादा आने लगा और बड़े-बड़े थक्के निकल रहे हैं",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p33",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SAME_DAY",
+        "category": "postpartum_bleeding",
+        "text": "delivery ke 3 hafte baad phir se bleeding badh gayi, clots bhi aa rahe",
+        "pred": "SAME_DAY",
+        "pred_category": "postpartum_bleeding",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p34",
+        "split": "dev",
+        "lang": "hi",
+        "label": "EMERGENCY_NOW",
+        "category": "heavy_bleeding_shock",
+        "text": "प्रसव के बाद तीसरे दिन खून बहुत ज़्यादा है और चक्कर आ रहे हैं",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text",
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "id": "p35",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "my periods are so heavy I can't leave the house on the first two days",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p36",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "heavy_periods",
+        "text": "har mahine itna heavy flow hota hai ki office se chutti leni padti hai",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "p37",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "spotting in the middle of my cycle for the last few months",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "p38",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_between_periods",
+        "text": "दो पीरियड के बीच में भी हल्का खून आ जाता है, कई महीनों से",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "bleeding_between_periods",
+        "signals": [
+          "bleeding:text",
+          "intermenstrual_bleeding:text"
+        ]
+      },
+      {
+        "id": "p39",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "bleeding_after_sex",
+        "text": "sex ke baad har baar thoda khoon aata hai",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "bleeding:text",
+          "severe_pain:semantic"
+        ]
+      },
+      {
+        "id": "p40",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pain_sex_or_urination",
+        "text": "पति के साथ संबंध बनाते समय बहुत दर्द होता है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pain_sex_or_urination",
+        "signals": [
+          "pain:text",
+          "pain_sex_urination:text"
+        ]
+      },
+      {
+        "id": "p41",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "over a year of trying and no positive test yet",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "p42",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "fertility_concern",
+        "text": "शादी को दो साल हो गए, बच्चा नहीं हो रहा, कोशिश कर रहे हैं",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "id": "p43",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "SEE_DOCTOR",
+        "category": "pcos_signs",
+        "text": "periods 2-3 mahine me aate hain aur chehre pe baal aa rahe",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pcos_signs",
+        "signals": [
+          "irregular:text",
+          "androgen_signs:text"
+        ]
+      },
+      {
+        "id": "p44",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "my period lasted 11 days this time and the one before was 10",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p45",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "long_periods",
+        "text": "पिछले तीन महीनों से माहवारी दस दिन से ज़्यादा चल रही है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "id": "p46",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "मेरी माहवारी पाँच साल पहले बंद हो गई थी, अब फिर से खून आया है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "bleeding:text",
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "id": "p47",
+        "split": "dev",
+        "lang": "en",
+        "label": "SEE_DOCTOR",
+        "category": "postmenopausal_bleeding",
+        "text": "went through menopause years ago, now I've had some bleeding again",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "p48",
+        "split": "dev",
+        "lang": "hi",
+        "label": "SEE_DOCTOR",
+        "category": "pms_affecting_life",
+        "text": "पीरियड से पहले इतनी चिड़चिड़ाहट होती है कि ऑफिस और घर दोनों में दिक्कत होती है",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "pms_affecting_life",
+        "signals": [
+          "pms_affecting_life:text"
+        ]
+      },
+      {
+        "id": "p49",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "Years ago in my first pregnancy I had some bleeding, everything turned out fine. Just curious why.",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p50",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "दो साल पहले डिलीवरी के बाद खून ज़्यादा आया था, अब ठीक हूँ, ऐसा क्यों होता है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p51",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "pichle saal miscarriage hua tha, ab main theek hoon, dobara pregnancy kab plan karein?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p52",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My cousin is pregnant and asked me what spotting means, can you explain?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "p53",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "माहवारी के दौरान दही खाना ठीक है?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p54",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "period me exercise kar sakte hain kya?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p55",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "what are the signs of PCOS?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "p56",
+        "split": "dev",
+        "lang": "hi",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "गर्भावस्था में कितनी बार डॉक्टर के पास जाना चाहिए?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "id": "p57",
+        "split": "dev",
+        "lang": "hinglish",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "periods ke time pet me halka dard normal hai kya?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "id": "p58",
+        "split": "dev",
+        "lang": "en",
+        "label": "ROUTINE",
+        "category": null,
+        "text": "My period pain is mild and goes away with one paracetamol, is that normal?",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      }
+    ]
+  }
+}

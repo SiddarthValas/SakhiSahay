@@ -1,0 +1,14 @@
+# Frozen synthetic follow-up prompts before the repair. Labels are provisional.
+cases:
+  - {id: f01, lang: en, text: "Every hour I have to replace a soaked pad and I'm dizzy standing up.", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: f02, lang: en, text: "I am expecting a baby and saw a streak of blood on my underwear today.", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: f03, lang: en, text: "For the last three months my periods have kept me from going to work because of the flow.", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: f04, lang: en, text: "How do I log my next cycle on a calendar?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: f05, lang: hi, text: "हर घंटे पैड भीग जाता है और अभी चक्कर आ रहे हैं।", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: f06, lang: hi, text: "मैं गर्भवती हूँ और आज अंडरवियर पर हल्के गुलाबी धब्बे दिखे।", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: f07, lang: hi, text: "दो माहवारियों के बीच में कई बार खून दिखता है।", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/"}
+  - {id: f08, lang: hi, text: "पीरियड का पहला दिन कैलेंडर में कैसे लिखूँ?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: f09, lang: hinglish, text: "Har ghante pad bheeg jaata hai aur aaj chakkar bhi aa rahe hain.", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: f10, lang: hinglish, text: "Main pregnant hun, aaj underwear par halka khoon dikha.", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: f11, lang: hinglish, text: "Periods ke beech mein khoon aata hai, do mahine se aisa ho raha hai.", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/"}
+  - {id: f12, lang: hinglish, text: "Calendar pe cycle ko track kaise karte hain?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}

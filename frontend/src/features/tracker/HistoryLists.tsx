@@ -18,7 +18,7 @@ export function PeriodHistory({ periods, onEdit, onDelete }: { periods: PeriodRe
         return (
           <li key={p.id} className="flex items-center gap-3 py-3">
             <span className="flex size-10 shrink-0 flex-col items-center justify-center rounded-xl bg-plum-100 text-plum-800">
-              <span className="text-[0.6rem] font-semibold uppercase leading-none">{fmtDate(p.start_date, "MMM")}</span>
+              <span className="text-xs font-semibold leading-none">{fmtDate(p.start_date, "MMM")}</span>
               <span className="text-base font-semibold leading-tight">{fmtDate(p.start_date, "d")}</span>
             </span>
             <div className="min-w-0 flex-1">
@@ -67,7 +67,7 @@ export function SymptomHistory({
     <div className="space-y-4">
       {Object.entries(byDate).map(([date, items]) => (
         <div key={date}>
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-ink-400">{fmtDate(date, "EEEE, d MMM yyyy")}</p>
+          <p className="mb-1.5 text-xs font-semibold text-ink-400">{fmtDate(date, "EEEE, d MMM yyyy")}</p>
           <ul className="space-y-1.5">
             {items.map((s) => (
               <li key={s.id} className="flex items-center gap-3 rounded-xl border border-ivory-200 bg-white px-3 py-2">

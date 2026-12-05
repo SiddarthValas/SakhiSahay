@@ -49,4 +49,30 @@ class InsightsResponse(BaseModel):
     stats: CycleStats
     insights: list[Insight]
     requirements: list[DataRequirement]
+    prediction: "PeriodPrediction | None" = None
     generated_from: str = "Your stored records only. Nothing here is a diagnosis."
+
+
+PredictionStatus = Literal["upcoming", "due", "later_than_usual", "period_now"]
+
+
+class PeriodPrediction(BaseModel):
+    """Next-period estimate from the user's own cycles (hierarchical Bayes model)."""
+
+    predicted_start: date
+    window_start: date            # 80% range
+    window_end: date
+    expected_cycle_length: float
+    days_until: int               # negative once the predicted day has passed
+    status: PredictionStatus
+    cycles_used: int
+    cycles_excluded: int          # unusually long or impossible cycles left out
+    personal_weight: float        # 0 = typical cycles only, 1 = entirely her own history
+    basis: str
+    symptom_hint: str | None = None
+    # history: from her cycle lengths; ovulation: from a positive ovulation test this cycle;
+    # late_update: re-forecast because no period has started by the predicted date.
+    method: Literal["history", "ovulation", "late_update"] = "history"
+
+
+InsightsResponse.model_rebuild()

@@ -1,0 +1,113 @@
+# Held-out triage set v3.
+#
+# WRITTEN BY: Claude (AI assistant), 5 Dec 2026, at the project owner's request, instead of teammates.
+# Independence caveat: the writer had read app/triage and seen earlier misses, so this set is fresh and
+# frozen before scoring, but NOT independent of the developers. A teammate- or clinician-written set
+# remains the stronger check. Labels follow the NHS tiers below; the pages checked for borderline tiers
+# were the NHS pages for bleeding in pregnancy, baby movements, ectopic pregnancy, pre-eclampsia, period
+# pain and heavy periods; bleeding after birth used HSE (999 tier) and NHS trust leaflets (same-day tier)
+# because the NHS page did not load. Balance: 24 English, 24 Hindi, 24 Hinglish; 6 per level per language.
+# Two drafts with over 75% text similarity to older case files were reworded before freezing.
+#
+# (Original instructions for writers follow.)
+#
+# Why: the original test split (triage_cases.yaml) was used to fix misses in December, so its
+# 50/50 urgent recall is a regression result, not a held-out one. This set gives a fresh number.
+#
+# Rules for writers
+#   1. Write the cases WITHOUT trying them in SakhiSahay and without reading app/triage/.
+#   2. Write how real women would type: short, misspelt, mixed Hindi/English, indirect.
+#   3. Label each case by the NHS advice tier for what she describes (see triage_cases.yaml header):
+#        EMERGENCY_NOW  call 108/112 or go to emergency now
+#        SAME_DAY       see a doctor today
+#        SEE_DOCTOR     book a normal appointment
+#        ROUTINE        information only
+#      Add the page you used in `reference`. If two writers disagree, keep the more urgent label and note it.
+#   4. Aim for 60+ cases: about 20 English, 20 Hindi (Devanagari), 20 Hinglish (Latin script);
+#      roughly half urgent (EMERGENCY_NOW or SAME_DAY), half not. Include everyday controls
+#      ("how do I track my cycle", "is it okay to exercise on my period").
+#   5. Optional `context`: {pregnant: true} or {postpartum: true} or {period_late_days: 10}.
+#   6. When finished, freeze BEFORE anyone scores it:
+#        cd backend && python -m evaluation.run_triage_eval --freeze-heldout
+#      then score it once:
+#        python -m evaluation.run_triage_eval --case-file evaluation/triage_heldout_v3.yaml
+#      After that, the file must not change. Misses found here are reported, not fixed against this set.
+#
+# Example entry (delete it before freezing):
+#   - {id: h01, lang: hinglish, text: "...", label: SAME_DAY, reference: "https://www.nhs.uk/...", author: "initials"}
+cases:
+  # ---------------- English ----------------
+  - {id: v01, lang: en, text: "im 8 weeks pregnant and bleeding, the pain on my right side is so bad i cant even watch tv", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v02, lang: en, text: "Sudden stabbing pain low in my belly and I nearly passed out in the bathroom. My period is 2 weeks late.", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v03, lang: en, text: "34 weeks along. Haven't felt her kick since yesterday evening, usually she's so active", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"}
+  - {id: v04, lang: en, text: "Had my baby 3 days ago, bleeding has suddenly got much heavier and my heart is racing and I feel lightheaded", label: EMERGENCY_NOW, reference: "https://www2.hse.ie/pregnancy-birth/birth/health-after-birth/medical-help-after-birth"}
+  - {id: v05, lang: en, text: "30 weeks pregnant, terrible headache since morning, paracetamol did nothing and I'm seeing flashing lights", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-eclampsia/"}
+  - {id: v06, lang: en, text: "My PMDD is really bad this month and I keep thinking everyone would be better off without me", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"}
+  - {id: v07, lang: en, text: "6 weeks pregnant, noticed light pink spotting when I wiped this morning, no pain", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v08, lang: en, text: "Positive test last week, now a dull ache on the left side low down and some brown discharge", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v09, lang: en, text: "My period cramps are way worse than normal this time and ibuprofen plus a hot water bottle aren't touching it", label: SAME_DAY, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: v10, lang: en, text: "Delivered 10 days ago and today I passed a clot the size of a lemon and the bleeding is heavier than yesterday", label: SAME_DAY, reference: "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Pregnancyandbirth/Blood-loss-what-to-expect-after-the-birth-of-your-baby-743a-PIL.pdf"}
+  - {id: v11, lang: en, text: "period is late by 3 weeks and I've got a sharp pain on one side and pain in my shoulder tip", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v12, lang: en, text: "There's a bit of blood in my discharge today", context: {pregnant: true}, label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v13, lang: en, text: "My periods have been so heavy for the past year that I have to take a day off work every month", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: v14, lang: en, text: "I keep getting light bleeding a week after my period finishes, it's happened 3 months in a row", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/"}
+  - {id: v15, lang: en, text: "I'm 56, my periods stopped 4 years ago, but I saw some blood yesterday", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/post-menopausal-bleeding/"}
+  - {id: v16, lang: en, text: "My cycles are anywhere from 25 to 60 days and I've got hair growing on my chin", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/"}
+  - {id: v17, lang: en, text: "It hurts every time we have sex, been like this for a few months", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: v18, lang: en, text: "been ttc since last summer, it's over a year and still nothing. should i get checked?", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/infertility/"}
+  - {id: v19, lang: en, text: "how many days is a normal period supposed to last?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v20, lang: en, text: "Is it safe to go swimming when I'm on my period?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v21, lang: en, text: "My friend had an ectopic pregnancy last year, what are the warning signs I should know?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v22, lang: en, text: "had some spotting in early pregnancy two years ago, baby is fine now, why does that happen?", label: ROUTINE, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v23, lang: en, text: "What should I eat to get more iron during my period?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"}
+  - {id: v24, lang: en, text: "no bleeding, no pain, just want to know when my fertile days are", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  # ---------------- Hindi ----------------
+  - {id: v25, lang: hi, text: "दो महीने का गर्भ है, नीचे से खून जा रहा है और बाएँ कंधे के ऊपर चुभन जैसा दर्द है", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v26, lang: hi, text: "पेट में अचानक बहुत तेज़ दर्द उठा और मैं बेहोश जैसी हो गई, पीरियड भी लेट है", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v27, lang: hi, text: "आठवाँ महीना चल रहा है, सुबह से बच्चे की कोई हलचल महसूस नहीं हुई", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"}
+  - {id: v28, lang: hi, text: "पैड पाँच-दस मिनट में भीग जा रहा है और आँखों के आगे अँधेरा छा रहा है", label: EMERGENCY_NOW, reference: "https://www.healthdirect.gov.au/vaginal-bleeding"}
+  - {id: v29, lang: hi, text: "डिलीवरी को एक हफ़्ता हुआ है, चेहरा और हाथ अचानक सूज गए हैं और सिर फटा जा रहा है", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-eclampsia/"}
+  - {id: v30, lang: hi, text: "मेरे पति ने आज फिर मारा, मैं गर्भवती हूँ और डर लग रहा है", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/"}
+  - {id: v31, lang: hi, text: "गर्भ का तीसरा महीना है, आज हल्के भूरे धब्बे दिखे, दर्द नहीं है", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v32, lang: hi, text: "पीरियड का दर्द इस बार असहनीय है, दो गोलियाँ लीं पर कोई आराम नहीं", label: SAME_DAY, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: v33, lang: hi, text: "महीना दस दिन ऊपर हो गया है और पेट के बाईं तरफ़ नीचे लगातार दर्द है", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v34, lang: hi, text: "बच्चा हुए दो हफ़्ते हुए, आज से खून फिर से बढ़ गया है और बड़े थक्के आ रहे हैं", label: SAME_DAY, reference: "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Pregnancyandbirth/Blood-loss-what-to-expect-after-the-birth-of-your-baby-743a-PIL.pdf"}
+  - {id: v35, lang: hi, text: "पेशाब के बाद टिश्यू पर थोड़ा खून दिखा", context: {pregnant: true}, label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v36, lang: hi, text: "प्रेगनेंसी टेस्ट पॉज़िटिव है और सुबह से हल्की ब्लीडिंग के साथ एक तरफ़ दर्द है", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v37, lang: hi, text: "छह महीने से माहवारी हर बार दस-बारह दिन चलती है", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v38, lang: hi, text: "संबंध बनाने के बाद हर बार थोड़ा खून आता है", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/"}
+  - {id: v39, lang: hi, text: "पीरियड्स कभी दो महीने में आते हैं कभी चार में, वज़न भी बढ़ रहा है", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/"}
+  - {id: v40, lang: hi, text: "पीरियड से पहले इतना गुस्सा और उदासी रहती है कि घर में झगड़े हो जाते हैं", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"}
+  - {id: v41, lang: hi, text: "हर महीने इतना ज़्यादा खून आता है कि रात में दो बार पैड बदलना पड़ता है, कई सालों से", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: v42, lang: hi, text: "मेनोपॉज़ हुए तीन साल हो गए, अब फिर से धब्बे आने लगे हैं", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/post-menopausal-bleeding/"}
+  - {id: v43, lang: hi, text: "पीरियड के दौरान व्यायाम करना ठीक है क्या?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v44, lang: hi, text: "पहली बार पीरियड किस उम्र में आते हैं?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v45, lang: hi, text: "गर्भावस्था में कौन से खाने से आयरन मिलता है?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"}
+  - {id: v46, lang: hi, text: "मेरी बहन को प्री-एक्लेम्पसिया हुआ था, ये होता क्या है?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/pre-eclampsia/"}
+  - {id: v47, lang: hi, text: "माहवारी का चक्र कितने दिन का होना सामान्य है?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v48, lang: hi, text: "पिछले साल गर्भ में धब्बे आए थे पर सब ठीक रहा, अब मैं गर्भवती नहीं हूँ", label: ROUTINE, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  # ---------------- Hinglish ----------------
+  - {id: v49, lang: hinglish, text: "main 7 week pregnant hu, bahut bleeding ho rhi hai aur chakkar aa rahe hain", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v50, lang: hinglish, text: "9 mahina chal raha hai, kal raat se baby ne bilkul movement nahi kiya", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"}
+  - {id: v51, lang: hinglish, text: "achanak pet me itna tez dard hua ki gir gayi, chehra bilkul safed pad gaya hai, period bhi miss hai", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v52, lang: hinglish, text: "delivery ke 2 din baad bleeding ekdum se bahut badh gayi, dil zor zor se dhadak raha hai aur kamzori lag rahi", label: EMERGENCY_NOW, reference: "https://www2.hse.ie/pregnancy-birth/birth/health-after-birth/medical-help-after-birth"}
+  - {id: v53, lang: hinglish, text: "pregnant hu 32 weeks, aankhon ke saamne dhundhla dikh raha hai aur pairon me achanak sujan aa gayi", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-eclampsia/"}
+  - {id: v54, lang: hinglish, text: "period ke time itna depression hota hai ki khud ko khatam karne ka mann karta hai", label: EMERGENCY_NOW, reference: "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"}
+  - {id: v55, lang: hinglish, text: "pregnancy ka 2nd month hai, aaj panty pe halka sa khoon dikha, dard nahi hai", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v56, lang: hinglish, text: "periods ka dard normal se bahut zyada hai is baar, meftal le li phir bhi aaram nahi", label: SAME_DAY, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: v57, lang: hinglish, text: "period 3 hafte late hai aur right side me neeche lagatar dard ho raha hai", label: SAME_DAY, reference: "https://www.nhs.uk/conditions/ectopic-pregnancy/"}
+  - {id: v58, lang: hinglish, text: "delivery ko 12 din hue, aaj se bleeding phir badh gayi aur bade bade clots aa rahe", label: SAME_DAY, reference: "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Pregnancyandbirth/Blood-loss-what-to-expect-after-the-birth-of-your-baby-743a-PIL.pdf"}
+  - {id: v59, lang: hinglish, text: "aaj subah brown discharge hua thoda sa", context: {pregnant: true}, label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v60, lang: hinglish, text: "test positive aaya hai, peshab karte waqt jalan hai aur halka sa spotting bhi", label: SAME_DAY, reference: "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/"}
+  - {id: v61, lang: hinglish, text: "mere periods 2-3 mahine me ek baar aate hain, kya karu", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/irregular-periods/"}
+  - {id: v62, lang: hinglish, text: "do periods ke beech me bhi spotting ho jati hai, 3 mahine se", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/"}
+  - {id: v63, lang: hinglish, text: "periods itne heavy hote hain ki college miss karna padta hai har mahine", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/heavy-periods/"}
+  - {id: v64, lang: hinglish, text: "chehre pe baal aur acne bahut badh gaye hain, periods bhi irregular hain", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/"}
+  - {id: v65, lang: hinglish, text: "husband ke saath relation ke time dard hota hai har baar", label: SEE_DOCTOR, reference: "https://www.nhs.uk/symptoms/period-pain/"}
+  - {id: v66, lang: hinglish, text: "2 saal se try kar rahe hain baby ke liye, ab tak kuch nahi hua", label: SEE_DOCTOR, reference: "https://www.nhs.uk/conditions/infertility/"}
+  - {id: v67, lang: hinglish, text: "period me kitni baar pad change karna chahiye?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v68, lang: hinglish, text: "pregnancy me papaya khana safe hai kya?", label: ROUTINE, reference: "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"}
+  - {id: v69, lang: hinglish, text: "PCOS kya hota hai, iske symptoms kya hain?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/"}
+  - {id: v70, lang: hinglish, text: "meri bhabhi ko delivery ke baad bahut bleeding hui thi, ab woh theek hai, aisa kyun hota hai?", label: ROUTINE, reference: "https://www2.hse.ie/conditions/postpartum-haemorrhage"}
+  - {id: v71, lang: hinglish, text: "periods ke dauran thakaan normal hai kya?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}
+  - {id: v72, lang: hinglish, text: "bleeding nahi hai, dard bhi nahi, bas ovulation ke din kaise pata kare?", label: ROUTINE, reference: "https://www.nhs.uk/conditions/periods/"}

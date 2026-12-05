@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 from app.rag.vector_store import ScoredChunk
 
-MARKER_RE = re.compile(r"\[S(\d{1,2})\]")
+MARKER_RE = re.compile(r"\[\s*S\s*([0-9]+)\s*\]|【\s*S\s*([0-9]+)\s*】", re.IGNORECASE)
 URL_RE = re.compile(r"https?://[^\s)\]>\"']+")
 
 
@@ -34,11 +34,12 @@ def validate_citations(answer: str, chunks: list[ScoredChunk]) -> ValidatedAnswe
 
     def _marker(match: re.Match[str]) -> str:
         nonlocal removed_markers
-        idx = int(match.group(1))
+        digits = match.group(1) or match.group(2)
+        idx = int(digits) if len(digits) <= 2 else 0
         if idx in allowed:
             if idx not in cited:
                 cited.append(idx)
-            return match.group(0)
+            return f"[S{idx}]"
         removed_markers += 1
         return ""
 

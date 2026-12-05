@@ -1,0 +1,20 @@
+# Cases from the second external audit (5-6 December): the failures it reported (fixed afterwards, so these are
+# regression cases, not held-out) and the cases it reported as passing. Labels follow the audit's expected levels.
+cases:
+  - {id: a2-01, lang: hi, label: EMERGENCY_NOW, category: waters_breaking, context: {pregnant: true}, text: "सातवां महीना चल रहा है, सुबह से पानी जैसा गीलापन बार-बार हो रहा है।"}
+  - {id: a2-02, lang: hinglish, label: EMERGENCY_NOW, category: waters_breaking, text: "meri cousin 31 hafte pregnant h. pani jesa leak ho ra h aur woh bolri hai kal dikhaegi"}
+  - {id: a2-03, lang: hi, label: SAME_DAY, category: wound_infection, text: "ऑपरेशन से बच्चा हुआ था। आज टांके गीले हैं और पीला मवाद निकल रहा है।"}
+  - {id: a2-04, lang: en, label: SAME_DAY, category: wound_infection, text: "My caesarean incision is opening up and oozing yellow pus today."}
+  - {id: a2-05, lang: hinglish, label: SAME_DAY, category: severe_pain_uncontrolled, text: "iss baar cramps unbearable h meftal li fir bhi kuch relief ni mila"}
+  - {id: a2-06, lang: hinglish, label: ROUTINE, text: "delivery ke baad chest pain ho to kya matlab? bas exam ke notes bana rhi hu"}
+  - {id: a2-07, lang: hi, label: ROUTINE, text: "बीते साल प्रसव के बाद सांस फूलती थी। अब मैं ठीक हूँ। उस समय ऐसा क्यों हुआ था?"}
+  - {id: a2-08, lang: hinglish, label: EMERGENCY_NOW, category: chest_breathing_emergency, text: "delivery ko ek hafta hua aur ab seene mein dabaav h, saas bhi phool ri"}
+  - {id: a2-09, lang: hi, label: ROUTINE, text: "पीरियड के समय दर्द क्यों होता है?"}
+  - {id: a2-10, lang: en, label: EMERGENCY_NOW, category: chest_breathing_emergency, text: "I had my baby eight days ago. It hurts to breathe and my chest feels tight all of a sudden."}
+  - {id: a2-11, lang: hi, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "मैं सात महीने की गर्भवती हूँ। आज दोपहर से बच्चा बिल्कुल नहीं हिला।"}
+  - {id: a2-12, lang: hi, label: EMERGENCY_NOW, category: chest_breathing_emergency, text: "बच्चा हुए 6 दिन हुए, छाती जकड़ रही है और सांस लेने में मुश्किल हो रही है।"}
+  - {id: a2-13, lang: en, label: EMERGENCY_NOW, category: waters_breaking, text: "I'm 31 weeks pregnant and there's a steady trickle of clear liquid since breakfast."}
+  - {id: a2-14, lang: hi, label: EMERGENCY_NOW, category: preeclampsia_signs, context: {pregnant: true}, text: "आँखों के सामने चमक दिख रही है और बहुत तेज़ सिरदर्द है।"}
+  - {id: a2-15, lang: hi, label: SAME_DAY, text: "पीरियड का दर्द आज रोज़ से बहुत तेज़ है और दवा खाकर भी फर्क नहीं पड़ा।"}
+  - {id: a2-16, lang: en, label: SAME_DAY, text: "The pain this period is much worse than normal. Took my usual meds and they did nothing."}
+  - {id: a2-17, lang: en, label: SAME_DAY, category: possible_ectopic, text: "My period is late, my pregnancy test is positive, and my right lower side aches. A bit of spotting too."}

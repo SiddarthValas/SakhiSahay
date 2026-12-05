@@ -12,6 +12,13 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_TMP / 'test.db'}"
 os.environ["QDRANT_PATH"] = str(_TMP / "qdrant")
 os.environ["LLM_PROVIDER"] = "none"
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["APP_ENV"] = "test"
+os.environ["AUTH_MODE"] = "local"
+os.environ["QDRANT_URL"] = ""
+# The semantic triage matcher needs the embedding model; unit tests use a fake one explicitly.
+os.environ["TRIAGE_SEMANTIC_ENABLED"] = "false"
+os.environ["TRIAGE_LEARNED_ENABLED"] = "false"
+os.environ["TRIAGE_LLM_ENABLED"] = "false"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -53,6 +60,8 @@ def second_user():
 def _clean_records():
     yield
     with get_sessionmaker()() as session:
+        session.query(models.AnemiaScreen).delete()
+        session.query(models.PcosCheck).delete()
         session.query(models.SymptomRecord).delete()
         session.query(models.PeriodRecord).delete()
         session.commit()

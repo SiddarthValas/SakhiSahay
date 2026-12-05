@@ -1,76 +1,92 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/500.css";
+@import "@fontsource/mukta/600.css";
+@import "@fontsource/mukta/700.css";
 @import "@fontsource/noto-sans-devanagari/400.css";
 @import "@fontsource/noto-sans-devanagari/500.css";
 @import "@fontsource/noto-sans-devanagari/600.css";
 
 /* ---------------------------------------------------------------------------
-   SakhiSahay design tokens
-   Palette: warm ivory surfaces, deep plum primary, soft lavender secondary,
-   restrained rose accent, sage for positive states, warm charcoal text.
-   All text/background pairs below were checked against WCAG AA (4.5:1 body).
+   SakhiSahay design tokens (v2, "warm premium")
+   Mulberry (deep primary), rani pink (accent: period days, primary actions),
+   haldi (predicted window, highlights), petal (pink-tinted page, not cream),
+   plum-tinted ink. Type: Bricolage Grotesque for headings, Mukta (an Indian
+   typeface covering Latin and Devanagari) for everything else, so English and
+   Hindi share one voice. Token names are kept from v1 so every page picks up
+   the new palette; text/background pairs were re-checked for WCAG AA.
 --------------------------------------------------------------------------- */
 @theme {
-  --font-display: "Fraunces Variable", "Noto Sans Devanagari", ui-serif, Georgia, serif;
-  --font-sans: "Noto Sans Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Mukta", "Noto Sans Devanagari", ui-sans-serif, sans-serif;
+  --font-sans: "Mukta", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ivory-50: #fdfbf8;
-  --color-ivory-100: #faf6f1;
-  --color-ivory-200: #f3ece4;
-  --color-ivory-300: #e9dfd4;
+  /* petal surfaces */
+  --color-ivory-50: #fdfafc;
+  --color-ivory-100: #f7eff3;
+  --color-ivory-200: #f0e3ea;
+  --color-ivory-300: #e3d1db;
 
-  --color-plum-50: #f7eff4;
-  --color-plum-100: #efdfe8;
-  --color-plum-200: #dcbcce;
-  --color-plum-300: #c292ad;
-  --color-plum-400: #a66b8c;
-  --color-plum-500: #8a4b6f;
-  --color-plum-600: #70385a;
-  --color-plum-700: #5b2a4e;
-  --color-plum-800: #44203b;
-  --color-plum-900: #2d1527;
+  /* mulberry */
+  --color-plum-50: #f9eef4;
+  --color-plum-100: #f1dce8;
+  --color-plum-200: #e2bad0;
+  --color-plum-300: #c98fb0;
+  --color-plum-400: #a8628a;
+  --color-plum-500: #85406a;
+  --color-plum-600: #682b54;
+  --color-plum-700: #4a1d3f;
+  --color-plum-800: #3a1632;
+  --color-plum-900: #260e21;
 
-  --color-lavender-100: #eeebf7;
-  --color-lavender-200: #dcd6ee;
-  --color-lavender-300: #bdb2df;
-  --color-lavender-500: #7f6db5;
-  --color-lavender-700: #564795;
+  --color-lavender-100: #efeaf8;
+  --color-lavender-200: #ddd4f0;
+  --color-lavender-300: #bdb0e0;
+  --color-lavender-500: #7d68b8;
+  --color-lavender-700: #523f93;
 
-  --color-rose-100: #fbe9ed;
-  --color-rose-200: #f5cfd8;
-  --color-rose-300: #ecaab9;
-  --color-rose-500: #d4657f;
-  --color-rose-700: #a33f58;
+  /* rani pink */
+  --color-rose-100: #fce6ef;
+  --color-rose-200: #f8c6da;
+  --color-rose-300: #f09bbd;
+  --color-rose-500: #d4317a;
+  --color-rose-700: #a01f5a;
 
-  --color-sage-100: #e8efe9;
-  --color-sage-200: #cfdfd2;
-  --color-sage-500: #6b9873;
-  --color-sage-700: #456b4c;
+  /* haldi */
+  --color-haldi-100: #fdf1dc;
+  --color-haldi-300: #f3c877;
+  --color-haldi-400: #e8a33d;
+  --color-haldi-600: #b46f0c;
 
-  --color-amber-100: #fcf1dd;
-  --color-amber-200: #f6dfb3;
-  --color-amber-600: #a86f0b;
-  --color-amber-800: #6f4a06;
+  --color-sage-100: #e6f0ea;
+  --color-sage-200: #cbe0d3;
+  --color-sage-500: #4f9070;
+  --color-sage-700: #2f6a4c;
 
-  --color-danger-100: #fce8e6;
-  --color-danger-200: #f6c9c5;
-  --color-danger-600: #b9382e;
-  --color-danger-800: #7f241c;
+  --color-amber-100: #fdf1dc;
+  --color-amber-200: #f8dda9;
+  --color-amber-600: #b46f0c;
+  --color-amber-800: #6c4506;
 
-  --color-ink-900: #2b2327;
-  --color-ink-700: #4b4046;
-  --color-ink-500: #6e6267;
-  --color-ink-400: #8d8186;
-  --color-ink-300: #b5aaaf;
+  --color-danger-100: #fde8e7;
+  --color-danger-200: #f7c9c5;
+  --color-danger-600: #bb3329;
+  --color-danger-800: #82211a;
 
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
-  --radius-3xl: 2.25rem;
+  /* plum-tinted ink */
+  --color-ink-900: #2a1724;
+  --color-ink-700: #4e3a47;
+  --color-ink-500: #6f5b67;
+  --color-ink-400: #8e7b86;
+  --color-ink-300: #baa9b3;
 
-  --shadow-soft: 0 1px 2px rgba(43, 35, 39, 0.04), 0 10px 30px -14px rgba(91, 42, 78, 0.22);
-  --shadow-lift: 0 2px 4px rgba(43, 35, 39, 0.05), 0 18px 40px -16px rgba(91, 42, 78, 0.28);
-  --shadow-ring: 0 0 0 3px rgba(127, 109, 181, 0.35);
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 2rem;
+
+  --shadow-soft: 0 1px 0 rgba(42, 23, 36, 0.03), 0 10px 28px -20px rgba(74, 29, 63, 0.35);
+  --shadow-lift: 0 1px 0 rgba(42, 23, 36, 0.04), 0 22px 48px -24px rgba(74, 29, 63, 0.45);
+  --shadow-ring: 0 0 0 3px rgba(212, 49, 122, 0.35);
 }
 
 @layer base {
@@ -79,6 +95,7 @@
     color: var(--color-ink-900);
     background-color: var(--color-ivory-100);
     -webkit-font-smoothing: antialiased;
+    accent-color: var(--color-rose-500);
     text-rendering: optimizeLegibility;
   }
   body {
@@ -86,8 +103,12 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 72, "SOFT" 60, "WONK" 0;
-    letter-spacing: -0.012em;
+    font-optical-sizing: auto;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  body {
+    line-height: 1.55;
   }
   :lang(hi) {
     font-family: "Noto Sans Devanagari", var(--font-sans);
@@ -113,13 +134,49 @@
 
 @layer components {
   .card {
-    @apply bg-white rounded-2xl border border-ivory-300/70 shadow-soft;
+    @apply bg-white rounded-3xl border border-ivory-300/80 shadow-soft;
   }
   .card-muted {
     @apply bg-ivory-50 rounded-2xl border border-ivory-300/70;
   }
   .eyebrow {
-    @apply text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-plum-500;
+    @apply text-sm font-medium text-plum-500;
+  }
+
+  /* Fine grain for dark surfaces (sidebar, hero). */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Cursor spotlight on option tiles (pointer devices only; set by useSpotlight). */
+  .spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  @media (hover: hover) {
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 49, 122, 0.1), transparent 65%);
+    }
+    .spotlight:hover::before {
+      opacity: 1;
+    }
   }
   .prose-answer {
     @apply text-[0.98rem] leading-7 text-ink-900;
@@ -147,3 +204,256 @@
 .typing-dot { animation: pulse-dot 1.2s infinite ease-in-out; }
 .typing-dot:nth-child(2) { animation-delay: 0.15s; }
 .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Printing (visit summary): plain white paper, no app background. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body:has(> #visit-note-print) > #root {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme ("night mulberry"). Screen only: printed visit summaries stay light.
+   Surfaces become deep aubergine, ink becomes warm off-white, tints become
+   low-light washes of the same hue. A few colours are used both as background
+   and as text (mulberry, white), so those get targeted rules below.
+--------------------------------------------------------------------------- */
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --color-ivory-50: #1c0f18;
+    --color-ivory-100: #120910;
+    --color-ivory-200: #24141f;
+    --color-ivory-300: #36222f;
+
+    --color-ink-900: #f7eef3;
+    --color-ink-700: #e0d0d9;
+    --color-ink-500: #b9a5b1;
+    --color-ink-400: #94808c;
+    --color-ink-300: #685560;
+
+    --color-plum-50: #261321;
+    --color-plum-100: #31182b;
+    --color-plum-200: #4a2643;
+    --color-plum-300: #6f3b62;
+    --color-plum-400: #9c5a8a;
+    --color-plum-500: #d89cc1;
+    --color-plum-600: #b9609a;
+    --color-plum-700: #c03d82;
+    --color-plum-800: #1b0c18;
+    --color-plum-900: #0d050b;
+
+    --color-rose-100: #3a1427;
+    --color-rose-200: #56203c;
+    --color-rose-700: #f59ac2;
+
+    --color-lavender-100: #221a33;
+    --color-lavender-200: #382b50;
+    --color-lavender-700: #c9bcf3;
+
+    --color-sage-100: #12271c;
+    --color-sage-200: #1d3d2b;
+    --color-sage-700: #93d6b0;
+
+    --color-amber-100: #2c2010;
+    --color-amber-200: #483415;
+    --color-amber-600: #e5a540;
+    --color-amber-800: #f2cb80;
+
+    --color-haldi-100: #2c2010;
+
+    --color-danger-100: #3a1513;
+    --color-danger-200: #5a211d;
+    --color-danger-600: #f07a6f;
+    --color-danger-800: #f7aba3;
+
+    --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 34px -20px rgba(0, 0, 0, 0.8);
+    --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 26px 60px -26px rgba(0, 0, 0, 0.9);
+  }
+
+  .dark .card {
+    background-color: #1a0e17;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .dark .bg-white,
+  .dark .hover\:bg-white:hover {
+    background-color: #1a0e17;
+  }
+  .dark .bg-white\/80,
+  .dark .bg-white\/90,
+  .dark .bg-white\/95 {
+    background-color: rgba(26, 14, 23, 0.78);
+  }
+  .dark .border-white\/60 {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  /* mulberry used as text: lift it so it reads on dark surfaces */
+  .dark .text-plum-900,
+  .dark .text-plum-800,
+  .dark .hover\:text-plum-800:hover {
+    color: #f4d6e6;
+  }
+  .dark .text-plum-700 {
+    color: #eaa9cd;
+  }
+  .dark .text-plum-600 {
+    color: #e294c0;
+  }
+  /* light-on-dark text that sits on the (always dark) sidebar and hero */
+  .dark .text-plum-100,
+  .dark .text-plum-100\/80,
+  .dark .text-plum-100\/90 {
+    color: rgba(241, 220, 232, 0.86);
+  }
+  .dark .text-plum-200,
+  .dark .text-plum-200\/80,
+  .dark .fill-plum-200 {
+    color: #d9b3c8;
+    fill: #d9b3c8;
+  }
+  .dark .bg-ink-900 {
+    background-color: #f7eef3;
+    color: #120910;
+  }
+  .dark .hover\:bg-rose-700:hover {
+    background-color: #b8246a;
+  }
+  .dark .bg-plum-800 {
+    background-color: #1b0c18;
+  }
+  .dark aside.bg-plum-800 {
+    background-color: #0f070d;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .dark ::selection {
+    background: #6f3b62;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Anonymous mode: the mulberry and rani give way to cool graphite and a soft
+   violet, so it is obvious at a glance that this tab is not using her records.
+--------------------------------------------------------------------------- */
+@media screen {
+  .anon {
+    --color-ivory-50: #fbfbfd;
+    --color-ivory-100: #f2f2f7;
+    --color-ivory-200: #e8e8f0;
+    --color-ivory-300: #d9d9e4;
+
+    --color-ink-900: #1c1b29;
+    --color-ink-700: #3c3a4f;
+    --color-ink-500: #67657c;
+    --color-ink-400: #8c8aa0;
+    --color-ink-300: #b5b3c5;
+
+    --color-plum-50: #f0eff7;
+    --color-plum-100: #e2e0ef;
+    --color-plum-200: #c6c3dc;
+    --color-plum-300: #a29ec2;
+    --color-plum-400: #7d78a3;
+    --color-plum-500: #5f5a86;
+    --color-plum-600: #47426b;
+    --color-plum-700: #343052;
+    --color-plum-800: #201d33;
+    --color-plum-900: #14121f;
+
+    --color-rose-100: #edeafe;
+    --color-rose-200: #dad4fd;
+    --color-rose-300: #b7acfa;
+    --color-rose-500: #8a7cf5;
+    --color-rose-700: #6a5ae0;
+  }
+  .anon ::selection {
+    background: #c6c3dc;
+  }
+
+  .dark.anon {
+    --color-ivory-50: #14141d;
+    --color-ivory-100: #0c0c12;
+    --color-ivory-200: #1a1a25;
+    --color-ivory-300: #2a2a39;
+
+    --color-ink-900: #efeff6;
+    --color-ink-700: #d3d2e0;
+    --color-ink-500: #a5a3b8;
+    --color-ink-400: #818096;
+    --color-ink-300: #57566a;
+
+    --color-plum-50: #1a1928;
+    --color-plum-100: #222035;
+    --color-plum-200: #34314f;
+    --color-plum-300: #4c4873;
+    --color-plum-400: #6f69a0;
+    --color-plum-500: #b3adec;
+    --color-plum-600: #8c84d8;
+    --color-plum-700: #7b6fe6;
+    --color-plum-800: #13121d;
+    --color-plum-900: #09090f;
+
+    --color-rose-100: #211c3d;
+    --color-rose-200: #2f2858;
+    --color-rose-700: #c3baff;
+  }
+  .dark.anon .card,
+  .dark.anon .bg-white,
+  .dark.anon .hover\:bg-white:hover {
+    background-color: #13131c;
+  }
+  .dark.anon .bg-white\/80,
+  .dark.anon .bg-white\/90,
+  .dark.anon .bg-white\/95 {
+    background-color: rgba(19, 19, 28, 0.8);
+  }
+  .dark.anon .text-plum-900,
+  .dark.anon .text-plum-800,
+  .dark.anon .hover\:text-plum-800:hover {
+    color: #e4e1fb;
+  }
+  .dark.anon .text-plum-700 {
+    color: #c3baff;
+  }
+  .dark.anon .text-plum-600 {
+    color: #b3a9fb;
+  }
+  .dark.anon .text-plum-100,
+  .dark.anon .text-plum-100\/80,
+  .dark.anon .text-plum-100\/90 {
+    color: rgba(226, 224, 239, 0.86);
+  }
+  .dark.anon .text-plum-200,
+  .dark.anon .text-plum-200\/80,
+  .dark.anon .fill-plum-200 {
+    color: #c6c3dc;
+    fill: #c6c3dc;
+  }
+  .dark.anon .bg-plum-800 {
+    background-color: #15141f;
+  }
+  .dark.anon aside.bg-plum-800 {
+    background-color: #0a0a10;
+  }
+  .dark.anon .hover\:bg-rose-700:hover {
+    background-color: #6a5ae0;
+  }
+  .dark.anon ::selection {
+    background: #4c4873;
+  }
+}
+
+/* Onboarding: each question slides in from the side it is coming from. */
+@keyframes ss-step {
+  from {
+    opacity: 0;
+    transform: translateX(var(--ss-from, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

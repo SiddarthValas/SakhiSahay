@@ -1,10 +1,24 @@
 import type {
+  AccountSession,
+  AnemiaDemoSample,
+  AnemiaDemoResult,
+  AnemiaScreenRecord,
+  PcosCheckInput,
+  PcosCheckRecord,
+  PcosCheckResult,
+  PcosPrefill,
+  PrivacySummary,
   ChatResponse,
-  DoctorDirectory,
+  HandOffs,
+  Helpline,
+  Specialty,
+  SummaryInput,
+  VisitSummary,
   HealthStatus,
   InsightsResponse,
   KnowledgeSource,
   LanguageChoice,
+  LifeStage,
   PeriodInput,
   PeriodRecord,
   SymptomCatalogueItem,
@@ -40,11 +54,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const text = await response.text();
   const body = text ? safeJson(text) : null;
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/api/auth/")) {
+      window.dispatchEvent(new Event("ss-account-expired"));
+    }
     const fieldErrors: Record<string, string> = {};
     if (body && Array.isArray(body.errors)) {
       for (const e of body.errors) fieldErrors[e.field || "_"] = e.message;
     }
-    const detail = typeof body?.detail === "string" ? body.detail : response.statusText;
+    const detail =
+      typeof body?.detail === "string"
+        ? body.detail
+        : typeof body?.detail?.message === "string"
+          ? body.detail.message
+          : response.statusText;
     throw new ApiError(response.status, detail || "Request failed", fieldErrors);
   }
   return body as T;
@@ -60,6 +82,22 @@ function safeJson(text: string) {
 
 export const api = {
   health: () => request<HealthStatus>("/api/health"),
+  account: () => request<AccountSession>("/api/auth/session"),
+  signIn: (accessKey: string) => request<AccountSession>("/api/auth/sign-in", { method: "POST", body: JSON.stringify({ access_key: accessKey }) }),
+  signOut: () => request<void>("/api/auth/sign-out", { method: "POST" }),
+
+  anemiaDemo: (sample: AnemiaDemoSample) => request<AnemiaDemoResult>(`/api/anemia/demo/${sample}`),
+  anemiaHistory: () => request<AnemiaScreenRecord[]>("/api/anemia/history"),
+  anemiaClearHistory: () => request<void>("/api/anemia/history", { method: "DELETE" }),
+
+  privacySummary: () => request<PrivacySummary>("/api/privacy/summary"),
+  privacyExport: () => request<Record<string, unknown>>("/api/privacy/export"),
+  privacyEraseAll: () => request<Record<string, number>>("/api/privacy/all", { method: "DELETE" }),
+
+  pcosPrefill: () => request<PcosPrefill>("/api/pcos/prefill"),
+  pcosCheck: (data: PcosCheckInput) => request<PcosCheckResult>("/api/pcos/check", { method: "POST", body: JSON.stringify(data) }),
+  pcosHistory: () => request<PcosCheckRecord[]>("/api/pcos/history"),
+  pcosClearHistory: () => request<void>("/api/pcos/history", { method: "DELETE" }),
 
   summary: () => request<TrackerSummary>("/api/tracker/summary"),
   symptomCatalogue: () => request<SymptomCatalogueItem[]>("/api/tracker/symptom-catalogue"),
@@ -79,12 +117,34 @@ export const api = {
 
   insights: () => request<InsightsResponse>("/api/insights"),
 
-  chat: (question: string, language: LanguageChoice, includeTrackerContext: boolean) =>
+  chat: (
+    question: string,
+    language: LanguageChoice,
+    includeTrackerContext: boolean,
+    lifeStage: LifeStage | null = null,
+    history: string[] = [],
+    anonymous = false,
+    allowLiveModel = true,
+    issuedTriage: { level: "SAME_DAY" | "EMERGENCY_NOW"; category: string | null } | null = null,
+  ) =>
     request<ChatResponse>("/api/chat", {
       method: "POST",
-      body: JSON.stringify({ question, language, include_tracker_context: includeTrackerContext }),
+      body: JSON.stringify({
+        question,
+        language,
+        include_tracker_context: includeTrackerContext && !anonymous,
+        use_tracker_for_safety: !anonymous,
+        life_stage: lifeStage,
+        history,
+        anonymous,
+        allow_live_model: allowLiveModel,
+        issued_triage: issuedTriage,
+      }),
     }),
 
   knowledgeSources: () => request<KnowledgeSource[]>("/api/knowledge/sources"),
-  doctors: () => request<DoctorDirectory>("/api/doctors"),
+  doctorOptions: (city: string, specialty: Specialty) =>
+    request<HandOffs>(`/api/doctors/options?city=${encodeURIComponent(city)}&specialty=${specialty}`),
+  helplines: () => request<Helpline[]>("/api/doctors/helplines"),
+  visitSummary: (data: SummaryInput) => request<VisitSummary>("/api/summary", { method: "POST", body: JSON.stringify(data) }),
 };

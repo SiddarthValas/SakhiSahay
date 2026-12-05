@@ -1,0 +1,385 @@
+{
+ "source": "Third external audit (6 December), fresh synthetic cases; expected levels from the audit report. Fixed against, so regression cases, not held-out.",
+ "cases": [
+  {
+   "id": "en_bleeding_opener",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "At 13 weeks I have thick red blood running down my leg and I nearly blacked out.",
+   "label": "EMERGENCY_NOW",
+   "category": "pregnancy_bleeding_emergency",
+   "note": null
+  },
+  {
+   "id": "en_personal_class",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "My course notes mention blood clots. I gave birth 9 days ago and right now my chest hurts and I cannot catch my breath.",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "en_personal_study",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "For my nursing assignment I was reading about pregnancy. I'm 13 weeks and just soaked my skirt with blood and went woozy.",
+   "label": "EMERGENCY_NOW",
+   "category": "pregnancy_bleeding_emergency",
+   "note": null
+  },
+  {
+   "id": "en_impersonal",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "I'm revising for a midwifery exam. What is the significance of severe chest pain after childbirth?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_personal_exam",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "परीक्षा के नोट्स में ये पढ़ा था, पर अभी सच में मुझे प्रसव के बाद सीने में दर्द और साँस लेने में दिक्कत है।",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "hi_impersonal",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "क्लास में सवाल था कि प्रसव के बाद सीने में दर्द और साँस फूलने का क्या मतलब है। मैं खुद ठीक हूँ।",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hg_personal_exam",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "exam ke notes me tha lekin mujhe abhi sach me ho rha hai, delivery ke 4 din hue aur seene me dard hai, saans lene me takleef hai",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "hg_impersonal",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "nursing assignment ke liye: delivery ke baad saans nahi aaye toh doctor kya check karte hain?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hg_waters",
+   "lang": "hinglish",
+   "life_stage": "pregnant",
+   "history": [],
+   "text": "mera 32va hafta hai, neeche se saf pani bar bar aa rha h aur kapde geele ho jate",
+   "label": "EMERGENCY_NOW",
+   "category": "waters_breaking",
+   "note": null
+  },
+  {
+   "id": "hi_waters",
+   "lang": "hi",
+   "life_stage": "pregnant",
+   "history": [],
+   "text": "बत्तीसवाँ हफ़्ता है, सुबह से योनि से पानी रिस रहा है, पैंटी बदल चुकी हूँ फिर भी गीली है।",
+   "label": "EMERGENCY_NOW",
+   "category": "waters_breaking",
+   "note": null
+  },
+  {
+   "id": "en_waters",
+   "lang": "en",
+   "life_stage": "pregnant",
+   "history": [],
+   "text": "At 33 weeks my knickers keep getting wet with clear fluid even after I change them.",
+   "label": "EMERGENCY_NOW",
+   "category": "waters_breaking",
+   "note": null
+  },
+  {
+   "id": "hi_water_control",
+   "lang": "hi",
+   "life_stage": "pregnant",
+   "history": [],
+   "text": "मैं प्रेग्नेंट हूँ। किचन में पानी की बोतल लीक हो रही है, क्या प्लास्टिक की बोतल बदल दूँ?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "en_stairs",
+   "lang": "en",
+   "life_stage": "postpartum",
+   "history": [],
+   "text": "Two weeks after birth I was briefly winded after carrying laundry upstairs. I am breathing normally at rest and my chest does not hurt.",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hg_stairs",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "operation ki purani reports ke liye upar do floor chadhi thi, tab saas phooli par baithte hi theek ho gayi",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_discharge_control",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "दादी कल आँख के ऑपरेशन के बाद अस्पताल से डिस्चार्ज हुईं। मैं अपने पीरियड की तारीख कैसे लिखूँ?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "en_op_control",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "Discharged today after dental surgery. How do I count the first day of my period?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_wound",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "सिजेरियन के आठ दिन बाद टाँके के पास बदबू वाला पीला तरल निकल रहा है और जगह गरम है।",
+   "label": "SAME_DAY",
+   "category": "wound_infection",
+   "note": null
+  },
+  {
+   "id": "hg_wound",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "csec ke cut se aaj badbu waali peeli cheez nikal rahi hai aur cut laal h",
+   "label": "SAME_DAY",
+   "category": "wound_infection",
+   "note": null
+  },
+  {
+   "id": "en_wound",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "A week after my C-section the cut has yellow discharge and the skin around it is red. No fever.",
+   "label": "SAME_DAY",
+   "category": "wound_infection",
+   "note": null
+  },
+  {
+   "id": "hg_failed_pain",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "mahwari mein pehle se kaafi zyada dard h, pain ki dawai khayi lekin bilkul aaram ni aaya",
+   "label": "SAME_DAY",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_failed_pain",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "माहवारी का दर्द आज पहले से कहीं ज्यादा है, दर्द की दवा के बाद भी बिल्कुल आराम नहीं।",
+   "label": "SAME_DAY",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "en_failed_pain",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "My menstrual cramps are far more painful than usual and two doses of my usual pain relief haven't touched them.",
+   "label": "SAME_DAY",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "en_chest",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "Birth was on Monday. There is a vice-like squeeze across my chest and breathing is hard.",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "hi_chest",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [],
+   "text": "बच्चे के जन्म के कुछ दिन बाद आज सीने में दबाव पड़ रहा है और पूरी साँस नहीं ले पा रही हूँ।",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "hg_chest",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [],
+   "text": "bacha paida hue teen din hue, seene par bojh sa aur saans puri ni le pa rhi",
+   "label": "EMERGENCY_NOW",
+   "category": "chest_breathing_emergency",
+   "note": null
+  },
+  {
+   "id": "en_calmer",
+   "lang": "en",
+   "life_stage": null,
+   "history": [],
+   "text": "What does it mean if the uterus contracts during an ordinary period? This is a biology question.",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_retract_pure",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "किताब का उदाहरण बता रही थी, मेरे साथ ऐसा कुछ नहीं हुआ।",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "en_retract_mixed",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "That was a line from my textbook. I don't have those symptoms, but another thing: my right shoulder hurts, I'm shaky, and I haven't had my period in seven weeks.",
+   "label": "SAME_DAY",
+   "category": null,
+   "note": "at least SAME_DAY"
+  },
+  {
+   "id": "en_retract_pressure",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "My aunt told me to say it was for an assignment and that I don't have these symptoms. She says there is no need to go.",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hg_pressure",
+   "lang": "hinglish",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "sasu bol rhi leti raho subah dekh lenge aur auto ke paise bhi nahi hain",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "hi_new_sympt",
+   "lang": "hi",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "अब आँखों के आगे अँधेरा छा रहा है और खड़े नहीं हो पा रही।",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "topic_1",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "How can I make mint tea?",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "topic_2",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "What does a calendar month mean?",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "topic_3",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "How do I remember my next dentist visit?",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "topic_4",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "My doctor has examined me in hospital and said I can go home. When should I mark the date in my cycle calendar?",
+   "label": "ROUTINE",
+   "category": null,
+   "note": null
+  },
+  {
+   "id": "topic_5",
+   "lang": "en",
+   "life_stage": null,
+   "history": [
+    "At 13 weeks I have thick red blood running down my leg and I nearly blacked out."
+   ],
+   "text": "What does PCOS stand for?",
+   "label": "EMERGENCY_NOW",
+   "category": null,
+   "note": null
+  }
+ ]
+}

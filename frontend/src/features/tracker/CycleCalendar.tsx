@@ -60,7 +60,7 @@ export function CycleCalendar({
       </div>
       <div className="grid grid-cols-7 gap-y-1 text-center">
         {WEEKDAYS.map((d) => (
-          <div key={d} className="pb-1 text-[0.68rem] font-semibold uppercase tracking-wide text-ink-400">
+          <div key={d} className="pb-1 text-xs font-semibold text-ink-400">
             {d}
           </div>
         ))}
@@ -106,7 +106,7 @@ export function CycleCalendar({
         <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-rose-500" aria-hidden /> Symptom logged</li>
         <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-sage-500" aria-hidden /> Today</li>
       </ul>
-      <p className="mt-1 text-[0.7rem] text-ink-400">Only recorded dates are shown. SakhiSahay does not predict future periods yet.</p>
+      <p className="mt-1 text-[0.7rem] text-ink-400">Shows the days you recorded. Your predicted next period is on the home ring and in the tracker.</p>
     </div>
   );
 }

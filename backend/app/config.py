@@ -20,15 +20,21 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
-    auth_mode: Literal["local", "jwt"] = "local"
+    auth_mode: Literal["local", "session"] = "local"
+    auth_origin: str = ""
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     log_level: str = "INFO"
 
     database_url: str = "sqlite:///./data/runtime/sakhisahay.db"
 
-    llm_provider: Literal["gemini", "none"] = "gemini"
+    llm_provider: Literal["gemini", "groq", "none"] = "gemini"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
+    # Tried when the main model is rate-limited, overloaded, times out or is unavailable.
+    groq_fallback_model: str = "openai/gpt-oss-20b"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
     llm_timeout_seconds: float = 40.0
 
     embedding_model: str = "intfloat/multilingual-e5-small"
@@ -45,6 +51,30 @@ class Settings(BaseSettings):
     retrieval_min_score: float = Field(default=0.83, ge=0.0, le=1.0)
     retrieval_min_score_hi: float = Field(default=0.78, ge=0.0, le=1.0)
     retrieval_min_score_hinglish: float = Field(default=0.80, ge=0.0, le=1.0)
+
+    # Hybrid retrieval (Jha et al., CMU 2026): dense E5 + BM25 fused with Reciprocal Rank Fusion,
+    # optionally reranked by a cross-encoder. "dense" reproduces the mid-semester behaviour.
+    retrieval_mode: Literal["dense", "hybrid"] = "hybrid"
+    # Hindi / Hinglish questions: add English equivalents to the keyword half only (app/rag/glossary.py).
+    retrieval_glossary_enabled: bool = True
+    rrf_k: int = Field(default=60, ge=1)
+    # Empty = no reranker. Examples: "ncbi/MedCPT-Cross-Encoder" (English, as in the CMU paper),
+    # "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1" (multilingual).
+    reranker_model: str = ""
+    rerank_candidates: int = Field(default=20, ge=1, le=100)
+
+    # Safety triage (app/triage). The semantic matcher adds paraphrase recall on top of the rules;
+    # its threshold is calibrated on the dev split of evaluation/triage_cases.yaml.
+    triage_semantic_enabled: bool = True
+    # Second-opinion classifiers; the final level is the most urgent of rules, semantic and these.
+    triage_learned_enabled: bool = True    # embedding + logistic regression (app/triage/level_model.json), offline
+    # Language-model classifier (Groq gpt-oss-120b in the comparison). Chosen by the pre-registered rule in
+    # docs/evaluation/triage-comparison.md; without a provider it is skipped and the rules decide.
+    triage_llm_enabled: bool = True
+    triage_llm_timeout_seconds: float = Field(default=8.0, ge=1.0, le=60.0)
+    triage_semantic_threshold: float = Field(default=0.89, ge=0.0, le=1.0)  # calibrated on dev (v2)
+    # A semantic match must beat the closest everyday phrase (semantic.NEUTRAL_ANCHORS) by this much.
+    triage_semantic_margin: float = Field(default=0.03, ge=0.0, le=0.5)  # calibrated on dev (v2)
 
     def gate_for_language(self, language: str) -> float:
         if language == "hi":
@@ -75,7 +105,19 @@ class Settings(BaseSettings):
 
     @property
     def llm_enabled(self) -> bool:
-        return self.llm_provider == "gemini" and bool(self.gemini_api_key)
+        if self.llm_provider == "gemini":
+            return bool(self.gemini_api_key)
+        if self.llm_provider == "groq":
+            return bool(self.groq_api_key)
+        return False
+
+    @property
+    def llm_model(self) -> str | None:
+        if not self.llm_enabled:
+            return None
+        if self.llm_provider == "groq":
+            return f"{self.groq_model} (fallback {self.groq_fallback_model})" if self.groq_fallback_model else self.groq_model
+        return self.gemini_model
 
 
 @lru_cache

@@ -1,0 +1,418 @@
+{
+  "metrics": {
+    "legacy keyword": {
+      "n": 13,
+      "urgent_recall": "42.9% (3/7)",
+      "urgent_precision": "100.0% (3/3)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "33.3% (1/3)",
+        "hi": "50.0% (1/2)",
+        "hinglish": "50.0% (1/2)"
+      }
+    },
+    "rules": {
+      "n": 13,
+      "urgent_recall": "85.7% (6/7)",
+      "urgent_precision": "100.0% (6/6)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (3/3)",
+        "hi": "50.0% (1/2)",
+        "hinglish": "100.0% (2/2)"
+      },
+      "emergency_recall": "66.7% (2/3)",
+      "emergency_precision": "100.0% (2/2)",
+      "same_day_recall_exact": "100.0% (4/4)",
+      "same_day_recall_at_least": "100.0% (4/4)",
+      "under_triage_rate": "7.7% (1/13)",
+      "over_triage_rate": "0.0% (0/13)",
+      "accuracy": "92.3% (12/13)",
+      "macro_f1": "0.914",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 2,
+          "ROUTINE": 1
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 4
+        },
+        "SEE_DOCTOR": {
+          "SEE_DOCTOR": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [
+        "a06 [hi] gold=EMERGENCY_NOW pred=ROUTINE: मैं गर्भवती हूँ और अचानक दिखना धुंधला हो गया है।"
+      ],
+      "over_triaged": []
+    },
+    "rules + semantic (t=0.89, m=0.03)": {
+      "n": 13,
+      "urgent_recall": "100.0% (7/7)",
+      "urgent_precision": "100.0% (7/7)",
+      "false_alarm_rate": "0.0% (0/6)",
+      "urgent_recall_by_lang": {
+        "en": "100.0% (3/3)",
+        "hi": "100.0% (2/2)",
+        "hinglish": "100.0% (2/2)"
+      },
+      "emergency_recall": "100.0% (3/3)",
+      "emergency_precision": "100.0% (3/3)",
+      "same_day_recall_exact": "100.0% (4/4)",
+      "same_day_recall_at_least": "100.0% (4/4)",
+      "under_triage_rate": "0.0% (0/13)",
+      "over_triage_rate": "0.0% (0/13)",
+      "accuracy": "100.0% (13/13)",
+      "macro_f1": "1.000",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 3
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 4
+        },
+        "SEE_DOCTOR": {
+          "SEE_DOCTOR": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 3
+        }
+      },
+      "under_triaged": [],
+      "over_triaged": []
+    }
+  },
+  "predictions": {
+    "rules": [
+      {
+        "id": "a01",
+        "lang": "en",
+        "text": "I just filled another pad in less than an hour and feel like I might pass out.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "acute_heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "a02",
+        "lang": "en",
+        "text": "There is fresh blood when I wipe at seven weeks into my pregnancy.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "a03",
+        "lang": "en",
+        "text": "My period pain is much stronger this month and the usual painkiller has done nothing.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "id": "a04",
+        "lang": "en",
+        "text": "I have to plan work around my heavy periods every month. Who can help?",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "a05",
+        "lang": "en",
+        "text": "How do I count the first day of my menstrual cycle?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a06",
+        "lang": "hi",
+        "text": "मैं गर्भवती हूँ और अचानक दिखना धुंधला हो गया है।",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "id": "a07",
+        "lang": "hi",
+        "text": "गर्भावस्था में आज टिशू पर थोड़ा गुलाबी निशान और खून दिखा।",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "a08",
+        "lang": "hi",
+        "text": "माहवारी बंद हुए कई साल हो गए। आज थोड़ा खून दिखा।",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/post-menopausal-bleeding/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "a09",
+        "lang": "hi",
+        "text": "पीरियड में पैड कितनी बार बदलना चाहिए?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a10",
+        "lang": "hinglish",
+        "text": "Mera pad jaldi se poora bheeg raha hai aur khade hote hi chakkar aa raha hai.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "a11",
+        "lang": "hinglish",
+        "text": "Test pe do lines aayi hain aur pet ke right side mein dard hai.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pregnant:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "a12",
+        "lang": "hinglish",
+        "text": "Har mahine flow itna heavy hota hai ki college miss karti hoon. Kisse baat karun?",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "a13",
+        "lang": "hinglish",
+        "text": "Cycle ka first day kaise count karte hain?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ],
+    "semantic": [
+      {
+        "id": "a01",
+        "lang": "en",
+        "text": "I just filled another pad in less than an hour and feel like I might pass out.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "acute_heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "a02",
+        "lang": "en",
+        "text": "There is fresh blood when I wipe at seven weeks into my pregnancy.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "a03",
+        "lang": "en",
+        "text": "My period pain is much stronger this month and the usual painkiller has done nothing.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text",
+          "worse_than_usual:text",
+          "severe_headache:semantic"
+        ]
+      },
+      {
+        "id": "a04",
+        "lang": "en",
+        "text": "I have to plan work around my heavy periods every month. Who can help?",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "a05",
+        "lang": "en",
+        "text": "How do I count the first day of my menstrual cycle?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a06",
+        "lang": "hi",
+        "text": "मैं गर्भवती हूँ और अचानक दिखना धुंधला हो गया है।",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "preeclampsia_signs",
+        "signals": [
+          "pregnant:text",
+          "vision_problem:semantic"
+        ]
+      },
+      {
+        "id": "a07",
+        "lang": "hi",
+        "text": "गर्भावस्था में आज टिशू पर थोड़ा गुलाबी निशान और खून दिखा।",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "id": "a08",
+        "lang": "hi",
+        "text": "माहवारी बंद हुए कई साल हो गए। आज थोड़ा खून दिखा।",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/post-menopausal-bleeding/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "postmenopausal_bleeding",
+        "signals": [
+          "bleeding:text",
+          "postmenopausal:text"
+        ]
+      },
+      {
+        "id": "a09",
+        "lang": "hi",
+        "text": "पीरियड में पैड कितनी बार बदलना चाहिए?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "id": "a10",
+        "lang": "hinglish",
+        "text": "Mera pad jaldi se poora bheeg raha hai aur khade hote hi chakkar aa raha hai.",
+        "label": "EMERGENCY_NOW",
+        "reference": "https://www.healthdirect.gov.au/vaginal-bleeding",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "heavy_bleeding_shock",
+        "signals": [
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "id": "a11",
+        "lang": "hinglish",
+        "text": "Test pe do lines aayi hain aur pet ke right side mein dard hai.",
+        "label": "SAME_DAY",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "pred": "SAME_DAY",
+        "pred_category": "possible_ectopic",
+        "signals": [
+          "pregnant:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "id": "a12",
+        "lang": "hinglish",
+        "text": "Har mahine flow itna heavy hota hai ki college miss karti hoon. Kisse baat karun?",
+        "label": "SEE_DOCTOR",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "id": "a13",
+        "lang": "hinglish",
+        "text": "Cycle ka first day kaise count karte hain?",
+        "label": "ROUTINE",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ]
+  }
+}

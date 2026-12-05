@@ -1,19 +1,27 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpenText, CalendarHeart, Droplets, MessageCircleHeart, Sparkles, Stethoscope } from "lucide-react";
+import { BookOpenText, CalendarHeart, ClipboardCheck, Droplets, Eye, MessageCircleHeart, Sparkles, Stethoscope } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState, Skeleton } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
+import { usePrivacy } from "@/lib/privacy";
+import { differenceInCalendarDays, parseISO } from "date-fns";
 import { fmtDate, fmtRange, greeting } from "@/lib/dates";
+import type { InsightsResponse } from "@/lib/types";
+import { CycleBangle } from "./CycleBangle";
+import { InstallCard } from "@/components/install/InstallCard";
+import { AnonymousNotice } from "@/components/privacy/Ghost";
+import { loadProfile, type Goal } from "@/lib/profile";
 import { CycleCalendar } from "../tracker/CycleCalendar";
 import { InsightCard } from "../tracker/InsightCards";
+import { VISIT_NOTE_CHAT } from "../assistant/visitNote";
 
 const QUICK_QUESTIONS = ["What is a normal cycle length?", "PCOS ke symptoms kya hote hain?", "माहवारी में दर्द क्यों होता है?"];
 
 function QuickAction({ to, icon: Icon, title, text }: { to: string; icon: typeof Droplets; title: string; text: string }) {
   return (
-    <Link to={to} className="group flex items-center gap-4 rounded-2xl border border-ivory-300 bg-white p-4 shadow-soft transition-colors hover:border-plum-300">
+    <Link to={to} className="spotlight group flex items-center gap-4 rounded-2xl border border-ivory-300 bg-white p-4 transition-colors hover:border-plum-300">
       <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-plum-100 text-plum-700 transition-colors group-hover:bg-plum-700 group-hover:text-white">
         <Icon className="size-5" aria-hidden />
       </span>
@@ -21,16 +29,85 @@ function QuickAction({ to, icon: Icon, title, text }: { to: string; icon: typeof
         <span className="block text-sm font-semibold text-ink-900">{title}</span>
         <span className="block text-xs text-ink-500">{text}</span>
       </span>
-      <ArrowRight className="size-4 text-ink-300 transition-transform group-hover:translate-x-0.5 group-hover:text-plum-700" aria-hidden />
     </Link>
   );
 }
 
-export function DashboardPage() {
+type Phase = "none" | "period" | "between" | "expected";
+
+/** Hero glow per cycle phase: rani in her period, haldi when the next one is near, a cool violet in between. */
+const GLOW: Record<Phase, [string, string]> = {
+  none: ["#d4317a", "#e8a33d"],
+  period: ["#e0307e", "#ff7aa8"],
+  between: ["#7b5cd6", "#d4317a"],
+  expected: ["#e0307e", "#e8a33d"],
+};
+
+const ACTIONS: Record<Goal | "symptom", { to: string; icon: typeof Droplets; title: string; text: string }> = {
+  track: { to: "/tracker", icon: Droplets, title: "Log a period", text: "Start or end date, flow optional" },
+  symptom: { to: "/tracker", icon: CalendarHeart, title: "Log a symptom", text: "Cramps, fatigue, mood and more" },
+  ask: { to: "/assistant", icon: MessageCircleHeart, title: "Ask a question", text: "Answers with real citations" },
+  pcos: { to: "/checks?tab=pcos", icon: ClipboardCheck, title: "PCOS self-check", text: "Two minutes, tells you if a test is worth it" },
+  anaemia: { to: "/checks?tab=eye", icon: Eye, title: "Anaemia research demo", text: "Compare two synthetic samples" },
+  doctor: { to: "/doctors", icon: Stethoscope, title: "Talk to a doctor", text: "eSanjeevani, Practo or nearby" },
+};
+
+/** Three shortcuts: the goals she picked at setup first, then the everyday defaults. */
+function quickActions(goals: Goal[] = []) {
+  const order: (Goal | "symptom")[] = [...goals, "track", "symptom", "ask"];
+  return [...new Set(order)].slice(0, 3).map((k) => ACTIONS[k]);
+}
+
+function bangleData(data: InsightsResponse | undefined) {
+  const stats = data?.stats;
+  const p = data?.prediction ?? null;
+  const day = stats?.days_since_last_period_start != null ? stats.days_since_last_period_start + 1 : null;
+  const cycleLength = Math.round(p?.expected_cycle_length ?? stats?.median_cycle_length ?? 28);
+  const periodDays = Math.max(1, Math.round(stats?.average_period_duration ?? 5));
+  const last = stats?.last_period_start ? parseISO(stats.last_period_start) : null;
+  const offset = (iso: string) => (last ? differenceInCalendarDays(parseISO(iso), last) : null);
+  let headline = "See your cycle at a glance";
+  let detail = "Log the first day of your last period. Your cycle appears here as a ring, and SakhiSahay starts learning your own rhythm.";
+  if (p && day !== null) {
+    const used = p.method === "ovulation" ? "updated from your positive ovulation test"
+      : p.cycles_used ? `from ${p.cycles_used} of your cycles` : "from typical cycles until you log more";
+    // A date that has already passed is never shown as the forecast (external audit, December).
+    const passed = p.status !== "period_now" && p.days_until < 0;
+    detail = passed
+      ? "Later than almost every cycle in the data, so there is no reliable date to show. Late periods are common; if you could be pregnant, a test is a sensible next step, and if periods stay irregular, mention it to a doctor."
+      : `${p.method === "late_update" ? "Now most likely" : "Most likely"} ${fmtDate(p.predicted_start, "d MMM")}, range ${fmtDate(p.window_start, "d MMM")} to ${fmtDate(p.window_end, "d MMM")}, ${used}.`;
+    headline =
+      p.status === "period_now" ? `Period day ${day}`
+      : p.status === "due" ? "Your period could start any day now"
+      : p.status === "later_than_usual" ? "Your period is later than your usual range"
+      : `Next period in about ${p.days_until} day${p.days_until === 1 ? "" : "s"}`;
+  }
+  const ws = p ? offset(p.window_start) : null;
+  const phase: Phase =
+    day === null ? "none"
+    : p?.status === "period_now" || day <= periodDays ? "period"
+    : p?.status === "due" || p?.status === "later_than_usual" || (ws !== null && day >= ws) ? "expected"
+    : "between";
+  return {
+    day,
+    phase,
+    cycleLength,
+    periodDays,
+    windowStart: p ? offset(p.window_start) : null,
+    windowEnd: p ? offset(p.window_end) : null,
+    headline,
+    detail,
+  };
+}
+
+function RecordsHome() {
   const periods = useQuery({ queryKey: ["tracker", "periods"], queryFn: api.periods });
   const symptoms = useQuery({ queryKey: ["tracker", "symptoms"], queryFn: api.symptoms });
   const insights = useQuery({ queryKey: ["insights"], queryFn: api.insights });
-  const health = useQuery({ queryKey: ["health"], queryFn: api.health, retry: 1 });
+  const { discreet } = usePrivacy().settings;
+  const profile = loadProfile();
+  const hello = profile.name && !discreet ? `${greeting()}, ${profile.name}` : greeting();
+  const bangle = bangleData(insights.data);
 
   const loading = periods.isLoading || insights.isLoading;
   const hasRecords = (periods.data?.length ?? 0) + (symptoms.data?.length ?? 0) > 0;
@@ -46,52 +123,73 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-plum-800 px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10">
-        <div className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-plum-600/60 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-24 right-32 size-64 rounded-full bg-lavender-500/30 blur-3xl" aria-hidden />
-        <div className="relative max-w-2xl">
-          <p className="text-sm font-medium text-plum-200">{greeting()}, Friend</p>
-          <h1 className="mt-1 text-3xl font-semibold leading-tight sm:text-[2.6rem]">
-            Your AI-powered women's health companion
-          </h1>
-          <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-plum-100">
-            Ask in English, Hindi or Hinglish and get answers grounded in WHO, NHS, CDC and Government of India sources. Track your cycle privately and see what your own records show.
-          </p>
+      <InstallCard />
+      {discreet ? (
+        <section className="rounded-3xl border border-ivory-300 bg-white px-6 py-8 sm:px-10">
+          <p className="text-sm font-medium text-ink-500">{greeting()}</p>
+          <h1 className="mt-1 font-sans text-3xl font-semibold text-ink-900">Notes</h1>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/assistant" className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-6 text-base font-medium text-plum-800 shadow-soft transition-colors hover:bg-plum-50 active:bg-plum-100">
-              <MessageCircleHeart className="size-5" aria-hidden /> Ask SakhiSahay
+            <Link to="/assistant" className="inline-flex h-11 items-center gap-2 rounded-2xl bg-ink-900 px-5 text-sm font-medium text-white">
+              <MessageCircleHeart className="size-5" aria-hidden /> Ask
             </Link>
-            <Link to="/tracker" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-plum-300/60 px-6 text-base font-medium text-white hover:bg-plum-700">
-              <CalendarHeart className="size-5" aria-hidden /> Log today
+            <Link to="/tracker" className="inline-flex h-11 items-center gap-2 rounded-2xl border border-ivory-300 px-5 text-sm font-medium text-ink-900">
+              <CalendarHeart className="size-5" aria-hidden /> Add entry
             </Link>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs">
-            {health.data && (
-              <>
-                <Badge tone={health.data.llm.configured ? "sage" : "amber"} className="bg-white/15 text-white">
-                  {health.data.llm.configured ? `Live model: ${health.data.llm.model}` : "Retrieval-only mode"}
-                </Badge>
-                <Badge className="bg-white/15 text-white">{health.data.knowledge.indexed_sources} cited sources</Badge>
-              </>
+        </section>
+      ) : (
+      <section className="grain relative overflow-hidden rounded-[2rem] bg-plum-800 px-5 py-7 text-white shadow-lift sm:px-10 sm:py-10">
+        <div className="pointer-events-none absolute -right-24 -top-28 -z-10 size-[28rem] rounded-full opacity-35 blur-3xl transition-colors duration-[1500ms]" style={{ backgroundColor: GLOW[bangle.phase][0] }} aria-hidden />
+        <div className="pointer-events-none absolute -bottom-40 left-0 -z-10 size-96 rounded-full opacity-20 blur-3xl transition-colors duration-[1500ms]" style={{ backgroundColor: GLOW[bangle.phase][1] }} aria-hidden />
+        <div className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
+          <div className="mx-auto w-[190px] sm:w-[240px] md:mx-0 md:w-[260px]">
+            <CycleBangle
+              day={bangle.day}
+              cycleLength={bangle.cycleLength}
+              periodDays={bangle.periodDays}
+              windowStart={bangle.windowStart}
+              windowEnd={bangle.windowEnd}
+              particles
+            />
+          </div>
+          <div className="max-w-xl">
+            <p className="hidden text-base text-plum-200 sm:block">{hello}</p>
+            <h1 className="mt-2 text-[1.9rem] font-semibold leading-[1.08] sm:text-[2.9rem]">{bangle.headline}</h1>
+            <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-plum-100/90">{bangle.detail}</p>
+            {bangle.day !== null && (
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-plum-100" aria-label="Ring legend">
+                <li className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-rose-500" aria-hidden />Period days</li>
+                <li className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-haldi-400" aria-hidden />When your next period is likely</li>
+                <li className="flex items-center gap-2"><span className="size-2.5 rounded-full border-2 border-rose-500 bg-white" aria-hidden />Today</li>
+              </ul>
             )}
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/tracker" className="inline-flex h-12 items-center gap-2 rounded-2xl bg-rose-500 px-5 text-base font-semibold text-white shadow-[0_10px_30px_-12px_rgba(212,49,122,0.9)] transition-colors hover:bg-rose-700">
+                <CalendarHeart className="size-5" aria-hidden /> {hasRecords ? "Log today" : "Log my last period"}
+              </Link>
+              <Link to={VISIT_NOTE_CHAT} className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-white/10 px-5 py-2 text-base font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/15">
+                <MessageCircleHeart className="size-5 shrink-0" aria-hidden /> Something changed with my period
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+      )}
 
       <section aria-labelledby="quick-actions">
         <h2 id="quick-actions" className="sr-only">
           Quick actions
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <QuickAction to="/tracker" icon={Droplets} title="Log a period" text="Start or end date, flow optional" />
-          <QuickAction to="/tracker" icon={CalendarHeart} title="Log a symptom" text="Cramps, fatigue, mood and more" />
-          <QuickAction to="/assistant" icon={MessageCircleHeart} title="Ask a question" text="Answers with real citations" />
+          {quickActions(profile.goals).map((a) => (
+            <QuickAction key={a.title} {...a} />
+          ))}
         </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <Card>
-          <CardHeader eyebrow="Cycle overview" title={hasRecords ? "Where you are" : "Start your history"} action={<Link to="/tracker" className="text-sm font-medium text-plum-700 hover:underline">Open tracker</Link>} />
+          <CardHeader title={hasRecords ? "Your calendar" : "Start your history"} action={<Link to="/tracker" className="text-sm font-medium text-plum-700 hover:underline">Open tracker</Link>} />
           {loading ? (
             <Skeleton className="h-40" />
           ) : !hasRecords ? (
@@ -107,18 +205,14 @@ export function DashboardPage() {
             />
           ) : (
             <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-2xl bg-plum-50 p-3">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-plum-500">Day of cycle</p>
-                  <p className="font-display text-3xl font-semibold text-plum-800">{stats?.days_since_last_period_start !== null && stats ? stats.days_since_last_period_start + 1 : "-"}</p>
-                </div>
+              <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-ivory-100 p-3">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-ink-400">Last period</p>
+                  <p className="text-xs font-semibold text-ink-400">Last period</p>
                   <p className="text-sm font-semibold text-ink-900">{latest ? fmtDate(latest.start_date, "d MMM") : "-"}</p>
                   <p className="text-xs text-ink-500">{latest?.end_date ? `${fmtDate(latest.end_date, "d MMM")} end` : latest ? "ongoing" : ""}</p>
                 </div>
                 <div className="rounded-2xl bg-ivory-100 p-3">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-ink-400">Median cycle</p>
+                  <p className="text-xs font-semibold text-ink-400">Median cycle</p>
                   <p className="text-sm font-semibold text-ink-900">{stats?.median_cycle_length ? `${stats.median_cycle_length} days` : "needs 3 periods"}</p>
                   <p className="text-xs text-ink-500">{stats?.completed_cycles ? `${stats.completed_cycles} cycles logged` : ""}</p>
                 </div>
@@ -130,7 +224,7 @@ export function DashboardPage() {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader eyebrow="Insight" title="From your records" />
+            <CardHeader title="From your records" />
             {loading ? (
               <Skeleton className="h-24" />
             ) : highlight ? (
@@ -144,7 +238,7 @@ export function DashboardPage() {
           </Card>
 
           <Card>
-            <CardHeader eyebrow="Recent" title="Latest entries" />
+            <CardHeader title="Latest entries" />
             {recent.length === 0 ? (
               <p className="text-sm text-ink-500">Nothing logged yet.</p>
             ) : (
@@ -152,7 +246,7 @@ export function DashboardPage() {
                 {recent.map((r) => (
                   <li key={`${r.kind}-${r.id}`} className="flex items-center gap-3 py-2">
                     <span className={`size-2 rounded-full ${r.kind === "period" ? "bg-plum-600" : "bg-rose-500"}`} aria-hidden />
-                    <span className="flex-1 capitalize text-ink-900">{r.label}</span>
+                    <span className="flex-1 text-ink-900">{r.label.charAt(0).toUpperCase() + r.label.slice(1)}</span>
                     <span className="text-xs text-ink-400">{fmtDate(r.date, "d MMM")}</span>
                   </li>
                 ))}
@@ -164,7 +258,7 @@ export function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader eyebrow="Ask · Understand" title="Try the assistant" description="Three suggested questions in three languages." />
+          <CardHeader title="Try the assistant" description="Three suggested questions in three languages." />
           <div className="flex flex-wrap gap-2">
             {QUICK_QUESTIONS.map((q) => (
               <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`} className="rounded-full border border-ivory-300 bg-white px-4 py-2 text-sm text-ink-700 shadow-soft hover:border-plum-300 hover:text-plum-800">
@@ -180,12 +274,30 @@ export function DashboardPage() {
           </p>
         </Card>
         <Card className="bg-lavender-100/50">
-          <CardHeader eyebrow="Consult" title="Doctor Connect" description="A preview of the path from understanding to professional care." />
-          <Badge tone="lavender">Preview · demonstration data</Badge>
+          <CardHeader title="Doctor Connect" description="Make a one-page summary of your records, then talk to a doctor through eSanjeevani (free), Practo or a clinic near you." />
+          <Badge tone="sage">Free option: eSanjeevani</Badge>
           <Link to="/doctors" className="mt-4 flex items-center gap-2 text-sm font-medium text-plum-700 hover:underline">
-            <Stethoscope className="size-4" aria-hidden /> Explore the preview
+            <Stethoscope className="size-4" aria-hidden /> Prepare a visit summary
           </Link>
         </Card>
+      </div>
+    </div>
+  );
+}
+
+export function DashboardPage() {
+  const { anonymous } = usePrivacy();
+  if (!anonymous) return <RecordsHome />;
+  return (
+    <div className="space-y-8">
+      <AnonymousNotice
+        title="You are anonymous"
+        text="Your cycle ring, calendar and entries stay hidden, and nothing you do here is added to your records. Ask anything, try a check, or find a doctor."
+      />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <QuickAction to={VISIT_NOTE_CHAT} icon={MessageCircleHeart} title="Something changed with my period" text="Ask a question and prepare a note for a doctor" />
+        <QuickAction to="/checks" icon={ClipboardCheck} title="Do a check" text="Eye check or PCOS check, result not saved" />
+        <QuickAction to="/doctors" icon={Stethoscope} title="Find a doctor" text="eSanjeevani, Practo or a clinic near you" />
       </div>
     </div>
   );

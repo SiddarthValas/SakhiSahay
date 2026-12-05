@@ -25,6 +25,8 @@ SYMPTOM_CATALOGUE: list[dict[str, str]] = [
     {"key": "low_mood", "label": "Low mood", "group": "mood"},
     {"key": "sleep_changes", "label": "Sleep changes", "group": "mood"},
     {"key": "cravings", "label": "Cravings", "group": "body"},
+    # Not a symptom: a positive ovulation (LH) test. It moves the next-period prediction (see app/cycles).
+    {"key": "ovulation_test_positive", "label": "Positive ovulation test (LH)", "group": "cycle"},
 ]
 SYMPTOM_KEYS = {s["key"] for s in SYMPTOM_CATALOGUE}
 

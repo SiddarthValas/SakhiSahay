@@ -3,6 +3,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.db import models  # noqa: F401  (registers tables on Base.metadata)
 from app.db.session import Base, get_engine, get_sessionmaker
 
@@ -17,8 +18,9 @@ def init_db() -> None:
     """
     engine = get_engine()
     Base.metadata.create_all(bind=engine)
-    with get_sessionmaker()() as session:
-        ensure_local_user(session)
+    if get_settings().auth_mode == "local":
+        with get_sessionmaker()() as session:
+            ensure_local_user(session)
 
 
 def ensure_local_user(session: Session) -> models.User:

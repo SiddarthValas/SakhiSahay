@@ -26,7 +26,7 @@ export function SourcesPage() {
       <PageHeader eyebrow="Transparency" title="Where answers come from" description="The complete list of documents the assistant can cite, with how each was obtained. It cannot cite anything that is not on this page." />
 
       <Card className="mb-6">
-        <CardHeader eyebrow="How an answer is built" title="Retrieval-augmented generation, step by step" />
+        <CardHeader title="Retrieval-augmented generation, step by step" />
         <ol className="grid gap-3 md:grid-cols-5">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="rounded-2xl bg-ivory-50 p-4">

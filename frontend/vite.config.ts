@@ -10,6 +10,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Demo-day backup: allow a Cloudflare or ngrok tunnel to reach the dev server (Vite blocks unknown hosts).
+    allowedHosts: [".trycloudflare.com", ".ngrok-free.app"],
     // Dev-only proxy so the UI can call the FastAPI backend without CORS fuss.
     proxy: {
       "/api": {

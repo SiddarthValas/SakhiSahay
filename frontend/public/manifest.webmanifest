@@ -1,0 +1,16 @@
+{
+  "name": "SakhiSahay",
+  "short_name": "SakhiSahay",
+  "description": "Women's health companion: cycle tracking, answers in English, Hindi and Hinglish, and a path to a doctor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7eff3",
+  "theme_color": "#4a1d3f",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

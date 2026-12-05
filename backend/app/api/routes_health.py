@@ -23,7 +23,7 @@ def health(settings: AppSettings, db: DbSession) -> dict:
         "auth_mode": settings.auth_mode,
         "llm": {
             "provider": settings.llm_provider if settings.llm_enabled else "none",
-            "model": settings.gemini_model if settings.llm_enabled else None,
+            "model": settings.llm_model,
             "configured": settings.llm_enabled,
         },
         "knowledge": {

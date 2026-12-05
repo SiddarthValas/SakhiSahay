@@ -9,6 +9,8 @@ from app.rag.pipeline import KnowledgeIndexUnavailable, answer_question
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.services import tracker_service
 from app.services.insights_service import compute_stats
+from app.services.triage_context import build_triage_context
+from app.triage import TriageContext
 
 router = APIRouter(prefix="/api/chat", tags=["assistant"])
 log = logging.getLogger("sakhisahay.chat")
@@ -46,9 +48,24 @@ def chat(payload: ChatRequest, db: DbSession, user: CurrentUser) -> ChatResponse
     Synchronous on purpose: embedding and generation are blocking calls and
     FastAPI runs sync handlers in a worker thread pool.
     """
-    context = _tracker_context(db, user.id) if payload.include_tracker_context else None
+    context = _tracker_context(db, user.id) if payload.include_tracker_context and not payload.anonymous else None
+    if payload.use_tracker_for_safety and not payload.anonymous:
+        triage_context = build_triage_context(db, user.id, payload.life_stage)
+    else:
+        triage_context = TriageContext(
+            pregnant=True if payload.life_stage == "pregnant" else (False if payload.life_stage == "not_pregnant" else None),
+            postpartum=payload.life_stage == "postpartum",
+        )
     try:
-        response = answer_question(payload.question, payload.language, tracker_context=context)
+        response = answer_question(
+            payload.question,
+            payload.language,
+            tracker_context=context,
+            triage_context=triage_context,
+            history=payload.history,
+            allow_live_model=payload.allow_live_model,
+            issued=(payload.issued_triage.level, payload.issued_triage.category) if payload.issued_triage else None,
+        )
     except KnowledgeIndexUnavailable as exc:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc)) from exc
     except Exception:  # noqa: BLE001
@@ -56,5 +73,6 @@ def chat(payload: ChatRequest, db: DbSession, user: CurrentUser) -> ChatResponse
         log.exception("chat pipeline failure")
         raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR, "The assistant hit an unexpected error. Please try again.")
     # Only counts and timings are logged; never the question or answer text.
-    log.info("chat ok mode=%s lang=%s sources=%d ms=%d", response.mode, response.language_used, len(response.sources), response.latency_ms)
+    triage_level = response.triage.level if response.triage else "-"
+    log.info("chat ok mode=%s triage=%s lang=%s sources=%d ms=%d", response.mode, triage_level, response.language_used, len(response.sources), response.latency_ms)
     return response

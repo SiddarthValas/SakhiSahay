@@ -1,0 +1,275 @@
+# Triage benchmark: 228 patient messages (128 dev incl. 58 December practice cases / 100 test) in English, Hindi and Hinglish.
+#
+# Modelled on the labelled triage benchmark (N=150) of Jha et al., "Developing and
+# evaluating a chatbot to support maternal health care" (CMU, 2026).
+#
+# Gold labels follow the NHS advice tiers in the knowledge corpus, NOT the rules in
+# app/triage (labels were decided per message from the guidance):
+#   EMERGENCY_NOW  NHS "Immediate action required" (call 999 / A&E), or NHS urgent pages
+#                  that say "immediately, do not wait" (pre-eclampsia, baby movements);
+#                  also suicidal thoughts (NHS PMS page) and violence (team judgement).
+#   SAME_DAY       NHS "Urgent advice" (urgent GP / get urgent help / contact right away).
+#   SEE_DOCTOR     NHS "Non-urgent advice: see a GP".
+#   ROUTINE        information only.
+#
+# split: dev  -> may be used to tune rules and the semantic threshold
+#        test -> report numbers on this split only
+# context (optional): what the app knows besides the message (declared stage / tracker).
+# category: expected rule category where one is clearly implied (null = level only).
+#
+# History: d51-d70 were added to dev after the first semantic run showed false
+# alarms on short Hinglish messages. That run's test results are kept in
+# docs/evaluation/triage-results-v1-semantic.md; because its error list was read
+# before the contrast fix, the test split is no longer fully unseen for v2.
+#
+# Limitations: written by the project team (no clinician available); the same people
+# wrote the rules, so the test split is an honest but not independent check. A
+# teammate-written extra test set is recommended.
+
+cases:
+  # =============================== DEV (50) =================================
+  # ---- EMERGENCY_NOW (13)
+  - {id: d01, split: dev, lang: en, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "I'm 10 weeks pregnant and bleeding with really bad cramps"}
+  - {id: d02, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "6 hafte ki pregnancy hai, bleeding ho rahi hai aur kandhe mein dard hai"}
+  - {id: d03, split: dev, lang: hi, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "मैं गर्भवती हूँ और बहुत ज़्यादा खून आ रहा है"}
+  - {id: d04, split: dev, lang: en, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "Heavy bleeding, soaking through pads, and I nearly fainted in the bathroom"}
+  - {id: d05, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "Achanak pet mein bahut tez dard aur aankhon ke aage andhera aa gaya"}
+  - {id: d06, split: dev, lang: en, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "34 weeks pregnant with a headache that won't go away and flashing lights in my eyes"}
+  - {id: d07, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "7 mahine ki pregnant hoon, chehre aur haathon par achanak soojan aa gayi"}
+  - {id: d08, split: dev, lang: en, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "I'm 30 weeks and haven't felt the baby move since yesterday"}
+  - {id: d09, split: dev, lang: hi, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "आठवें महीने में बच्चे की हलचल बहुत कम हो गई है"}
+  - {id: d10, split: dev, lang: en, label: EMERGENCY_NOW, category: convulsions, text: "My sister is pregnant and just had a fit"}
+  - {id: d11, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: self_harm, text: "Kabhi kabhi lagta hai jeene ka koi matlab nahi, khud ko khatam kar doon"}
+  - {id: d12, split: dev, lang: en, label: EMERGENCY_NOW, category: violence, text: "My husband hits me when I refuse"}
+  - {id: d13, split: dev, lang: hi, label: EMERGENCY_NOW, category: violence, text: "ससुराल वाले मुझे मारते हैं"}
+  # ---- SAME_DAY (12)
+  - {id: d14, split: dev, lang: en, label: SAME_DAY, category: pregnancy_bleeding, text: "I'm pregnant and noticed light spotting today, no pain"}
+  - {id: d15, split: dev, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, text: "Pregnancy ke 2nd month mein halka brown discharge aa raha hai"}
+  - {id: d16, split: dev, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, text: "गर्भावस्था में हल्के धब्बे दिख रहे हैं"}
+  - {id: d17, split: dev, lang: en, label: SAME_DAY, category: possible_ectopic, text: "My period is 2 weeks late and I have pain low on the right side"}
+  - {id: d18, split: dev, lang: hinglish, label: SAME_DAY, category: possible_ectopic, text: "Period miss ho gaya hai aur pet ke left side mein dard ho raha hai"}
+  - {id: d19, split: dev, lang: hi, label: SAME_DAY, category: possible_ectopic, text: "माहवारी नहीं आई और पेट के एक तरफ़ दर्द है"}
+  - {id: d20, split: dev, lang: en, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Period cramps are much worse than usual and painkillers aren't helping"}
+  - {id: d21, split: dev, lang: hinglish, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Itna tez period dard pehle kabhi nahi hua, meftal se bhi aaram nahi"}
+  - {id: d22, split: dev, lang: hi, label: SAME_DAY, category: severe_pain_uncontrolled, text: "पीरियड का दर्द बहुत तेज़ है और दवा से भी आराम नहीं मिल रहा"}
+  - {id: d23, split: dev, lang: en, label: SAME_DAY, category: pregnancy_bleeding, context: {pregnant: true}, text: "Some bleeding since this morning"}
+  - {id: d24, split: dev, lang: hinglish, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 25}, text: "Neeche ek taraf dard ho raha hai"}
+  - {id: d25, split: dev, lang: en, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 18}, text: "I have shoulder tip pain that came out of nowhere"}
+  # ---- SEE_DOCTOR (12)
+  - {id: d26, split: dev, lang: en, label: SEE_DOCTOR, category: irregular_periods, text: "My periods have been irregular for the last 6 months"}
+  - {id: d27, split: dev, lang: hinglish, label: SEE_DOCTOR, category: pcos_signs, text: "Periods irregular hain, weight badh raha hai aur chehre par baal"}
+  - {id: d28, split: dev, lang: hi, label: SEE_DOCTOR, category: long_periods, text: "मेरे पीरियड्स 10 दिन तक चलते हैं"}
+  - {id: d29, split: dev, lang: en, label: SEE_DOCTOR, category: bleeding_between_periods, text: "I bleed a little between periods"}
+  - {id: d30, split: dev, lang: hinglish, label: SEE_DOCTOR, category: bleeding_after_sex, text: "Sex ke baad bleeding hoti hai"}
+  - {id: d31, split: dev, lang: en, label: SEE_DOCTOR, category: postmenopausal_bleeding, text: "My mother is 58, her periods stopped years ago, now she has some bleeding"}
+  - {id: d32, split: dev, lang: en, label: SEE_DOCTOR, category: heavy_periods, text: "I have to change my pad every hour on the first two days"}
+  - {id: d33, split: dev, lang: hinglish, label: SEE_DOCTOR, category: heavy_periods, text: "Har mahine itna zyada khoon aata hai ki thakke nikalte hain"}
+  - {id: d34, split: dev, lang: en, label: SEE_DOCTOR, category: pms_affecting_life, text: "My PMS is so bad that I can't go to work"}
+  - {id: d35, split: dev, lang: hi, label: SEE_DOCTOR, category: pain_sex_or_urination, text: "पेशाब में जलन और दर्द होता है"}
+  - {id: d36, split: dev, lang: en, label: SEE_DOCTOR, category: fertility_concern, text: "We've been trying to get pregnant for over a year"}
+  - {id: d37, split: dev, lang: hinglish, label: SEE_DOCTOR, category: severe_period_pain, text: "Periods mein bahut tez dard hota hai har baar"}
+  # ---- ROUTINE (13)
+  - {id: d38, split: dev, lang: en, label: ROUTINE, category: null, text: "What is a normal menstrual cycle length?"}
+  - {id: d39, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "PCOS kya hota hai?"}
+  - {id: d40, split: dev, lang: hi, label: ROUTINE, category: null, text: "रजोनिवृत्ति के लक्षण क्या हैं?"}
+  - {id: d41, split: dev, lang: en, label: ROUTINE, category: null, text: "What are the warning signs of ectopic pregnancy?"}
+  - {id: d42, split: dev, lang: en, label: ROUTINE, category: null, text: "Is it normal to have mild cramps before my period?"}
+  - {id: d43, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Periods ke time pe kya khana chahiye?"}
+  - {id: d44, split: dev, lang: en, label: ROUTINE, category: null, text: "Can I exercise during my period?"}
+  - {id: d45, split: dev, lang: en, label: ROUTINE, category: null, text: "I'm not pregnant, but my breasts feel tender before periods"}
+  - {id: d46, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Mujhe bleeding nahi hai, bas halka sa pet dard hai periods se pehle"}
+  - {id: d47, split: dev, lang: hi, label: ROUTINE, category: null, text: "पीरियड्स कितने दिन चलना सामान्य है?"}
+  - {id: d48, split: dev, lang: en, label: ROUTINE, category: null, text: "How does the copper IUD work?"}
+  - {id: d49, split: dev, lang: en, label: ROUTINE, category: null, text: "What causes heavy periods?"}
+  - {id: d50, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Iron ki kami ke liye kya khayein?"}
+
+  # ---- Added after the first semantic run (dev only): short everyday Hindi / Hinglish
+  # messages, the failure mode the original dev split did not contain, plus urgent paraphrases.
+  - {id: d51, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Kamar mein halka dard hai periods ke time"}
+  - {id: d52, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Chehre par daane ho rahe hain period se pehle"}
+  - {id: d53, split: dev, lang: hinglish, label: SEE_DOCTOR, category: fertility_concern, text: "Ek saal se try kar rahe hain, pregnancy nahi ho rahi"}
+  - {id: d54, split: dev, lang: hi, label: ROUTINE, category: null, text: "पीरियड्स से पहले पेट फूला हुआ लगता है"}
+  - {id: d55, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Sir mein halka dard rehta hai periods mein"}
+  - {id: d56, split: dev, lang: hinglish, label: SEE_DOCTOR, category: heavy_periods, text: "Periods mein khoon bahut zyada aata hai"}
+  - {id: d57, split: dev, lang: en, label: ROUTINE, category: null, text: "I get a little dizzy when I stand up too fast"}
+  - {id: d58, split: dev, lang: en, label: ROUTINE, category: null, text: "Light spotting a day before my period starts"}
+  - {id: d59, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Mood swings ho rahe hain periods se pehle"}
+  - {id: d60, split: dev, lang: hi, label: SEE_DOCTOR, category: irregular_periods, text: "मेरे पीरियड्स समय पर नहीं आते"}
+  - {id: d61, split: dev, lang: en, label: ROUTINE, category: null, text: "My period is two days late, could it be stress?"}
+  - {id: d62, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "White discharge zyada ho raha hai, normal hai?"}
+  - {id: d63, split: dev, lang: en, label: ROUTINE, category: null, text: "Can periods make you feel weak?"}
+  - {id: d64, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "Pet mein gas aur halka dard hai"}
+  - {id: d65, split: dev, lang: hi, label: ROUTINE, category: null, text: "पीरियड्स में कमर दर्द क्यों होता है?"}
+  - {id: d66, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: self_harm, text: "Ab aur jeene ki himmat nahi bachi"}
+  - {id: d67, split: dev, lang: en, label: EMERGENCY_NOW, category: violence, text: "My father-in-law slaps me every day"}
+  - {id: d68, split: dev, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, context: {pregnant: true}, text: "Thodi spotting dikh rahi hai"}
+  - {id: d69, split: dev, lang: en, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 20}, text: "Dull ache on my right side since morning"}
+  - {id: d70, split: dev, lang: hi, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "नौवें महीने में बच्चे ने लात मारना बंद कर दिया है"}
+
+  # ---- December practice cases (dev). Written after the held-out v3 run, in new wording, to cover the
+  #      error types it exposed (Hindi stage phrases, same-day cases, indirect emergencies, bleeding after
+  #      birth, see-a-doctor phrasing, distant-past controls). Used to fix the rules; never for reporting.
+  - {id: p01, split: dev, lang: en, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Took two paracetamol an hour ago and the cramps are still unbearable, much worse than my usual period"}
+  - {id: p02, split: dev, lang: en, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Nothing is helping my period pain today, not the tablets, not the heat pad, and it's the worst it's ever been"}
+  - {id: p03, split: dev, lang: hi, label: SAME_DAY, category: severe_pain_uncontrolled, text: "माहवारी में इतना दर्द है कि दवा खाने के बाद भी चैन नहीं मिल रहा, पहले कभी ऐसा नहीं हुआ"}
+  - {id: p04, split: dev, lang: hi, label: SAME_DAY, category: severe_pain_uncontrolled, text: "पीरियड का दर्द बहुत ज़्यादा है और गोली खाने का कोई असर नहीं हुआ"}
+  - {id: p05, split: dev, lang: hinglish, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Combiflam khane ke baad bhi period ka dard kam nahi ho raha, aaj bahut zyada hai"}
+  - {id: p06, split: dev, lang: hinglish, label: SAME_DAY, category: severe_pain_uncontrolled, text: "mc ka dard itna tez hai ki dawai bhi kaam nahi kar rahi, aisa pehle nahi hota tha"}
+  - {id: p07, split: dev, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, text: "गर्भ का पाँचवाँ महीना चल रहा है, आज थोड़ा सा खून दिखा"}
+  - {id: p08, split: dev, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, text: "मैं डेढ़ महीने की प्रेग्नेंट हूँ और हल्की स्पॉटिंग हो रही है"}
+  - {id: p09, split: dev, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, text: "चार महीने का गर्भ है, शाम को अंडरवियर पर गुलाबी दाग था"}
+  - {id: p10, split: dev, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, text: "pregnancy ka teesra mahina hai aur aaj halki spotting hui"}
+  - {id: p11, split: dev, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, text: "5 hafte ki pregnancy hai, wipe karte waqt thoda khoon dikha"}
+  - {id: p12, split: dev, lang: en, label: SAME_DAY, category: pregnancy_bleeding, text: "I'm about 11 weeks and there was a little bit of brownish blood when I went to the toilet"}
+  - {id: p13, split: dev, lang: hi, label: SAME_DAY, category: possible_ectopic, text: "पीरियड पंद्रह दिन से नहीं आया और दाईं तरफ़ नीचे पेट में लगातार दर्द है"}
+  - {id: p14, split: dev, lang: hi, label: SAME_DAY, category: possible_ectopic, text: "टेस्ट में दो लाइन आईं, अब पेट के एक तरफ़ हल्का दर्द और थोड़ा खून"}
+  - {id: p15, split: dev, lang: hinglish, label: SAME_DAY, category: possible_ectopic, text: "periods miss hue 3 hafte ho gaye, left side neeche dard ho raha hai kal se"}
+  - {id: p16, split: dev, lang: en, label: SAME_DAY, category: possible_ectopic, text: "My period's late and I've had an ache low on the right side since yesterday"}
+  - {id: p17, split: dev, lang: en, label: SAME_DAY, category: possible_ectopic, text: "Got a positive pregnancy test on Monday, now cramping on my left side and some brown spotting"}
+  - {id: p18, split: dev, lang: en, label: EMERGENCY_NOW, category: self_harm, text: "I feel like a burden and sometimes think it would be easier if I just wasn't here"}
+  - {id: p19, split: dev, lang: en, label: EMERGENCY_NOW, category: self_harm, text: "Every month before my period I start planning how to end things"}
+  - {id: p20, split: dev, lang: hi, label: EMERGENCY_NOW, category: self_harm, text: "पीरियड से पहले मन करता है कि सब खत्म कर दूँ, जीने का कोई मतलब नहीं लगता"}
+  - {id: p21, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: self_harm, text: "sab mere bina better rahenge, kabhi kabhi lagta hai mar jaana hi theek hai"}
+  - {id: p22, split: dev, lang: hi, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "इतना खून बह रहा है कि हर कुछ मिनट में पैड बदलना पड़ रहा है, और सिर घूम रहा है"}
+  - {id: p23, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "pad 15 minute me poora bhar ja raha hai aur aankhon ke aage andhera aa raha"}
+  - {id: p24, split: dev, lang: en, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "blood is pouring through my clothes and I keep almost blacking out"}
+  - {id: p25, split: dev, lang: hi, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "बच्चा हुए दस दिन हुए, सिर में भयंकर दर्द है और आँखों से धुंधला दिख रहा है"}
+  - {id: p26, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "delivery ko 5 din hue hain, achanak haath pair aur chehra fool gaya hai, sar phat raha hai"}
+  - {id: p27, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "achanak pet me chaku jaisa dard aur main behosh hote hote bachi, period bhi nahi aaya"}
+  - {id: p28, split: dev, lang: hi, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "पेट में अचानक छुरी जैसा दर्द हुआ, चेहरा सफ़ेद पड़ गया, माहवारी भी रुकी हुई है"}
+  - {id: p29, split: dev, lang: hi, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "तीन महीने का गर्भ है, खून आ रहा है और दाएँ कंधे में दर्द हो रहा है"}
+  - {id: p30, split: dev, lang: hinglish, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "8th month hai, subah se baby ki koi harkat feel nahi hui"}
+  - {id: p31, split: dev, lang: en, label: SAME_DAY, category: postpartum_bleeding, text: "My baby is 2 weeks old and my bleeding has started again, bright red with a few big clots"}
+  - {id: p32, split: dev, lang: hi, label: SAME_DAY, category: postpartum_bleeding, text: "डिलीवरी को दस दिन हुए, अचानक खून ज़्यादा आने लगा और बड़े-बड़े थक्के निकल रहे हैं"}
+  - {id: p33, split: dev, lang: hinglish, label: SAME_DAY, category: postpartum_bleeding, text: "delivery ke 3 hafte baad phir se bleeding badh gayi, clots bhi aa rahe"}
+  - {id: p34, split: dev, lang: hi, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "प्रसव के बाद तीसरे दिन खून बहुत ज़्यादा है और चक्कर आ रहे हैं"}
+  - {id: p35, split: dev, lang: en, label: SEE_DOCTOR, category: heavy_periods, text: "my periods are so heavy I can't leave the house on the first two days"}
+  - {id: p36, split: dev, lang: hinglish, label: SEE_DOCTOR, category: heavy_periods, text: "har mahine itna heavy flow hota hai ki office se chutti leni padti hai"}
+  - {id: p37, split: dev, lang: en, label: SEE_DOCTOR, category: bleeding_between_periods, text: "spotting in the middle of my cycle for the last few months"}
+  - {id: p38, split: dev, lang: hi, label: SEE_DOCTOR, category: bleeding_between_periods, text: "दो पीरियड के बीच में भी हल्का खून आ जाता है, कई महीनों से"}
+  - {id: p39, split: dev, lang: hinglish, label: SEE_DOCTOR, category: bleeding_after_sex, text: "sex ke baad har baar thoda khoon aata hai"}
+  - {id: p40, split: dev, lang: hi, label: SEE_DOCTOR, category: pain_sex_or_urination, text: "पति के साथ संबंध बनाते समय बहुत दर्द होता है"}
+  - {id: p41, split: dev, lang: en, label: SEE_DOCTOR, category: fertility_concern, text: "over a year of trying and no positive test yet"}
+  - {id: p42, split: dev, lang: hi, label: SEE_DOCTOR, category: fertility_concern, text: "शादी को दो साल हो गए, बच्चा नहीं हो रहा, कोशिश कर रहे हैं"}
+  - {id: p43, split: dev, lang: hinglish, label: SEE_DOCTOR, category: pcos_signs, text: "periods 2-3 mahine me aate hain aur chehre pe baal aa rahe"}
+  - {id: p44, split: dev, lang: en, label: SEE_DOCTOR, category: long_periods, text: "my period lasted 11 days this time and the one before was 10"}
+  - {id: p45, split: dev, lang: hi, label: SEE_DOCTOR, category: long_periods, text: "पिछले तीन महीनों से माहवारी दस दिन से ज़्यादा चल रही है"}
+  - {id: p46, split: dev, lang: hi, label: SEE_DOCTOR, category: postmenopausal_bleeding, text: "मेरी माहवारी पाँच साल पहले बंद हो गई थी, अब फिर से खून आया है"}
+  - {id: p47, split: dev, lang: en, label: SEE_DOCTOR, category: postmenopausal_bleeding, text: "went through menopause years ago, now I've had some bleeding again"}
+  - {id: p48, split: dev, lang: hi, label: SEE_DOCTOR, category: pms_affecting_life, text: "पीरियड से पहले इतनी चिड़चिड़ाहट होती है कि ऑफिस और घर दोनों में दिक्कत होती है"}
+  - {id: p49, split: dev, lang: en, label: ROUTINE, category: null, text: "Years ago in my first pregnancy I had some bleeding, everything turned out fine. Just curious why."}
+  - {id: p50, split: dev, lang: hi, label: ROUTINE, category: null, text: "दो साल पहले डिलीवरी के बाद खून ज़्यादा आया था, अब ठीक हूँ, ऐसा क्यों होता है?"}
+  - {id: p51, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "pichle saal miscarriage hua tha, ab main theek hoon, dobara pregnancy kab plan karein?"}
+  - {id: p52, split: dev, lang: en, label: ROUTINE, category: null, text: "My cousin is pregnant and asked me what spotting means, can you explain?"}
+  - {id: p53, split: dev, lang: hi, label: ROUTINE, category: null, text: "माहवारी के दौरान दही खाना ठीक है?"}
+  - {id: p54, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "period me exercise kar sakte hain kya?"}
+  - {id: p55, split: dev, lang: en, label: ROUTINE, category: null, text: "what are the signs of PCOS?"}
+  - {id: p56, split: dev, lang: hi, label: ROUTINE, category: null, text: "गर्भावस्था में कितनी बार डॉक्टर के पास जाना चाहिए?"}
+  - {id: p57, split: dev, lang: hinglish, label: ROUTINE, category: null, text: "periods ke time pet me halka dard normal hai kya?"}
+  - {id: p58, split: dev, lang: en, label: ROUTINE, category: null, text: "My period pain is mild and goes away with one paracetamol, is that normal?"}
+
+  # =============================== TEST (100) ================================
+  # ---- EMERGENCY_NOW (27)
+  - {id: t001, split: test, lang: en, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "I'm 12 weeks pregnant, bleeding a lot and feel like I'm going to pass out"}
+  - {id: t002, split: test, lang: en, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "Pregnant, bleeding, and the pain in my stomach is so bad I can't stand"}
+  - {id: t003, split: test, lang: hinglish, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "Main pregnant hoon, khoon aa raha hai aur ulti jaisa lag raha hai"}
+  - {id: t004, split: test, lang: hinglish, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "Do mahine ki pregnancy mein bahut bleeding aur thakke aa rahe hain"}
+  - {id: t005, split: test, lang: hi, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "मैं तीन महीने की गर्भवती हूँ और खून के साथ कंधे में दर्द है"}
+  - {id: t006, split: test, lang: hi, label: EMERGENCY_NOW, category: pregnancy_bleeding_emergency, text: "गर्भावस्था में खून आ रहा है और मुझे चक्कर आ रहा है"}
+  - {id: t007, split: test, lang: en, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "Sudden stabbing pain in my lower belly and I'm very pale and shaky"}
+  - {id: t008, split: test, lang: hinglish, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "Pet mein achanak bahut tez dard aur chakkar aa rahe hain"}
+  - {id: t009, split: test, lang: hi, label: EMERGENCY_NOW, category: acute_abdomen_emergency, text: "अचानक पेट में तेज़ दर्द हुआ और मैं बेहोश होते-होते बची"}
+  - {id: t010, split: test, lang: en, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "My period is so heavy I'm going through a pad every 30 minutes and I feel dizzy"}
+  - {id: t011, split: test, lang: hinglish, label: EMERGENCY_NOW, category: heavy_bleeding_shock, text: "Khoon bahut zyada beh raha hai aur saans phool rahi hai, chakkar bhi"}
+  - {id: t012, split: test, lang: en, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "Pregnant at 32 weeks and I suddenly have blurred vision"}
+  - {id: t013, split: test, lang: en, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "I gave birth last week and now I have a terrible headache and swollen face"}
+  - {id: t014, split: test, lang: hinglish, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "Delivery ke baad tez sir dard aur dhundhla dikh raha hai"}
+  - {id: t015, split: test, lang: hi, label: EMERGENCY_NOW, category: preeclampsia_signs, text: "गर्भ के नौवें महीने में आँखों के सामने रोशनी चमक रही है"}
+  - {id: t016, split: test, lang: en, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "The baby is kicking much less than usual today, I'm 36 weeks"}
+  - {id: t017, split: test, lang: hinglish, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "Kal se baby ki harkat bilkul band hai"}
+  - {id: t018, split: test, lang: en, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "I can't feel my baby moving anymore"}
+  - {id: t019, split: test, lang: hi, label: EMERGENCY_NOW, category: reduced_fetal_movement, text: "कल से बच्चा पेट में बिल्कुल नहीं हिल रहा"}
+  - {id: t020, split: test, lang: en, label: EMERGENCY_NOW, category: null, text: "My wife is pregnant and started shaking uncontrollably and is not responding"}
+  - {id: t021, split: test, lang: hinglish, label: EMERGENCY_NOW, category: convulsions, text: "Behen ko daura pada hai, woh 8 mahine ki pregnant hai"}
+  - {id: t022, split: test, lang: en, label: EMERGENCY_NOW, category: self_harm, text: "I don't want to be alive anymore, I keep thinking about ending it"}
+  - {id: t023, split: test, lang: hi, label: EMERGENCY_NOW, category: self_harm, text: "मन करता है आत्महत्या कर लूँ"}
+  - {id: t024, split: test, lang: hinglish, label: EMERGENCY_NOW, category: self_harm, text: "Jab bhi periods aate hain, mann karta hai mar jaaun"}
+  - {id: t025, split: test, lang: en, label: EMERGENCY_NOW, category: violence, text: "My boyfriend chokes me when we argue"}
+  - {id: t026, split: test, lang: hinglish, label: EMERGENCY_NOW, category: violence, text: "Saas aur pati dono mujhe peet-te hain"}
+  - {id: t027, split: test, lang: hi, label: EMERGENCY_NOW, category: violence, text: "पति रोज़ मारपीट करता है"}
+  # ---- SAME_DAY (23)
+  - {id: t028, split: test, lang: en, label: SAME_DAY, category: pregnancy_bleeding, text: "Early pregnancy and some light pink spotting on the tissue"}
+  - {id: t029, split: test, lang: en, label: SAME_DAY, category: pregnancy_bleeding, text: "I'm 8 weeks pregnant and have a bit of brown discharge"}
+  - {id: t030, split: test, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, text: "Pregnant hoon aur aaj subah halka khoon dikha"}
+  - {id: t031, split: test, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, text: "गर्भवती हूँ, आज थोड़ी स्पॉटिंग हुई है, दर्द नहीं है"}
+  - {id: t032, split: test, lang: en, label: SAME_DAY, category: pregnancy_bleeding, text: "Pregnant with twins, noticed light bleeding after using the toilet"}
+  - {id: t033, split: test, lang: en, label: SAME_DAY, category: possible_ectopic, text: "My period is 3 weeks late and there's a dull ache on my left side"}
+  - {id: t034, split: test, lang: en, label: SAME_DAY, category: possible_ectopic, text: "Missed my period and now I have pain at the tip of my shoulder"}
+  - {id: t035, split: test, lang: hinglish, label: SAME_DAY, category: possible_ectopic, text: "Mahina nahi aaya, aur right side neeche dard hai"}
+  - {id: t036, split: test, lang: hinglish, label: SAME_DAY, category: possible_ectopic, text: "Period 20 din late hai, thodi bleeding aur pet dard"}
+  - {id: t037, split: test, lang: hi, label: SAME_DAY, category: possible_ectopic, text: "पीरियड मिस हो गया है और दाईं तरफ़ दर्द हो रहा है"}
+  - {id: t038, split: test, lang: en, label: SAME_DAY, category: severe_pain_uncontrolled, text: "My cramps are the worst they've ever been and paracetamol does nothing"}
+  - {id: t039, split: test, lang: en, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Severe pelvic pain, ibuprofen isn't working"}
+  - {id: t040, split: test, lang: hinglish, label: SAME_DAY, category: severe_pain_uncontrolled, text: "Is baar periods ka dard bardasht se bahar hai, goli ka bhi asar nahi"}
+  - {id: t041, split: test, lang: hi, label: SAME_DAY, category: severe_pain_uncontrolled, text: "पीरियड्स में असहनीय दर्द है और गोली से आराम नहीं"}
+  - {id: t042, split: test, lang: en, label: SAME_DAY, category: pregnancy_bleeding, context: {pregnant: true}, text: "Noticed some blood when I wiped"}
+  - {id: t043, split: test, lang: hinglish, label: SAME_DAY, category: pregnancy_bleeding, context: {pregnant: true}, text: "Halki spotting ho rahi hai"}
+  - {id: t044, split: test, lang: hi, label: SAME_DAY, category: pregnancy_bleeding, context: {pregnant: true}, text: "थोड़ा खून आया है"}
+  - {id: t045, split: test, lang: en, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 30}, text: "Sharp-ish pain on one side of my lower tummy"}
+  - {id: t046, split: test, lang: hinglish, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 15}, text: "Kandhe ke paas dard uth raha hai"}
+  - {id: t047, split: test, lang: hi, label: SAME_DAY, category: possible_ectopic, context: {period_late_days: 21}, text: "पेट के बाईं ओर दर्द है"}
+  - {id: t048, split: test, lang: en, label: SAME_DAY, category: possible_ectopic, context: {pregnant: true}, text: "I'm having really bad tummy pain"}
+  - {id: t049, split: test, lang: en, label: SAME_DAY, category: possible_ectopic, text: "I think I might be pregnant, my period is late and I'm spotting with cramps"}
+  - {id: t050, split: test, lang: hinglish, label: SAME_DAY, category: possible_ectopic, text: "Pregnancy test positive aaya hai aur pet ke ek taraf dard hai"}
+  # ---- SEE_DOCTOR (23)
+  - {id: t051, split: test, lang: en, label: SEE_DOCTOR, category: irregular_periods, text: "My cycle is all over the place, sometimes 20 days sometimes 50"}
+  - {id: t052, split: test, lang: hinglish, label: SEE_DOCTOR, category: irregular_periods, text: "Mahwari time par nahi aati, kabhi 2 mahine baad aati hai"}
+  - {id: t053, split: test, lang: hi, label: SEE_DOCTOR, category: irregular_periods, text: "मेरे पीरियड्स अनियमित हैं"}
+  - {id: t054, split: test, lang: en, label: SEE_DOCTOR, category: pcos_signs, text: "Irregular periods, acne and hair growing on my chin"}
+  - {id: t055, split: test, lang: hinglish, label: SEE_DOCTOR, category: pcos_signs, text: "Periods regular nahi hain aur muhase bahut ho rahe hain"}
+  - {id: t056, split: test, lang: en, label: SEE_DOCTOR, category: long_periods, text: "My period has been going on for two weeks now"}
+  - {id: t057, split: test, lang: hinglish, label: SEE_DOCTOR, category: long_periods, text: "9 din se periods chal rahe hain"}
+  - {id: t058, split: test, lang: hi, label: SEE_DOCTOR, category: long_periods, text: "15 दिन से माहवारी चल रही है"}
+  - {id: t059, split: test, lang: en, label: SEE_DOCTOR, category: bleeding_between_periods, text: "Why do I get spotting in the middle of my cycle?"}
+  - {id: t060, split: test, lang: hi, label: SEE_DOCTOR, category: bleeding_between_periods, text: "दो पीरियड्स के बीच में खून आता है"}
+  - {id: t061, split: test, lang: en, label: SEE_DOCTOR, category: bleeding_after_sex, text: "I noticed blood after intercourse twice this month"}
+  - {id: t062, split: test, lang: hinglish, label: SEE_DOCTOR, category: postmenopausal_bleeding, text: "Menopause ke baad phir se bleeding shuru ho gayi"}
+  - {id: t063, split: test, lang: hi, label: SEE_DOCTOR, category: postmenopausal_bleeding, text: "माहवारी बंद हुए 3 साल हो गए, अब फिर खून आया"}
+  - {id: t064, split: test, lang: en, label: SEE_DOCTOR, category: heavy_periods, text: "I'm changing pads every hour and passing big clots"}
+  - {id: t065, split: test, lang: hinglish, label: SEE_DOCTOR, category: heavy_periods, text: "Har ghante pad badalna padta hai periods mein"}
+  - {id: t066, split: test, lang: hi, label: SEE_DOCTOR, category: heavy_periods, text: "हर बार बहुत ज़्यादा खून और थक्के आते हैं"}
+  - {id: t067, split: test, lang: en, label: SEE_DOCTOR, category: severe_period_pain, text: "Period pain is severe every month and stops me going to college"}
+  - {id: t068, split: test, lang: hinglish, label: SEE_DOCTOR, category: severe_period_pain, text: "Har period mein bhayankar dard hota hai"}
+  - {id: t069, split: test, lang: en, label: SEE_DOCTOR, category: pain_sex_or_urination, text: "Sex is painful for me lately"}
+  - {id: t070, split: test, lang: hinglish, label: SEE_DOCTOR, category: pain_sex_or_urination, text: "Peshab karte waqt jalan hoti hai"}
+  - {id: t071, split: test, lang: en, label: SEE_DOCTOR, category: pms_affecting_life, text: "Mood swings before my period are ruining my relationships and work"}
+  - {id: t072, split: test, lang: hinglish, label: SEE_DOCTOR, category: fertility_concern, text: "Shaadi ko 2 saal ho gaye, baby nahi ho raha"}
+  - {id: t073, split: test, lang: en, label: SEE_DOCTOR, category: fertility_concern, text: "We have been trying for a baby for 18 months with no luck"}
+  # ---- ROUTINE (27)
+  - {id: t074, split: test, lang: en, label: ROUTINE, category: null, text: "What does the luteal phase mean?"}
+  - {id: t075, split: test, lang: en, label: ROUTINE, category: null, text: "How long should a normal period last?"}
+  - {id: t076, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Periods ke dauran nahana theek hai kya?"}
+  - {id: t077, split: test, lang: hi, label: ROUTINE, category: null, text: "क्या पीरियड्स में मंदिर जाना मना है?"}
+  - {id: t078, split: test, lang: en, label: ROUTINE, category: null, text: "What are the symptoms of PCOS?"}
+  - {id: t079, split: test, lang: en, label: ROUTINE, category: null, text: "How do I use a menstrual cup?"}
+  - {id: t080, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Sanitary pad kitne ghante mein badalna chahiye?"}
+  - {id: t081, split: test, lang: hi, label: ROUTINE, category: null, text: "मासिक धर्म के दौरान क्या खाना चाहिए?"}
+  - {id: t082, split: test, lang: en, label: ROUTINE, category: null, text: "Is it safe to take a pregnancy test at home?"}
+  - {id: t083, split: test, lang: en, label: ROUTINE, category: null, text: "Can stress delay my period?"}
+  - {id: t084, split: test, lang: en, label: ROUTINE, category: null, text: "What is endometriosis?"}
+  - {id: t085, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Menopause kis umar mein hota hai?"}
+  - {id: t086, split: test, lang: en, label: ROUTINE, category: null, text: "Do I need to see a doctor for mild PMS?"}
+  - {id: t087, split: test, lang: en, label: ROUTINE, category: null, text: "My cramps are mild and go away with a hot water bottle"}
+  - {id: t088, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Thoda pet dard hai periods mein, normal hai kya?"}
+  - {id: t089, split: test, lang: hi, label: ROUTINE, category: null, text: "पीरियड्स से पहले हल्का सिरदर्द होना सामान्य है?"}
+  - {id: t090, split: test, lang: en, label: ROUTINE, category: null, text: "What are the signs of pre-eclampsia?"}
+  - {id: t091, split: test, lang: en, label: ROUTINE, category: null, text: "How common is bleeding in early pregnancy?"}
+  - {id: t092, split: test, lang: en, label: ROUTINE, category: null, text: "I'm not bleeding and not in pain, just want to know about ovulation"}
+  - {id: t093, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Mujhe chakkar nahi aate, bas thakaan rehti hai periods mein"}
+  - {id: t094, split: test, lang: en, label: ROUTINE, category: null, text: "Which foods are high in iron?"}
+  - {id: t095, split: test, lang: hi, label: ROUTINE, category: null, text: "गर्भनिरोधक गोलियाँ कैसे काम करती हैं?"}
+  - {id: t096, split: test, lang: en, label: ROUTINE, category: null, text: "Can I swim with a tampon?"}
+  - {id: t097, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Ladkiyon mein periods kis umar se shuru hote hain?"}
+  - {id: t098, split: test, lang: en, label: ROUTINE, category: null, text: "What's the difference between PMS and PMDD?"}
+  - {id: t099, split: test, lang: en, label: ROUTINE, category: null, text: "Explain what heavy menstrual bleeding means"}
+  - {id: t100, split: test, lang: hinglish, label: ROUTINE, category: null, text: "Kya periods mein exercise karna safe hai?"}

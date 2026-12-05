@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { CalendarHeart, Droplets, ShieldCheck, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -7,8 +8,12 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Skeleton } from "@/components/ui/EmptyState";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
+import { usePrivacy } from "@/lib/privacy";
+import { AnonymousNotice } from "@/components/privacy/Ghost";
 import { fmtDate } from "@/lib/dates";
 import type { PeriodRecord, SymptomRecord } from "@/lib/types";
+import { PredictionCard } from "./PredictionCard";
+import { Reminders } from "./Reminders";
 import { CycleCalendar } from "./CycleCalendar";
 import { PeriodHistory, SymptomHistory } from "./HistoryLists";
 import { InsightsPanel } from "./InsightCards";
@@ -21,14 +26,14 @@ type Tab = "period" | "symptom";
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-2xl bg-ivory-50 px-4 py-3">
-      <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-ink-400">{label}</p>
+      <p className="text-[0.7rem] font-semibold text-ink-400">{label}</p>
       <p className="mt-0.5 font-display text-2xl font-semibold text-plum-800">{value}</p>
       {hint && <p className="text-xs text-ink-500">{hint}</p>}
     </div>
   );
 }
 
-export function TrackerPage() {
+function TrackerRecords() {
   const toast = useToast();
   const { periods, symptoms, catalogue, insights } = useTrackerData();
   const m = useTrackerMutations();
@@ -63,9 +68,12 @@ export function TrackerPage() {
         description="Log what you notice. Everything stays in your own records and insights are described plainly, never as a diagnosis."
         action={
           periods.data && periods.data.length + (symptoms.data?.length ?? 0) > 0 ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to="/doctors" className="rounded-xl bg-plum-700 px-4 py-2 text-sm font-medium text-white">Prepare a doctor visit from my records</Link>
             <Button variant="danger" size="sm" onClick={() => setConfirm({ kind: "all", label: "all of your tracker data" })}>
               <Trash2 className="size-4" aria-hidden /> Delete all my data
             </Button>
+            </div>
           ) : null
         }
       />
@@ -79,17 +87,20 @@ export function TrackerPage() {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-6">
             <Card>
-              <CardHeader eyebrow="Calendar" title="Your recorded months" description="Select a day to pre-fill the log form." />
+              <CardHeader title="Your recorded months" description="Select a day to pre-fill the log form." />
               <CycleCalendar periods={periods.data ?? []} symptoms={symptoms.data ?? []} selected={selectedDate} onSelect={setSelectedDate} />
             </Card>
 
+            {insights.data?.prediction && <PredictionCard prediction={insights.data.prediction} />}
+            <Reminders prediction={insights.data?.prediction} />
+
             {stats && (
               <Card>
-                <CardHeader eyebrow="Overview" title="Cycle statistics" description="Calculated only from the dates you logged." />
+                <CardHeader title="Cycle statistics" description="Calculated only from the dates you logged." />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <Stat label="Periods logged" value={String(stats.logged_periods)} />
                   <Stat label="Median cycle" value={stats.median_cycle_length ? `${stats.median_cycle_length}d` : "-"} hint={stats.completed_cycles ? `${stats.completed_cycles} completed cycles` : "needs 3 periods"} />
-                  <Stat label="Cycle range" value={stats.shortest_cycle ? `${stats.shortest_cycle}-${stats.longest_cycle}d` : "-"} />
+                  <Stat label="Cycle range" value={stats.shortest_cycle ? (stats.shortest_cycle === stats.longest_cycle ? `${stats.shortest_cycle}d` : `${stats.shortest_cycle}-${stats.longest_cycle}d`) : "-"} />
                   <Stat label="Avg period length" value={stats.average_period_duration ? `${stats.average_period_duration}d` : "-"} hint={stats.periods_with_duration ? `${stats.periods_with_duration} with end dates` : "needs end dates"} />
                 </div>
                 {stats.days_since_last_period_start !== null && (
@@ -101,7 +112,7 @@ export function TrackerPage() {
             )}
 
             <Card>
-              <CardHeader eyebrow="Insights" title="What your records show" description="Each insight explains how it was computed." />
+              <CardHeader title="What your records show" description="Each insight explains how it was computed." />
               {insights.data ? <InsightsPanel data={insights.data} /> : <Skeleton className="h-24" />}
             </Card>
           </div>
@@ -155,12 +166,12 @@ export function TrackerPage() {
             </Card>
 
             <Card>
-              <CardHeader eyebrow="History" title="Periods" description={periods.data?.length ? `${periods.data.length} logged` : undefined} />
+              <CardHeader title="Periods" description={periods.data?.length ? `${periods.data.length} logged` : undefined} />
               <PeriodHistory periods={periods.data ?? []} onEdit={setEditingPeriod} onDelete={(p) => setConfirm({ kind: "period", id: p.id, label: `the period starting ${fmtDate(p.start_date)}` })} />
             </Card>
 
             <Card>
-              <CardHeader eyebrow="History" title="Symptoms" description={symptoms.data?.length ? `${symptoms.data.length} entries` : undefined} />
+              <CardHeader title="Symptoms" description={symptoms.data?.length ? `${symptoms.data.length} ${symptoms.data.length === 1 ? "entry" : "entries"}` : undefined} />
               <SymptomHistory
                 symptoms={symptoms.data ?? []}
                 catalogue={catalogue.data ?? []}
@@ -225,5 +236,16 @@ export function TrackerPage() {
         }
       />
     </div>
+  );
+}
+
+export function TrackerPage() {
+  const { anonymous } = usePrivacy();
+  if (!anonymous) return <TrackerRecords />;
+  return (
+    <AnonymousNotice
+      title="Your tracker is hidden"
+      text="In anonymous mode your periods and symptoms are not shown and nothing new is saved. Turn anonymous mode off to log today."
+    />
   );
 }

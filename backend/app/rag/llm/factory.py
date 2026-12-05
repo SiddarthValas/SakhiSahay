@@ -14,4 +14,14 @@ def get_llm() -> LLMProvider | None:
         from app.rag.llm.gemini import GeminiProvider
 
         return GeminiProvider(settings.gemini_api_key, settings.gemini_model, settings.llm_timeout_seconds)
+    if settings.llm_provider == "groq" and settings.groq_api_key:
+        from app.rag.llm.groq import GroqProvider
+
+        return GroqProvider(
+            settings.groq_api_key,
+            settings.groq_model,
+            settings.groq_fallback_model or None,
+            settings.llm_timeout_seconds,
+            base_url=settings.groq_base_url,
+        )
     return None

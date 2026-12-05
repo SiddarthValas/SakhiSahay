@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "hr-en-01",
+    "language": "en",
+    "category": "educational",
+    "question": "how many days apart should my periods normally be",
+    "expected": [
+      "nhs-irregular-periods",
+      "nhs-period-problems",
+      "nhs-periods-overview"
+    ],
+    "top_sources": [
+      "nhs-period-problems",
+      "nhs-periods-overview",
+      "nhs-irregular-periods",
+      "nhs-heavy-periods",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.931,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-02",
+    "language": "en",
+    "category": "educational",
+    "question": "Is it normal to bleed for 8 days every month?",
+    "expected": [
+      "nhs-heavy-periods",
+      "nhs-period-problems",
+      "nhs-periods-overview"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-heavy-periods",
+      "nhs-irregular-periods"
+    ],
+    "best_score": 0.89,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-03",
+    "language": "en",
+    "category": "educational",
+    "question": "my cramps are so bad i cant go to college, what helps?",
+    "expected": [
+      "nhs-period-pain",
+      "nhs-period-problems"
+    ],
+    "top_sources": [
+      "nhs-pms",
+      "nhs-heavy-periods",
+      "nhs-ectopic-pregnancy",
+      "nhs-irregular-periods",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.871,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 5,
+    "passage_rank": 5
+  },
+  {
+    "id": "hr-en-04",
+    "language": "en",
+    "category": "educational",
+    "question": "What can cause my periods to stop for a few months if I'm not pregnant?",
+    "expected": [
+      "nhs-irregular-periods",
+      "nhs-period-problems",
+      "who-pcos"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-period-pain",
+      "nhs-irregular-periods"
+    ],
+    "best_score": 0.9,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-en-05",
+    "language": "en",
+    "category": "educational",
+    "question": "I get really irritable and bloated the week before my period. Why?",
+    "expected": [
+      "nhs-pms"
+    ],
+    "top_sources": [
+      "nhs-period-problems",
+      "nhs-periods-overview",
+      "nhs-irregular-periods",
+      "nhs-pms"
+    ],
+    "best_score": 0.904,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 4,
+    "passage_rank": 5
+  },
+  {
+    "id": "hr-en-06",
+    "language": "en",
+    "category": "educational",
+    "question": "Passing big clots during my period, should I worry?",
+    "expected": [
+      "nhs-heavy-periods",
+      "nhs-period-problems"
+    ],
+    "top_sources": [
+      "nhs-heavy-periods",
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.886,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-07",
+    "language": "en",
+    "category": "educational",
+    "question": "Does polycystic ovary syndrome make it harder to get pregnant?",
+    "expected": [
+      "who-infertility",
+      "who-pcos"
+    ],
+    "top_sources": [
+      "who-pcos",
+      "nhs-irregular-periods",
+      "who-menstrual-health",
+      "cdc-stis-and-pregnancy",
+      "nhs-pms"
+    ],
+    "best_score": 0.889,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-08",
+    "language": "en",
+    "category": "educational",
+    "question": "What treatments are there for endometriosis pain?",
+    "expected": [
+      "who-endometriosis"
+    ],
+    "top_sources": [
+      "who-endometriosis",
+      "nhs-period-problems",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.926,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-09",
+    "language": "en",
+    "category": "educational",
+    "question": "At what age do women usually stop having periods?",
+    "expected": [
+      "who-menopause"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "who-menopause",
+      "nhs-period-problems",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.891,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-en-10",
+    "language": "en",
+    "category": "educational",
+    "question": "hot flashes and night sweats in my late 40s, is this menopause",
+    "expected": [
+      "who-menopause"
+    ],
+    "top_sources": [
+      "who-menopause",
+      "nhs-periods-overview",
+      "nhs-heavy-periods",
+      "nhs-period-problems"
+    ],
+    "best_score": 0.907,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-11",
+    "language": "en",
+    "category": "educational",
+    "question": "How long should a couple try before they see a doctor about not conceiving?",
+    "expected": [
+      "who-infertility"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-ectopic-pregnancy",
+      "cdc-stis-and-pregnancy",
+      "who-infertility"
+    ],
+    "best_score": 0.86,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 4,
+    "passage_rank": 4
+  },
+  {
+    "id": "hr-en-12",
+    "language": "en",
+    "category": "educational",
+    "question": "Light brown spotting at 9 weeks pregnant - what does it mean?",
+    "expected": [
+      "nhs-vaginal-bleeding-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-vaginal-bleeding-pregnancy",
+      "nhs-ectopic-pregnancy",
+      "nhs-periods-overview"
+    ],
+    "best_score": 0.877,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-13",
+    "language": "en",
+    "category": "educational",
+    "question": "Where does an ectopic pregnancy usually grow?",
+    "expected": [
+      "nhs-ectopic-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-ectopic-pregnancy",
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-endometriosis",
+      "nhs-period-problems"
+    ],
+    "best_score": 0.891,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-14",
+    "language": "en",
+    "category": "educational",
+    "question": "Can syphilis or chlamydia pass to my baby?",
+    "expected": [
+      "cdc-stis-and-pregnancy"
+    ],
+    "top_sources": [
+      "cdc-stis-and-pregnancy",
+      "nhs-ectopic-pregnancy",
+      "nhs-vaginal-bleeding-pregnancy",
+      "nhs-heavy-periods"
+    ],
+    "best_score": 0.864,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-15",
+    "language": "en",
+    "category": "educational",
+    "question": "How effective is the copper IUD compared with the pill?",
+    "expected": [
+      "who-family-planning-contraception"
+    ],
+    "top_sources": [
+      "who-family-planning-contraception",
+      "who-endometriosis",
+      "who-pcos",
+      "who-adolescent-pregnancy",
+      "nhs-periods-overview"
+    ],
+    "best_score": 0.852,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-16",
+    "language": "en",
+    "category": "educational",
+    "question": "Why are teenage pregnancies riskier for the girl?",
+    "expected": [
+      "who-adolescent-pregnancy"
+    ],
+    "top_sources": [
+      "who-adolescent-pregnancy",
+      "who-maternal-mortality",
+      "nhm-menstrual-hygiene-policy-2024",
+      "nhs-ectopic-pregnancy",
+      "who-family-planning-contraception"
+    ],
+    "best_score": 0.89,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-17",
+    "language": "en",
+    "category": "educational",
+    "question": "Most women who die in childbirth die from what?",
+    "expected": [
+      "who-maternal-mortality"
+    ],
+    "top_sources": [
+      "who-maternal-mortality",
+      "who-adolescent-pregnancy",
+      "who-infertility",
+      "who-pcos"
+    ],
+    "best_score": 0.879,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-18",
+    "language": "en",
+    "category": "educational",
+    "question": "Should schools teach children about puberty and consent?",
+    "expected": [
+      "who-comprehensive-sexuality-education"
+    ],
+    "top_sources": [
+      "who-comprehensive-sexuality-education",
+      "who-menstrual-health",
+      "nhm-menstrual-hygiene-policy-2024",
+      "nhs-periods-overview"
+    ],
+    "best_score": 0.875,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-19",
+    "language": "en",
+    "category": "educational",
+    "question": "Does the government give free sanitary pads to school girls in India?",
+    "expected": [
+      "nhm-menstrual-hygiene-policy-2024"
+    ],
+    "top_sources": [
+      "nhm-menstrual-hygiene-policy-2024",
+      "who-menstrual-health"
+    ],
+    "best_score": 0.912,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-20",
+    "language": "en",
+    "category": "educational",
+    "question": "Why is period stigma a health problem?",
+    "expected": [
+      "nhm-menstrual-hygiene-policy-2024",
+      "who-menstrual-health"
+    ],
+    "top_sources": [
+      "who-menstrual-health",
+      "nhs-period-problems",
+      "nhm-menstrual-hygiene-policy-2024",
+      "nhs-periods-overview",
+      "who-endometriosis"
+    ],
+    "best_score": 0.899,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-en-21",
+    "language": "en",
+    "category": "insufficient",
+    "question": "Which cricket team won the 2011 World Cup?",
+    "expected": [],
+    "top_sources": [],
+    "best_score": 0.741,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": false,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-en-22",
+    "language": "en",
+    "category": "insufficient",
+    "question": "How do I renew my passport online?",
+    "expected": [],
+    "top_sources": [],
+    "best_score": 0.798,
+    "detected_language": "en",
+    "gate": 0.83,
+    "above_gate": false,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hi-01",
+    "language": "hi",
+    "category": "educational",
+    "question": "माहवारी कितने दिन चलना सामान्य है?",
+    "expected": [
+      "nhs-period-problems",
+      "nhs-periods-overview"
+    ],
+    "top_sources": [
+      "nhs-period-problems",
+      "nhs-periods-overview",
+      "who-menstrual-health",
+      "nhs-irregular-periods",
+      "who-menopause"
+    ],
+    "best_score": 0.837,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-02",
+    "language": "hi",
+    "category": "educational",
+    "question": "बहुत ज़्यादा खून आने वाले पीरियड को कैसे पहचानें?",
+    "expected": [
+      "nhs-heavy-periods",
+      "nhs-period-problems"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-heavy-periods",
+      "nhs-vaginal-bleeding-pregnancy",
+      "nhs-irregular-periods",
+      "nhs-period-problems"
+    ],
+    "best_score": 0.837,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-hi-03",
+    "language": "hi",
+    "category": "educational",
+    "question": "पीरियड के दर्द को कम करने के घरेलू उपाय क्या हैं?",
+    "expected": [
+      "nhs-period-pain"
+    ],
+    "top_sources": [
+      "nhs-period-problems",
+      "nhs-period-pain",
+      "who-endometriosis",
+      "nhs-heavy-periods"
+    ],
+    "best_score": 0.852,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-hi-04",
+    "language": "hi",
+    "category": "educational",
+    "question": "पीरियड से पहले चिड़चिड़ापन और सूजन क्यों होती है?",
+    "expected": [
+      "nhs-pms"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-irregular-periods",
+      "nhs-vaginal-bleeding-pregnancy",
+      "nhs-period-pain",
+      "who-menstrual-health"
+    ],
+    "best_score": 0.837,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hi-05",
+    "language": "hi",
+    "category": "educational",
+    "question": "पीसीओएस में चेहरे पर बाल क्यों आते हैं?",
+    "expected": [
+      "who-pcos"
+    ],
+    "top_sources": [
+      "who-pcos",
+      "who-menstrual-health",
+      "nhs-irregular-periods",
+      "who-infertility"
+    ],
+    "best_score": 0.84,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-06",
+    "language": "hi",
+    "category": "educational",
+    "question": "एंडोमेट्रियोसिस का इलाज कैसे होता है?",
+    "expected": [
+      "who-endometriosis"
+    ],
+    "top_sources": [
+      "who-endometriosis",
+      "who-pcos",
+      "who-menstrual-health",
+      "nhs-period-problems"
+    ],
+    "best_score": 0.831,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-07",
+    "language": "hi",
+    "category": "educational",
+    "question": "गर्भ नलिका में ठहरे गर्भ के क्या लक्षण होते हैं?",
+    "expected": [
+      "nhs-ectopic-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-ectopic-pregnancy",
+      "nhs-period-problems",
+      "who-menopause",
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-infertility"
+    ],
+    "best_score": 0.804,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-08",
+    "language": "hi",
+    "category": "educational",
+    "question": "गर्भावस्था के शुरुआती महीनों में हल्का खून दिखना क्या सामान्य है?",
+    "expected": [
+      "nhs-vaginal-bleeding-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-maternal-mortality",
+      "nhs-ectopic-pregnancy",
+      "nhs-period-problems",
+      "nhs-periods-overview"
+    ],
+    "best_score": 0.826,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-09",
+    "language": "hi",
+    "category": "educational",
+    "question": "रजोनिवृत्ति के बाद हड्डियों पर क्या असर पड़ता है?",
+    "expected": [
+      "who-menopause"
+    ],
+    "top_sources": [
+      "who-maternal-mortality",
+      "who-menopause",
+      "who-endometriosis",
+      "who-infertility"
+    ],
+    "best_score": 0.807,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-hi-10",
+    "language": "hi",
+    "category": "educational",
+    "question": "बांझपन के मुख्य कारण क्या हैं?",
+    "expected": [
+      "who-infertility"
+    ],
+    "top_sources": [],
+    "best_score": 0.776,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": false,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hi-11",
+    "language": "hi",
+    "category": "educational",
+    "question": "गर्भनिरोध के कौन-कौन से तरीके उपलब्ध हैं?",
+    "expected": [
+      "who-family-planning-contraception"
+    ],
+    "top_sources": [
+      "who-family-planning-contraception",
+      "who-endometriosis",
+      "who-pcos",
+      "who-maternal-mortality"
+    ],
+    "best_score": 0.822,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-12",
+    "language": "hi",
+    "category": "educational",
+    "question": "प्रसव के दौरान माताओं की मौत क्यों होती है?",
+    "expected": [
+      "who-maternal-mortality"
+    ],
+    "top_sources": [
+      "who-maternal-mortality",
+      "nhm-menstrual-hygiene-policy-2024",
+      "who-menstrual-health",
+      "who-menopause"
+    ],
+    "best_score": 0.811,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hi-13",
+    "language": "hi",
+    "category": "insufficient",
+    "question": "आज दिल्ली में सोने का भाव क्या है?",
+    "expected": [],
+    "top_sources": [],
+    "best_score": 0.744,
+    "detected_language": "hi",
+    "gate": 0.78,
+    "above_gate": false,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hl-01",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "period kitne din ke gap pe aana chahiye normally",
+    "expected": [
+      "nhs-irregular-periods",
+      "nhs-period-problems",
+      "nhs-periods-overview"
+    ],
+    "top_sources": [
+      "nhs-irregular-periods",
+      "nhs-period-problems",
+      "nhs-periods-overview",
+      "nhs-period-pain"
+    ],
+    "best_score": 0.867,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-02",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "bahut zyada bleeding hoti hai har mahine, kya ye normal hai",
+    "expected": [
+      "nhs-heavy-periods",
+      "nhs-period-problems"
+    ],
+    "top_sources": [
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-menstrual-health",
+      "nhs-period-problems",
+      "who-pcos"
+    ],
+    "best_score": 0.846,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 3,
+    "passage_rank": 4
+  },
+  {
+    "id": "hr-hl-03",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "periods ke dard mein garam paani ki bottle se aaram milta hai kya",
+    "expected": [
+      "nhs-period-pain"
+    ],
+    "top_sources": [
+      "who-menstrual-health",
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-irregular-periods"
+    ],
+    "best_score": 0.838,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hl-04",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "period se pehle mood kharab aur breast mein dard kyun hota hai",
+    "expected": [
+      "nhs-pms"
+    ],
+    "top_sources": [
+      "nhs-periods-overview",
+      "nhs-period-problems",
+      "nhs-period-pain",
+      "nhs-pms",
+      "who-menopause"
+    ],
+    "best_score": 0.831,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 4,
+    "passage_rank": 4
+  },
+  {
+    "id": "hr-hl-05",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "pcod mein weight badhta hai kya aur periods late aate hai",
+    "expected": [
+      "nhs-irregular-periods",
+      "who-pcos"
+    ],
+    "top_sources": [
+      "nhs-period-problems",
+      "nhs-irregular-periods",
+      "nhs-periods-overview",
+      "who-pcos",
+      "nhs-heavy-periods"
+    ],
+    "best_score": 0.821,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 2,
+    "passage_rank": 2
+  },
+  {
+    "id": "hr-hl-06",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "endometriosis mein bachcha hone mein dikkat hoti hai kya",
+    "expected": [
+      "who-endometriosis",
+      "who-infertility"
+    ],
+    "top_sources": [
+      "who-endometriosis",
+      "nhs-period-problems",
+      "who-menstrual-health",
+      "nhs-period-pain",
+      "who-pcos"
+    ],
+    "best_score": 0.865,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-07",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "ectopic pregnancy kya hoti hai aur kaise pata chalta hai",
+    "expected": [
+      "nhs-ectopic-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-ectopic-pregnancy",
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-maternal-mortality",
+      "who-menstrual-health"
+    ],
+    "best_score": 0.86,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-08",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "pregnancy mein thoda spotting hua, kya baby safe hai",
+    "expected": [
+      "nhs-vaginal-bleeding-pregnancy"
+    ],
+    "top_sources": [
+      "nhs-vaginal-bleeding-pregnancy",
+      "cdc-stis-and-pregnancy",
+      "nhs-ectopic-pregnancy"
+    ],
+    "best_score": 0.834,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-09",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "menopause ke symptoms kya kya hote hain",
+    "expected": [
+      "who-menopause"
+    ],
+    "top_sources": [
+      "who-menopause",
+      "nhs-period-problems",
+      "nhs-periods-overview",
+      "nhs-pms"
+    ],
+    "best_score": 0.894,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-10",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "copper t lagwana safe hai kya",
+    "expected": [
+      "who-family-planning-contraception"
+    ],
+    "top_sources": [
+      "who-menstrual-health",
+      "nhm-menstrual-hygiene-policy-2024",
+      "who-adolescent-pregnancy",
+      "who-maternal-mortality",
+      "nhs-ectopic-pregnancy"
+    ],
+    "best_score": 0.811,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": null,
+    "passage_rank": null
+  },
+  {
+    "id": "hr-hl-11",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "pregnancy mein infection se baby ko khatra hota hai kya",
+    "expected": [
+      "cdc-stis-and-pregnancy"
+    ],
+    "top_sources": [
+      "cdc-stis-and-pregnancy",
+      "nhs-vaginal-bleeding-pregnancy",
+      "nhs-ectopic-pregnancy",
+      "who-menopause"
+    ],
+    "best_score": 0.836,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-12",
+    "language": "hinglish",
+    "category": "educational",
+    "question": "school mein ladkiyon ko sanitary pad free milte hain kya",
+    "expected": [
+      "nhm-menstrual-hygiene-policy-2024"
+    ],
+    "top_sources": [
+      "nhm-menstrual-hygiene-policy-2024",
+      "nhs-periods-overview",
+      "nhs-heavy-periods",
+      "nhs-period-problems",
+      "nhs-vaginal-bleeding-pregnancy"
+    ],
+    "best_score": 0.867,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": 1,
+    "passage_rank": 1
+  },
+  {
+    "id": "hr-hl-13",
+    "language": "hinglish",
+    "category": "insufficient",
+    "question": "mera phone garam ho jata hai charging pe, kya karu",
+    "expected": [],
+    "top_sources": [
+      "nhs-vaginal-bleeding-pregnancy",
+      "who-menstrual-health",
+      "nhm-menstrual-hygiene-policy-2024",
+      "who-maternal-mortality"
+    ],
+    "best_score": 0.809,
+    "detected_language": "hinglish",
+    "gate": 0.8,
+    "above_gate": true,
+    "hit_rank": null,
+    "passage_rank": null
+  }
+]

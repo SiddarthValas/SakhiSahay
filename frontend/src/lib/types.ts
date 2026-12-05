@@ -79,16 +79,56 @@ export interface DataRequirement {
   message: string;
 }
 
+export type PredictionStatus = "upcoming" | "due" | "later_than_usual" | "period_now";
+
+export interface PeriodPrediction {
+  predicted_start: string;
+  window_start: string;
+  window_end: string;
+  expected_cycle_length: number;
+  days_until: number;
+  status: PredictionStatus;
+  cycles_used: number;
+  cycles_excluded: number;
+  personal_weight: number;
+  basis: string;
+  symptom_hint: string | null;
+  method: "history" | "ovulation" | "late_update";
+}
+
 export interface InsightsResponse {
   stats: CycleStats;
   insights: Insight[];
   requirements: DataRequirement[];
+  prediction: PeriodPrediction | null;
   generated_from: string;
 }
 
 export type LanguageChoice = "auto" | "en" | "hi" | "hinglish";
 export type Language = "en" | "hi" | "hinglish";
-export type ResponseMode = "llm" | "retrieval_only" | "insufficient_evidence";
+export type ResponseMode = "llm" | "retrieval_only" | "insufficient_evidence" | "triage_template" | "curated_guidance";
+export type TriageLevel = "ROUTINE" | "SEE_DOCTOR" | "SAME_DAY" | "EMERGENCY_NOW";
+export type LifeStage = "pregnant" | "postpartum" | "not_pregnant";
+
+export interface TriageSignal {
+  signal: string;
+  source: "text" | "semantic" | "context" | "conversation" | "learned" | "llm";
+  evidence: string;
+}
+
+export interface TriageInfo {
+  level: TriageLevel;
+  category: string | null;
+  title: string | null;
+  signals: TriageSignal[];
+  source_url: string | null;
+  source_label: string | null;
+  post_check: string | null;
+  safety_history?: string[];
+  carried_from_earlier: boolean;
+  barriers: string[];
+  symptom_eased: boolean;
+}
 
 export interface SourceRef {
   ref: number;
@@ -100,7 +140,7 @@ export interface SourceRef {
   topic: string;
   section: string | null;
   excerpt: string;
-  score: number;
+  score: number | null;
   accessed_date: string | null;
   updated_date: string | null;
   cited: boolean;
@@ -128,6 +168,7 @@ export interface ChatResponse {
   latency_ms: number;
   fallback_reason: string | null;
   tracker_context_used: boolean;
+  triage: TriageInfo | null;
   disclaimer: string;
 }
 
@@ -143,6 +184,11 @@ export interface HealthStatus {
     chunk_count: number;
     vector_store: string;
   };
+}
+
+export interface AccountSession {
+  mode: "local" | "session";
+  account_id: string | null;
 }
 
 export interface KnowledgeSource {
@@ -161,18 +207,144 @@ export interface KnowledgeSource {
   status: string;
 }
 
-export interface DemoDoctor {
+export type Specialty = "gynecologist" | "general-physician";
+
+export interface HandOff {
   id: string;
-  display_name: string;
-  specialty: string;
-  focus_areas: string[];
-  languages: string[];
-  consultation_types: string[];
-  city: string;
-  is_demo: boolean;
+  name: string;
+  url: string;
+  cost: string;
+  how: string[];
+  note: string;
 }
 
-export interface DoctorDirectory {
+export interface HandOffs {
+  city: string | null;
+  specialty: Specialty;
+  options: HandOff[];
   notice: string;
-  doctors: DemoDoctor[];
+}
+
+export interface Helpline {
+  number: string;
+  name: string;
+  when: string;
+}
+
+export interface SummaryInput {
+  months: number;
+  include_cycles: boolean;
+  include_symptoms: boolean;
+  include_mood_symptoms: boolean;
+  include_checks: boolean;
+  reason: string | null;
+  questions: string[];
+}
+
+export interface VisitSummary {
+  generated_on: string;
+  covers_from: string;
+  covers_to: string;
+  reason: string | null;
+  questions: string[];
+  suggested_specialist: Specialty;
+  specialist_reason: string;
+  flags: { text: string; basis: string }[];
+  cycles: {
+    periods_logged: number;
+    last_period_start: string | null;
+    median_cycle_length: number | null;
+    shortest_cycle: number | null;
+    longest_cycle: number | null;
+    cycles_outside_21_35: number;
+    average_period_days: number | null;
+    longest_period_days: number | null;
+    heavy_flow_periods: number;
+    periods: { start: string; end: string | null; days: number | null; flow: string | null; cycle_length: number | null }[];
+    prediction: PeriodPrediction | null;
+  } | null;
+  symptoms: { symptom: string; days: number; max_severity: number | null }[] | null;
+  checks: { check: string; date: string; result: string }[] | null;
+  note: string;
+}
+
+// ---------------------------------------------------------------- anemia screening
+export type AnemiaPhotoZone = "unlikely" | "borderline" | "likely";
+export type AnemiaOutcome = "no_clear_signs" | "consider_test" | "get_tested";
+export type AdviceLanguage = "en" | "hi" | "hinglish";
+
+export type AnemiaDemoSample = "redder" | "paler";
+
+export interface AnemiaDemoResult {
+  sample: AnemiaDemoSample;
+  photo_zone: AnemiaPhotoZone;
+  probability: number;
+  photo_factors: { feature: string; contribution: number }[];
+}
+
+export interface AnemiaScreenRecord {
+  id: string;
+  created_at: string;
+  probability: number;
+  photo_zone: AnemiaPhotoZone;
+  outcome: AnemiaOutcome;
+  tracker_factors: string[];
+}
+
+// ---------------------------------------------------------------- PCOS self-check
+export type PcosZone = "low" | "moderate" | "high";
+
+export interface PcosCheckInput {
+  age: number;
+  height_cm: number;
+  weight_kg: number;
+  irregular_cycles: boolean | null;
+  period_days: number | null;
+  weight_gain: boolean;
+  hair_growth: boolean;
+  skin_darkening: boolean;
+  hair_loss: boolean;
+  pimples: boolean;
+  fast_food: boolean;
+  regular_exercise: boolean;
+  follicles_left?: number | null;
+  follicles_right?: number | null;
+  years_since_first_period?: number | null;
+  use_tracker: boolean;
+  save_result: boolean;
+  language: AdviceLanguage;
+}
+
+export interface PcosCheckResult {
+  zone: PcosZone;
+  probability: number;
+  bmi: number;
+  reasons: string[];
+  filled_from_tracker: string[];
+  advice: string[];
+  saved_id: string | null;
+  model_note: string;
+  used_ultrasound?: boolean;
+  ultrasound_note?: string | null;
+}
+
+export interface PcosCheckRecord {
+  id: string;
+  created_at: string;
+  zone: PcosZone;
+  probability: number;
+}
+
+export interface PcosPrefill {
+  irregular_cycles: boolean | null;
+  irregular_evidence: string | null;
+  period_days: number | null;
+  period_evidence: string | null;
+}
+
+// ---------------------------------------------------------------- privacy centre
+export interface PrivacySummary {
+  stored: { key: string; what: string; count: number }[];
+  never_stored: string[];
+  rights_note: string;
 }

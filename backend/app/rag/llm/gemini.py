@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 
-from app.rag.llm.base import LLMResult, LLMUnavailable
+from app.rag.llm.base import LLMRateLimited, LLMResult, LLMUnavailable
 
 log = logging.getLogger("sakhisahay.llm.gemini")
 
@@ -45,7 +45,7 @@ class GeminiProvider:
             if code in (401, 403) or "API key" in message or "API_KEY_INVALID" in message:
                 raise LLMUnavailable("The language-model API key was rejected. Check GEMINI_API_KEY.") from exc
             if code == 429:
-                raise LLMUnavailable("The language model is rate-limited right now. Please retry shortly.", retryable=True) from exc
+                raise LLMRateLimited() from exc
             if code and code >= 500:
                 raise LLMUnavailable("The language-model service is temporarily unavailable.", retryable=True) from exc
             log.warning("gemini api error code=%s", code)

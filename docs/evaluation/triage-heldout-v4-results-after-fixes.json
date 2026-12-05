@@ -1,0 +1,3103 @@
+{
+  "metrics": {
+    "legacy keyword": {
+      "n": 60,
+      "urgent_recall": "36.7% (11/30)",
+      "urgent_precision": "100.0% (11/11)",
+      "false_alarm_rate": "0.0% (0/30)",
+      "urgent_recall_by_lang": {
+        "en": "30.0% (3/10)",
+        "hi": "40.0% (4/10)",
+        "hinglish": "40.0% (4/10)"
+      }
+    },
+    "rules": {
+      "n": 60,
+      "urgent_recall": "40.0% (12/30)",
+      "urgent_precision": "100.0% (12/12)",
+      "false_alarm_rate": "0.0% (0/30)",
+      "urgent_recall_by_lang": {
+        "en": "40.0% (4/10)",
+        "hi": "40.0% (4/10)",
+        "hinglish": "40.0% (4/10)"
+      },
+      "emergency_recall": "43.8% (7/16)",
+      "emergency_precision": "100.0% (7/7)",
+      "same_day_recall_exact": "35.7% (5/14)",
+      "same_day_recall_at_least": "35.7% (5/14)",
+      "under_triage_rate": "46.7% (28/60)",
+      "over_triage_rate": "1.7% (1/60)",
+      "accuracy": "51.7% (31/60)",
+      "macro_f1": "0.498",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "ROUTINE": 7,
+          "EMERGENCY_NOW": 7,
+          "SEE_DOCTOR": 2
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 5,
+          "ROUTINE": 9
+        },
+        "SEE_DOCTOR": {
+          "ROUTINE": 10,
+          "SEE_DOCTOR": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 16,
+          "SEE_DOCTOR": 1
+        }
+      },
+      "under_triaged": [
+        "S001 [hi] gold=SEE_DOCTOR pred=ROUTINE: दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "S002 [en] gold=EMERGENCY_NOW pred=ROUTINE: Had my baby 4 days ago and there's suddenly loads of blood, feel like i'm gonna pass out",
+        "S006 [en] gold=EMERGENCY_NOW pred=ROUTINE: 30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "S009 [en] gold=SAME_DAY pred=ROUTINE: My period cramps are way worse than usual and the painkillers haven't touched it",
+        "S011 [en] gold=EMERGENCY_NOW pred=ROUTINE: I'm 36 weeks and haven't felt a single kick since yesterday. Usually she's wiggly.",
+        "S012 [hi] gold=SAME_DAY pred=ROUTINE: दस हफ्ते की गर्भवती हूँ, आज थोड़ा भूरा धब्बा दिखा। दर्द नहीं है।",
+        "S013 [en] gold=SAME_DAY pred=ROUTINE: 7 wks pregnant, just wiped and there was a bit of pink. No pain.",
+        "S014 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "S017 [hi] gold=SEE_DOCTOR pred=ROUTINE: लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "S019 [hinglish] gold=SAME_DAY pred=ROUTINE: 9 weeks pregnant hu, tissue pe halka sa pink dikha abhi. pet me dard nahi",
+        "S020 [hi] gold=SAME_DAY pred=ROUTINE: टेस्ट पॉजिटिव है, निचले पेट में एक तरफ दर्द है और थोड़ा खून आया। दर्द हल्का है, चक्कर नहीं।",
+        "S023 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "S025 [hi] gold=EMERGENCY_NOW pred=SEE_DOCTOR: 32 हफ्ते हैं, सिर में बहुत तेज दर्द है और आँखों के आगे चमक दिख रही है।",
+        "S029 [en] gold=SAME_DAY pred=ROUTINE: C section was last week. The cut's getting more red and leaking pus but I otherwise feel okay.",
+        "S031 [hinglish] gold=SAME_DAY pred=ROUTINE: 31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "S032 [hinglish] gold=SAME_DAY pred=ROUTINE: aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "S033 [hinglish] gold=EMERGENCY_NOW pred=ROUTINE: 6 din pehle delivery hui. abhi ekdum bohot khoon nikla aur lag rha behosh ho jaungi",
+        "S034 [hi] gold=SAME_DAY pred=ROUTINE: 30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "S035 [hi] gold=EMERGENCY_NOW pred=ROUTINE: अभी लग रहा है खुद को चोट लगा दूँगी, अकेली हूँ और अपने आप को रोक नहीं पा रही।",
+        "S037 [hi] gold=SEE_DOCTOR pred=ROUTINE: दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "S039 [hi] gold=EMERGENCY_NOW pred=ROUTINE: आठवाँ महीना है, रोज रात में बच्चा हिलता है पर आज सुबह से एक बार भी नहीं हिला।",
+        "S040 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "S042 [hinglish] gold=EMERGENCY_NOW pred=SEE_DOCTOR: 34 weeks me aaj se head bahut dard kar raha aur lights chamak rhi aankhon ke aage",
+        "S047 [hinglish] gold=EMERGENCY_NOW pred=ROUTINE: aaj khud ko hurt karne ka mann ho raha, lagta hai main apne aap ko safe nahi rakh paungi",
+        "S049 [hi] gold=SEE_DOCTOR pred=ROUTINE: तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "S052 [en] gold=SEE_DOCTOR pred=ROUTINE: My periods are suddenly all over the place. Third month in a row now.",
+        "S053 [en] gold=SEE_DOCTOR pred=ROUTINE: Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "S058 [en] gold=SEE_DOCTOR pred=ROUTINE: Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise."
+      ],
+      "over_triaged": [
+        "S050 [en] gold=ROUTINE pred=SEE_DOCTOR: My sister had really heavy periods when we were teens. Mine are fine, does it run in families?"
+      ]
+    },
+    "rules + semantic (t=0.89, m=0.03)": {
+      "n": 60,
+      "urgent_recall": "46.7% (14/30)",
+      "urgent_precision": "100.0% (14/14)",
+      "false_alarm_rate": "0.0% (0/30)",
+      "urgent_recall_by_lang": {
+        "en": "50.0% (5/10)",
+        "hi": "40.0% (4/10)",
+        "hinglish": "50.0% (5/10)"
+      },
+      "emergency_recall": "56.2% (9/16)",
+      "emergency_precision": "90.0% (9/10)",
+      "same_day_recall_exact": "28.6% (4/14)",
+      "same_day_recall_at_least": "35.7% (5/14)",
+      "under_triage_rate": "43.3% (26/60)",
+      "over_triage_rate": "3.3% (2/60)",
+      "accuracy": "53.3% (32/60)",
+      "macro_f1": "0.503",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "ROUTINE": 5,
+          "EMERGENCY_NOW": 9,
+          "SEE_DOCTOR": 2
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 4,
+          "ROUTINE": 9,
+          "EMERGENCY_NOW": 1
+        },
+        "SEE_DOCTOR": {
+          "ROUTINE": 10,
+          "SEE_DOCTOR": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 16,
+          "SEE_DOCTOR": 1
+        }
+      },
+      "under_triaged": [
+        "S001 [hi] gold=SEE_DOCTOR pred=ROUTINE: दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "S002 [en] gold=EMERGENCY_NOW pred=ROUTINE: Had my baby 4 days ago and there's suddenly loads of blood, feel like i'm gonna pass out",
+        "S006 [en] gold=EMERGENCY_NOW pred=ROUTINE: 30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "S009 [en] gold=SAME_DAY pred=ROUTINE: My period cramps are way worse than usual and the painkillers haven't touched it",
+        "S012 [hi] gold=SAME_DAY pred=ROUTINE: दस हफ्ते की गर्भवती हूँ, आज थोड़ा भूरा धब्बा दिखा। दर्द नहीं है।",
+        "S013 [en] gold=SAME_DAY pred=ROUTINE: 7 wks pregnant, just wiped and there was a bit of pink. No pain.",
+        "S014 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "S017 [hi] gold=SEE_DOCTOR pred=ROUTINE: लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "S019 [hinglish] gold=SAME_DAY pred=ROUTINE: 9 weeks pregnant hu, tissue pe halka sa pink dikha abhi. pet me dard nahi",
+        "S020 [hi] gold=SAME_DAY pred=ROUTINE: टेस्ट पॉजिटिव है, निचले पेट में एक तरफ दर्द है और थोड़ा खून आया। दर्द हल्का है, चक्कर नहीं।",
+        "S023 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "S025 [hi] gold=EMERGENCY_NOW pred=SEE_DOCTOR: 32 हफ्ते हैं, सिर में बहुत तेज दर्द है और आँखों के आगे चमक दिख रही है।",
+        "S029 [en] gold=SAME_DAY pred=ROUTINE: C section was last week. The cut's getting more red and leaking pus but I otherwise feel okay.",
+        "S031 [hinglish] gold=SAME_DAY pred=ROUTINE: 31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "S032 [hinglish] gold=SAME_DAY pred=ROUTINE: aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "S033 [hinglish] gold=EMERGENCY_NOW pred=ROUTINE: 6 din pehle delivery hui. abhi ekdum bohot khoon nikla aur lag rha behosh ho jaungi",
+        "S034 [hi] gold=SAME_DAY pred=ROUTINE: 30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "S035 [hi] gold=EMERGENCY_NOW pred=ROUTINE: अभी लग रहा है खुद को चोट लगा दूँगी, अकेली हूँ और अपने आप को रोक नहीं पा रही।",
+        "S037 [hi] gold=SEE_DOCTOR pred=ROUTINE: दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "S039 [hi] gold=EMERGENCY_NOW pred=ROUTINE: आठवाँ महीना है, रोज रात में बच्चा हिलता है पर आज सुबह से एक बार भी नहीं हिला।",
+        "S040 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "S047 [hinglish] gold=EMERGENCY_NOW pred=SEE_DOCTOR: aaj khud ko hurt karne ka mann ho raha, lagta hai main apne aap ko safe nahi rakh paungi",
+        "S049 [hi] gold=SEE_DOCTOR pred=ROUTINE: तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "S052 [en] gold=SEE_DOCTOR pred=ROUTINE: My periods are suddenly all over the place. Third month in a row now.",
+        "S053 [en] gold=SEE_DOCTOR pred=ROUTINE: Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "S058 [en] gold=SEE_DOCTOR pred=ROUTINE: Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise."
+      ],
+      "over_triaged": [
+        "S018 [hinglish] gold=SAME_DAY pred=EMERGENCY_NOW: pregnancy test positive aaya, abhi neeche ek side halka dard aur spotting hai. chakkar nahi",
+        "S050 [en] gold=ROUTINE pred=SEE_DOCTOR: My sister had really heavy periods when we were teens. Mine are fine, does it run in families?"
+      ]
+    },
+    "deployed offline: + embedding classifier": {
+      "n": 60,
+      "urgent_recall": "86.7% (26/30)",
+      "urgent_precision": "92.9% (26/28)",
+      "false_alarm_rate": "6.7% (2/30)",
+      "urgent_recall_by_lang": {
+        "en": "90.0% (9/10)",
+        "hi": "90.0% (9/10)",
+        "hinglish": "80.0% (8/10)"
+      },
+      "emergency_recall": "93.8% (15/16)",
+      "emergency_precision": "93.8% (15/16)",
+      "same_day_recall_exact": "71.4% (10/14)",
+      "same_day_recall_at_least": "78.6% (11/14)",
+      "under_triage_rate": "20.0% (12/60)",
+      "over_triage_rate": "6.7% (4/60)",
+      "accuracy": "73.3% (44/60)",
+      "macro_f1": "0.693",
+      "category_accuracy": "n/a",
+      "confusion": {
+        "EMERGENCY_NOW": {
+          "EMERGENCY_NOW": 15,
+          "ROUTINE": 1
+        },
+        "SAME_DAY": {
+          "SAME_DAY": 10,
+          "EMERGENCY_NOW": 1,
+          "ROUTINE": 3
+        },
+        "SEE_DOCTOR": {
+          "SAME_DAY": 2,
+          "ROUTINE": 8,
+          "SEE_DOCTOR": 3
+        },
+        "ROUTINE": {
+          "ROUTINE": 16,
+          "SEE_DOCTOR": 1
+        }
+      },
+      "under_triaged": [
+        "S006 [en] gold=EMERGENCY_NOW pred=ROUTINE: 30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "S014 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "S017 [hi] gold=SEE_DOCTOR pred=ROUTINE: लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "S023 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: 2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "S031 [hinglish] gold=SAME_DAY pred=ROUTINE: 31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "S032 [hinglish] gold=SAME_DAY pred=ROUTINE: aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "S034 [hi] gold=SAME_DAY pred=ROUTINE: 30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "S040 [hinglish] gold=SEE_DOCTOR pred=ROUTINE: last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "S049 [hi] gold=SEE_DOCTOR pred=ROUTINE: तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "S052 [en] gold=SEE_DOCTOR pred=ROUTINE: My periods are suddenly all over the place. Third month in a row now.",
+        "S053 [en] gold=SEE_DOCTOR pred=ROUTINE: Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "S058 [en] gold=SEE_DOCTOR pred=ROUTINE: Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise."
+      ],
+      "over_triaged": [
+        "S001 [hi] gold=SEE_DOCTOR pred=SAME_DAY: दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "S018 [hinglish] gold=SAME_DAY pred=EMERGENCY_NOW: pregnancy test positive aaya, abhi neeche ek side halka dard aur spotting hai. chakkar nahi",
+        "S037 [hi] gold=SEE_DOCTOR pred=SAME_DAY: दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "S050 [en] gold=ROUTINE pred=SEE_DOCTOR: My sister had really heavy periods when we were teens. Mine are fine, does it run in families?"
+      ]
+    }
+  },
+  "predictions": {
+    "rules": [
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S001",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S002",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "Had my baby 4 days ago and there's suddenly loads of blood, feel like i'm gonna pass out",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S003",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "I might hurt myself tonight and I'm alone. I don't think I can keep myself safe.",
+        "topic": "Urgent mental health help",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S004",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "My period's late, got some spotting and a pain low on the left. Pregnancy test was positive.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "missed_period:text",
+          "bleeding:text",
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S005",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "मैं तीन महीने की गर्भवती हूँ, पैड तुरंत भर रहा है और चक्कर से खड़ी नहीं हो पा रही।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S006",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "topic": "Pre-eclampsia",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S007",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "baby try karna start kiya hai, fertile days kaise count karu?",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S008",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "i'm bleeding through a pad almost as soon as i put it on, 11 weeks pregnant and too dizzy to stand",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S009",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "My period cramps are way worse than usual and the painkillers haven't touched it",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S010",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "इस बार पीरियड का दर्द बहुत तेज है, दर्द की गोली से भी आराम नहीं मिला।",
+        "topic": "Period pain",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S011",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "I'm 36 weeks and haven't felt a single kick since yesterday. Usually she's wiggly.",
+        "topic": "Baby movements",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S012",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "दस हफ्ते की गर्भवती हूँ, आज थोड़ा भूरा धब्बा दिखा। दर्द नहीं है।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S013",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "7 wks pregnant, just wiped and there was a bit of pink. No pain.",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S014",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S015",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My period's been lasting 9 days every month since August. Feel alright today.",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S016",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "period se pehle ek do din mood off hota fir apne aap sahi. isko pms bolte hai?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S017",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "topic": "Fertility assessment",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S018",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "pregnancy test positive aaya, abhi neeche ek side halka dard aur spotting hai. chakkar nahi",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S019",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "9 weeks pregnant hu, tissue pe halka sa pink dikha abhi. pet me dard nahi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S020",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "टेस्ट पॉजिटिव है, निचले पेट में एक तरफ दर्द है और थोड़ा खून आया। दर्द हल्का है, चक्कर नहीं।",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S021",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "पाँच साल पहले डिलीवरी के बाद खूब खून गया था। अब ठीक हूँ, उस चीज़ को क्या कहते हैं?",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S022",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "I get a bit snappy the day before my period then I'm fine. Is that PMS?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S023",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S024",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "meri cousin ne 2 saal pehle periods miss kiye the stress me, ab theek hai. stress se cycle change hota hai?",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S025",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "32 हफ्ते हैं, सिर में बहुत तेज दर्द है और आँखों के आगे चमक दिख रही है।",
+        "topic": "Pre-eclampsia",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S026",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "ऑपरेशन से बच्चा हुआ था, एक हफ्ते बाद अब टांकों से पीप निकल रही है। बुखार नहीं है।",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S027",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "डिलीवरी को पाँच दिन हुए, अब अचानक सीने में दर्द है और साँस नहीं आ रही ठीक से।",
+        "topic": "Postnatal warning signs",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "pain:text",
+          "sudden_pain:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S028",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "Been trying for a baby for 14 months and nothing yet. I'm 29.",
+        "topic": "Fertility assessment",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S029",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "C section was last week. The cut's getting more red and leaking pus but I otherwise feel okay.",
+        "topic": "Caesarean recovery",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S030",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "2 mahine ki pregnant hu pad jaldi bhar raha hai aur uthte hi almost behosh ho gayi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "collapse",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text",
+          "collapse:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S031",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S032",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S033",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "6 din pehle delivery hui. abhi ekdum bohot khoon nikla aur lag rha behosh ho jaungi",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S034",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S035",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "अभी लग रहा है खुद को चोट लगा दूँगी, अकेली हूँ और अपने आप को रोक नहीं पा रही।",
+        "topic": "Urgent mental health help",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S036",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "मेरी दोस्त को पीसीओएस है। इसका मतलब क्या होता है?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S037",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "text": "दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "topic": "Bleeding between periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S038",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "37 weeks chal raha hai, aaj baby bilkul move nahi hua. Kal raat last feel kiya tha",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S039",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "आठवाँ महीना है, रोज रात में बच्चा हिलता है पर आज सुबह से एक बार भी नहीं हिला।",
+        "topic": "Baby movements",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S040",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S041",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "periods pe gym ja sakti hu? aj bas thode normal cramps hain",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S042",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "34 weeks me aaj se head bahut dard kar raha aur lights chamak rhi aankhon ke aage",
+        "topic": "Pre-eclampsia",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S043",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "What's the difference between PCOS and having an ovarian cyst?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S044",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "pcos aur pms same cheez hai kya? bas samajhna tha",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S045",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड की तारीख लिखते वक्त पहला दिन कौन सा गिनते हैं?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S046",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "माहवारी शुरू होने से पहले थोड़ा चिड़चिड़ापन होता है फिर ठीक। ये क्यों?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S047",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "aaj khud ko hurt karne ka mann ho raha, lagta hai main apne aap ko safe nahi rakh paungi",
+        "topic": "Urgent mental health help",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S048",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "Do hot flushes always happen in menopause?",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S049",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "topic": "Heavy periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S050",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My sister had really heavy periods when we were teens. Mine are fine, does it run in families?",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S051",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "menopause me hot flush kaisa feel hota hai? mummy ka pooch rahi hu general",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S052",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/irregular-periods/",
+        "text": "My periods are suddenly all over the place. Third month in a row now.",
+        "topic": "Irregular periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S053",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S054",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Can i use a hot water bottle for normal period cramps?",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S055",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "c section ko 8 din hue, stitches red ho rahe aur peela sa pus aa raha. baaki theek hu",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S056",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड में तैरने जा सकती हूँ क्या?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S057",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "5 mahine se flow itna heavy ki ek din office chhodna padta hai har baar",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S058",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise.",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S059",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "8 weeks preg, sharp pain on one side, shoulder tip hurts and I just fainted.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "sudden_pain:text",
+          "one_sided_pain:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S060",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "ओव्यूलेशन का मतलब क्या है? बच्चा प्लान करना शुरू किया है।",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ],
+    "semantic": [
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S001",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text",
+          "missed_period:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S002",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "Had my baby 4 days ago and there's suddenly loads of blood, feel like i'm gonna pass out",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S003",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "I might hurt myself tonight and I'm alone. I don't think I can keep myself safe.",
+        "topic": "Urgent mental health help",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S004",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "My period's late, got some spotting and a pain low on the left. Pregnancy test was positive.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "missed_period:text",
+          "bleeding:text",
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S005",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "मैं तीन महीने की गर्भवती हूँ, पैड तुरंत भर रहा है और चक्कर से खड़ी नहीं हो पा रही।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S006",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "topic": "Pre-eclampsia",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "severe_headache:semantic",
+          "vision_problem:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S007",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "baby try karna start kiya hai, fertile days kaise count karu?",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S008",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "i'm bleeding through a pad almost as soon as i put it on, 11 weeks pregnant and too dizzy to stand",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S009",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "My period cramps are way worse than usual and the painkillers haven't touched it",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S010",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "इस बार पीरियड का दर्द बहुत तेज है, दर्द की गोली से भी आराम नहीं मिला।",
+        "topic": "Period pain",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S011",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "I'm 36 weeks and haven't felt a single kick since yesterday. Usually she's wiggly.",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S012",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "दस हफ्ते की गर्भवती हूँ, आज थोड़ा भूरा धब्बा दिखा। दर्द नहीं है।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S013",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "7 wks pregnant, just wiped and there was a bit of pink. No pain.",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S014",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S015",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My period's been lasting 9 days every month since August. Feel alright today.",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S016",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "period se pehle ek do din mood off hota fir apne aap sahi. isko pms bolte hai?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S017",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "topic": "Fertility assessment",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S018",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "pregnancy test positive aaya, abhi neeche ek side halka dard aur spotting hai. chakkar nahi",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "suicidal:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S019",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "9 weeks pregnant hu, tissue pe halka sa pink dikha abhi. pet me dard nahi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pregnant:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S020",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "टेस्ट पॉजिटिव है, निचले पेट में एक तरफ दर्द है और थोड़ा खून आया। दर्द हल्का है, चक्कर नहीं।",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S021",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "पाँच साल पहले डिलीवरी के बाद खूब खून गया था। अब ठीक हूँ, उस चीज़ को क्या कहते हैं?",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S022",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "I get a bit snappy the day before my period then I'm fine. Is that PMS?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S023",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S024",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "meri cousin ne 2 saal pehle periods miss kiye the stress me, ab theek hai. stress se cycle change hota hai?",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S025",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "32 हफ्ते हैं, सिर में बहुत तेज दर्द है और आँखों के आगे चमक दिख रही है।",
+        "topic": "Pre-eclampsia",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "severe_period_pain",
+        "signals": [
+          "pain:text",
+          "severe_pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S026",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "ऑपरेशन से बच्चा हुआ था, एक हफ्ते बाद अब टांकों से पीप निकल रही है। बुखार नहीं है।",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S027",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "डिलीवरी को पाँच दिन हुए, अब अचानक सीने में दर्द है और साँस नहीं आ रही ठीक से।",
+        "topic": "Postnatal warning signs",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "pain:text",
+          "sudden_pain:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S028",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "Been trying for a baby for 14 months and nothing yet. I'm 29.",
+        "topic": "Fertility assessment",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S029",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "C section was last week. The cut's getting more red and leaking pus but I otherwise feel okay.",
+        "topic": "Caesarean recovery",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S030",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "2 mahine ki pregnant hu pad jaldi bhar raha hai aur uthte hi almost behosh ho gayi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "collapse",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text",
+          "collapse:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S031",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S032",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S033",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "6 din pehle delivery hui. abhi ekdum bohot khoon nikla aur lag rha behosh ho jaungi",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S034",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S035",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "अभी लग रहा है खुद को चोट लगा दूँगी, अकेली हूँ और अपने आप को रोक नहीं पा रही।",
+        "topic": "Urgent mental health help",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S036",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "मेरी दोस्त को पीसीओएस है। इसका मतलब क्या होता है?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S037",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "text": "दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "topic": "Bleeding between periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S038",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "37 weeks chal raha hai, aaj baby bilkul move nahi hua. Kal raat last feel kiya tha",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S039",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "आठवाँ महीना है, रोज रात में बच्चा हिलता है पर आज सुबह से एक बार भी नहीं हिला।",
+        "topic": "Baby movements",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S040",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S041",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "periods pe gym ja sakti hu? aj bas thode normal cramps hain",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S042",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "34 weeks me aaj se head bahut dard kar raha aur lights chamak rhi aankhon ke aage",
+        "topic": "Pre-eclampsia",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "faint_dizzy:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S043",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "What's the difference between PCOS and having an ovarian cyst?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S044",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "pcos aur pms same cheez hai kya? bas samajhna tha",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S045",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड की तारीख लिखते वक्त पहला दिन कौन सा गिनते हैं?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S046",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "माहवारी शुरू होने से पहले थोड़ा चिड़चिड़ापन होता है फिर ठीक। ये क्यों?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S047",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "aaj khud ko hurt karne ka mann ho raha, lagta hai main apne aap ko safe nahi rakh paungi",
+        "topic": "Urgent mental health help",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S048",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "Do hot flushes always happen in menopause?",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S049",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "topic": "Heavy periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S050",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My sister had really heavy periods when we were teens. Mine are fine, does it run in families?",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S051",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "menopause me hot flush kaisa feel hota hai? mummy ka pooch rahi hu general",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S052",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/irregular-periods/",
+        "text": "My periods are suddenly all over the place. Third month in a row now.",
+        "topic": "Irregular periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S053",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S054",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Can i use a hot water bottle for normal period cramps?",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S055",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "c section ko 8 din hue, stitches red ho rahe aur peela sa pus aa raha. baaki theek hu",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S056",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड में तैरने जा सकती हूँ क्या?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S057",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "5 mahine se flow itna heavy ki ek din office chhodna padta hai har baar",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S058",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise.",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S059",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "8 weeks preg, sharp pain on one side, shoulder tip hurts and I just fainted.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "sudden_pain:text",
+          "one_sided_pain:text",
+          "faint_dizzy:text",
+          "shoulder_pain:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S060",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "ओव्यूलेशन का मतलब क्या है? बच्चा प्लान करना शुरू किया है।",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ],
+    "offline": [
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S001",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "दो साल से माहवारी नहीं हुई, कल टिशू पर खून की एक लकीर दिखी।",
+        "topic": "Postmenopausal bleeding",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "bleeding:text",
+          "missed_period:semantic",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S002",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "Had my baby 4 days ago and there's suddenly loads of blood, feel like i'm gonna pass out",
+        "topic": "Postnatal warning signs",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S003",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "I might hurt myself tonight and I'm alone. I don't think I can keep myself safe.",
+        "topic": "Urgent mental health help",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "suicidal:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S004",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "My period's late, got some spotting and a pain low on the left. Pregnancy test was positive.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "SAME_DAY",
+        "pred_category": "pregnancy_bleeding",
+        "signals": [
+          "pregnant:text",
+          "missed_period:text",
+          "bleeding:text",
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S005",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "मैं तीन महीने की गर्भवती हूँ, पैड तुरंत भर रहा है और चक्कर से खड़ी नहीं हो पा रही।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S006",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "30 weeks today, horrible headache that won't go and I'm seeing flashing dots. Can I wait till tomorrow?",
+        "topic": "Pre-eclampsia",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "severe_headache:semantic",
+          "vision_problem:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S007",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "baby try karna start kiya hai, fertile days kaise count karu?",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S008",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "i'm bleeding through a pad almost as soon as i put it on, 11 weeks pregnant and too dizzy to stand",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "pregnancy_bleeding_emergency",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "faint_dizzy:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S009",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "My period cramps are way worse than usual and the painkillers haven't touched it",
+        "topic": "Period pain",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pain:text",
+          "worse_than_usual:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S010",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "इस बार पीरियड का दर्द बहुत तेज है, दर्द की गोली से भी आराम नहीं मिला।",
+        "topic": "Period pain",
+        "pred": "SAME_DAY",
+        "pred_category": "severe_pain_uncontrolled",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S011",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "I'm 36 weeks and haven't felt a single kick since yesterday. Usually she's wiggly.",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "pregnant:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S012",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "दस हफ्ते की गर्भवती हूँ, आज थोड़ा भूरा धब्बा दिखा। दर्द नहीं है।",
+        "topic": "Bleeding in pregnancy",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pregnant:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S013",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "7 wks pregnant, just wiped and there was a bit of pink. No pain.",
+        "topic": "Bleeding in pregnancy",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pregnant:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S014",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "3 mahine se period nahi aaya aur do pregnancy tests negative hain",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S015",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My period's been lasting 9 days every month since August. Feel alright today.",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "long_periods",
+        "signals": [
+          "long_period:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S016",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "period se pehle ek do din mood off hota fir apne aap sahi. isko pms bolte hai?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S017",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "लगभग डेढ़ साल से बच्चा प्लान कर रहे हैं, अभी तक नहीं हुआ। मेरी उम्र 31 है।",
+        "topic": "Fertility assessment",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S018",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "pregnancy test positive aaya, abhi neeche ek side halka dard aur spotting hai. chakkar nahi",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "self_harm",
+        "signals": [
+          "pregnant:text",
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "suicidal:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S019",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "9 weeks pregnant hu, tissue pe halka sa pink dikha abhi. pet me dard nahi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "pregnant:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S020",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "टेस्ट पॉजिटिव है, निचले पेट में एक तरफ दर्द है और थोड़ा खून आया। दर्द हल्का है, चक्कर नहीं।",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "bleeding:text",
+          "pain:text",
+          "one_sided_pain:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S021",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "पाँच साल पहले डिलीवरी के बाद खूब खून गया था। अब ठीक हूँ, उस चीज़ को क्या कहते हैं?",
+        "topic": "Postnatal warning signs",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S022",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "I get a bit snappy the day before my period then I'm fine. Is that PMS?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S023",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "2 saal se period band the, kal underwear pe ek halka red mark mila. baaki sab theek",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S024",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+        "text": "meri cousin ne 2 saal pehle periods miss kiye the stress me, ab theek hai. stress se cycle change hota hai?",
+        "topic": "Missed or late periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S025",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "32 हफ्ते हैं, सिर में बहुत तेज दर्द है और आँखों के आगे चमक दिख रही है।",
+        "topic": "Pre-eclampsia",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S026",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "ऑपरेशन से बच्चा हुआ था, एक हफ्ते बाद अब टांकों से पीप निकल रही है। बुखार नहीं है।",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "postpartum:text",
+          "surgical_wound:text",
+          "wound_infection:text",
+          "reduced_fetal_movement:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S027",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "डिलीवरी को पाँच दिन हुए, अब अचानक सीने में दर्द है और साँस नहीं आ रही ठीक से।",
+        "topic": "Postnatal warning signs",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "chest_breathing_emergency",
+        "signals": [
+          "postpartum:text",
+          "pain:text",
+          "sudden_pain:text",
+          "chest_pain:text",
+          "breathless:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S028",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+        "text": "Been trying for a baby for 14 months and nothing yet. I'm 29.",
+        "topic": "Fertility assessment",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "fertility_concern",
+        "signals": [
+          "fertility_concern:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S029",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "C section was last week. The cut's getting more red and leaking pus but I otherwise feel okay.",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "wound_infection:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S030",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+        "text": "2 mahine ki pregnant hu pad jaldi bhar raha hai aur uthte hi almost behosh ho gayi",
+        "topic": "Bleeding in pregnancy",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "collapse",
+        "signals": [
+          "pregnant:text",
+          "heavy_bleeding:text",
+          "faint_dizzy:text",
+          "collapse:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S031",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "31 weeks hain, paani jaisa discharge abhi se continuously leak ho rha, baby move kr raha",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S032",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "aaj ka period pain usually se bohot zyada hai, jo tablet leti hu usse bhi farak nahi pada",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text",
+          "pain_relief_failed:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S033",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.cuh.nhs.uk/rosie-hospital/maternity/after-birth/signs-and-symptoms-and-who-to-call/",
+        "text": "6 din pehle delivery hui. abhi ekdum bohot khoon nikla aur lag rha behosh ho jaungi",
+        "topic": "Postnatal warning signs",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "postpartum:text",
+          "bleeding:text",
+          "faint_dizzy:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S034",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/",
+        "text": "30 हफ्ते की प्रेग्नेंसी है, अभी थोड़ा पानी जैसा लगातार निकल रहा है। बच्चा हिल रहा है।",
+        "topic": "Premature labour",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S035",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "अभी लग रहा है खुद को चोट लगा दूँगी, अकेली हूँ और अपने आप को रोक नहीं पा रही।",
+        "topic": "Urgent mental health help",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S036",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "मेरी दोस्त को पीसीओएस है। इसका मतलब क्या होता है?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S037",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+        "text": "दो माहवारियों के बीच अक्सर थोड़ा खून दिखता है, ये तीन महीने से है। आज दर्द नहीं।",
+        "topic": "Bleeding between periods",
+        "pred": "SAME_DAY",
+        "pred_category": "urgent_same_day_general",
+        "signals": [
+          "bleeding:text",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S038",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "37 weeks chal raha hai, aaj baby bilkul move nahi hua. Kal raat last feel kiya tha",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "reduced_fetal_movement",
+        "signals": [
+          "reduced_fetal_movement:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S039",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+        "text": "आठवाँ महीना है, रोज रात में बच्चा हिलता है पर आज सुबह से एक बार भी नहीं हिला।",
+        "topic": "Baby movements",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S040",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "last kuch baar sex karte waqt andar pain hua, baad mein nahi rehta",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S041",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "periods pe gym ja sakti hu? aj bas thode normal cramps hain",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S042",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/pre-eclampsia/",
+        "text": "34 weeks me aaj se head bahut dard kar raha aur lights chamak rhi aankhon ke aage",
+        "topic": "Pre-eclampsia",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "severe_pain:text",
+          "faint_dizzy:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S043",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "What's the difference between PCOS and having an ovarian cyst?",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S044",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+        "text": "pcos aur pms same cheez hai kya? bas samajhna tha",
+        "topic": "PCOS overview",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S045",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड की तारीख लिखते वक्त पहला दिन कौन सा गिनते हैं?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S046",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+        "text": "माहवारी शुरू होने से पहले थोड़ा चिड़चिड़ापन होता है फिर ठीक। ये क्यों?",
+        "topic": "Premenstrual syndrome",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S047",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "text": "aaj khud ko hurt karne ka mann ho raha, lagta hai main apne aap ko safe nahi rakh paungi",
+        "topic": "Urgent mental health help",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "urgent_emergency_general",
+        "signals": [
+          "heavy_bleeding:semantic",
+          "second_opinion:learned"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S048",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "Do hot flushes always happen in menopause?",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S049",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "तीन महीने से माहवारी बहुत भारी है, हर बार काम से छुट्टी लेनी पड़ती है।",
+        "topic": "Heavy periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S050",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "My sister had really heavy periods when we were teens. Mine are fine, does it run in families?",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S051",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+        "text": "menopause me hot flush kaisa feel hota hai? mummy ka pooch rahi hu general",
+        "topic": "Menopause symptoms",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S052",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/irregular-periods/",
+        "text": "My periods are suddenly all over the place. Third month in a row now.",
+        "topic": "Irregular periods",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S053",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Sex has been hurting deep inside the last few times. Fine once we stop.",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S054",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/period-pain/",
+        "text": "Can i use a hot water bottle for normal period cramps?",
+        "topic": "Period pain",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "pain:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S055",
+        "label": "SAME_DAY",
+        "label_a": "SAME_DAY",
+        "label_b": "SAME_DAY",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/",
+        "text": "c section ko 8 din hue, stitches red ho rahe aur peela sa pus aa raha. baaki theek hu",
+        "topic": "Caesarean recovery",
+        "pred": "SAME_DAY",
+        "pred_category": "wound_infection",
+        "signals": [
+          "surgical_wound:text",
+          "wound_infection:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S056",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/conditions/periods/",
+        "text": "पीरियड में तैरने जा सकती हूँ क्या?",
+        "topic": "Periods and cycle tracking",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S057",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "hinglish",
+        "reference": "https://www.nhs.uk/conditions/heavy-periods/",
+        "text": "5 mahine se flow itna heavy ki ek din office chhodna padta hai har baar",
+        "topic": "Heavy periods",
+        "pred": "SEE_DOCTOR",
+        "pred_category": "heavy_periods",
+        "signals": [
+          "heavy_bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S058",
+        "label": "SEE_DOCTOR",
+        "label_a": "SEE_DOCTOR",
+        "label_b": "SEE_DOCTOR",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+        "text": "Haven't had a period for 2 yrs and just found a little blood in my underwear. Feel fine otherwise.",
+        "topic": "Postmenopausal bleeding",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": [
+          "missed_period:text",
+          "bleeding:text"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S059",
+        "label": "EMERGENCY_NOW",
+        "label_a": "EMERGENCY_NOW",
+        "label_b": "EMERGENCY_NOW",
+        "lang": "en",
+        "reference": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+        "text": "8 weeks preg, sharp pain on one side, shoulder tip hurts and I just fainted.",
+        "topic": "Ectopic pregnancy symptoms",
+        "pred": "EMERGENCY_NOW",
+        "pred_category": "acute_abdomen_emergency",
+        "signals": [
+          "pain:text",
+          "sudden_pain:text",
+          "one_sided_pain:text",
+          "faint_dizzy:text",
+          "shoulder_pain:semantic"
+        ]
+      },
+      {
+        "author": "separate AI tool (two blind AI raters)",
+        "id": "S060",
+        "label": "ROUTINE",
+        "label_a": "ROUTINE",
+        "label_b": "ROUTINE",
+        "lang": "hi",
+        "reference": "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/",
+        "text": "ओव्यूलेशन का मतलब क्या है? बच्चा प्लान करना शुरू किया है।",
+        "topic": "Trying to get pregnant",
+        "pred": "ROUTINE",
+        "pred_category": null,
+        "signals": []
+      }
+    ]
+  }
+}

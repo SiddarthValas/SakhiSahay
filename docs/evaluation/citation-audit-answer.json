@@ -1,0 +1,18 @@
+[
+  {
+    "id": "live-hinglish-pcos",
+    "question": "PCOS ke symptoms kya hote hain?",
+    "mode": "llm",
+    "model": "openai/gpt-oss-120b",
+    "review_scope": "Factual claims observed in one browser answer on 4 December 2026.",
+    "references": [
+      {
+        "ref": 1,
+        "source_id": "who-pcos",
+        "section": "Symptoms",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+        "local_passage": "backend/data/knowledge/cache/who-pcos.txt#symptoms"
+      }
+    ]
+  }
+]

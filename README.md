@@ -1,155 +1,254 @@
+<div align="center">
+
 # SakhiSahay
 
-**Your AI-powered women's health companion.**
+**A women's health companion for India that answers in English, Hindi and Hinglish, cites every claim, and knows when to say "go to hospital now".**
 
-*Sakhi* (friend) + *Sahay* (support). SakhiSahay is a B.Tech CSE (AI & Data Science) major project:
-a multilingual, source-grounded women's health platform that combines
+*Sakhi* (friend) + *Sahay* (support)
 
-- an **AI health assistant** built on retrieval-augmented generation over verified WHO / NHS / CDC / Government of India material, answering in **English, Hindi or Hinglish** with real, inspectable citations;
-- a **menstrual and symptom tracker** with persistent records, history and a calendar;
-- **descriptive insights** computed only from the user's own records, each one explaining how it was calculated;
-- a clearly labelled **Doctor Connect preview** that shows the planned path to professional care.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_18-TypeScript-61DAFB?logo=react&logoColor=black)
+![Tailwind](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
+![Tests](https://img.shields.io/badge/backend_tests-393_passing-2ea44f)
 
-Product flow: **Ask -> Understand -> Track -> Analyze -> Escalate when appropriate -> Consult.**
+</div>
 
-> Status: **mid-semester MVP**. Working end to end in local single-user mode. See
-> [docs/roadmap.md](docs/roadmap.md) for what comes next and the Limitations section below for what this is not.
+![SakhiSahay home screen](docs/screenshots/10-home-dark.jpg)
 
-![Dashboard](docs/screenshots/03-dashboard.png)
+> **Research prototype.** SakhiSahay is a B.Tech CSE (AI & Data Science) major project at UPES Dehradun. It is not
+> clinically validated and is not a substitute for a doctor. In an emergency in India, call **108** (ambulance) or **112**.
 
-## What works today
+## What it does
 
-| Area | Status |
-|------|--------|
-| Knowledge ingestion (19 verified sources, 210 passages, metadata + access dates) | Working, reproducible offline from committed snapshots |
-| Multilingual semantic retrieval (`intfloat/multilingual-e5-small`, embedded Qdrant) | Working - Hit@6 33/33, MRR 0.896 on the 37-question dev set ([details](docs/evaluation/retrieval-multilingual-e5-small.md)) |
-| Grounded answer generation (Gemini `gemini-3.8-flash`, configurable) | Working when `GEMINI_API_KEY` is set; honest `retrieval_only` fallback otherwise |
-| Citation validation (markers and URLs checked against retrieved passages) | Working, unit-tested |
-| Safety screening (urgent / advisory notices in EN, HI, Hinglish) | Working, keyword-based, unit-tested |
-| Period and symptom logging, edit, delete, overlap/date validation | Working, persisted in SQLite, per-user isolation tested |
-| Cycle history, calendar, statistics | Working |
-| Descriptive insights (cycle length, duration, symptom-per-cycle, recent symptom days, NHS-cited guidance notes) | Working, emitted only when data supports them |
-| Dashboard, Assistant, Tracker, Doctor Connect preview, Sources pages, responsive layout | Working |
-| Authentication, real doctors/bookings, cycle prediction, PostgreSQL, deployment | **Not yet** (Phases 2-6) |
+| | Feature | What she gets |
+|---|---|---|
+| **Ask** | Health assistant | Answers from 19 verified WHO, NHS, CDC and Government of India sources, with clickable citations. Voice input and read-aloud in English and Hindi. |
+| **Stay safe** | Safety triage | Every message is checked first. Urgent cases get fixed, sourced guidance (108, maternity unit, 181 helpline) instead of a generated answer, and the warning holds when family pushes back. |
+| **Track** | Period and symptom tracker | Calendar, history and insights calculated only from her own records, each explaining how it was worked out. |
+| **Predict** | Next-period prediction | A likely date with an 80% range, updated after a positive ovulation test or when the period is late. |
+| **Check** | PCOS self-check | 11 questions she can answer at home, with an optional ultrasound follicle count. Low, moderate or high, with the signs that drove it. |
+| **Consult** | Doctor Connect | A one-page visit summary she chooses the contents of, then free eSanjeevani video OPD, Practo or a nearby clinic. |
+| **Stay private** | Privacy modes | Anonymous mode (nothing read or saved), discreet mode (opens as a plain "Notes" screen), PIN lock, and Live AI off (no text sent to any model). |
+
+## Screenshots
+
+| Home (light) | Doctor Connect |
+|---|---|
+| ![Home, light theme](docs/screenshots/11-home-light.jpg) | ![Doctor Connect](docs/screenshots/12-doctor-connect.jpg) |
+| **Anonymous mode** | **Mobile, light and dark** |
+| ![Anonymous mode](docs/screenshots/13-anonymous-mode.jpg) | ![Mobile, light and dark](docs/screenshots/14-mobile-light-dark.jpg) |
+
+**Skippable setup:** seven one-screen questions, or use the app anonymously.
+
+![Onboarding](docs/screenshots/15-onboarding.jpg)
+
+## How a message is handled
+
+```mermaid
+flowchart LR
+    A["Her message<br/>EN / HI / Hinglish"] --> B{"Safety triage"}
+    B -- "Emergency or same day" --> C["Prepared guidance<br/>with NHS / LAS source"]
+    B -- "Routine" --> D["Hybrid search<br/>e5 embeddings + BM25"]
+    D --> E{"Relevance gate<br/>per language"}
+    E -- "Nothing relevant" --> F["Says it does not know"]
+    E -- "Passages found" --> G["gpt-oss-120b answer<br/>from passages only"]
+    G --> H["Citation check"]
+    H --> I["Answer with sources"]
+```
+
+**Triage** combines four opinions and takes the most urgent, so a model can add caution but never remove a rule's warning:
+
+| Layer | Method | Runs when |
+|---|---|---|
+| Rules | Patterns for 4 NHS-style care levels, including Hindi, Hinglish, slang and misspellings | Always |
+| Semantic matcher | Multilingual e5-small embeddings against urgent examples | Always |
+| Embedding classifier | Logistic regression on e5 embeddings | Only if the rules found nothing urgent |
+| Language model | Groq gpt-oss-120b (20b fallback), 8 s cap, latest 3 messages | Live AI on, and the rules did not already say emergency |
+
+A conversation layer keeps urgent advice in place across later turns ("my mother-in-law says it's normal", cost,
+distance, shame), answers the barrier with local facts (free 108/102 ambulances, JSSK free maternity care, 181), and
+lowers the level only for the symptom she says has improved.
+
+## Results
+
+Every number links to its report in [`docs/evaluation`](docs/evaluation/). "Unseen" means the test set was written
+outside the project and scored once without changes afterwards.
+
+| Component | Test | Result | |
+|---|---|---|---|
+| Safety triage, offline | Final blind set: 40 messages, code frozen first | **16/24 urgent caught, 10/14 emergencies**, 2/16 false alarms | Unseen ([report](docs/evaluation/triage-final-blind-results.md)) |
+| Safety triage, rules alone | Same blind set | 7/24 urgent, 5/14 emergencies | Unseen |
+| Safety triage, Live AI | v4 set, 60 messages | 29/30 urgent, 16/16 emergencies, 2/30 false alarms | Unseen for the classifiers ([report](docs/evaluation/triage-comparison-v4.md)) |
+| Family pressure | 27 multi-turn dialogues (test split) | 25/27 detected and kept urgent | Regression ([report](docs/evaluation/family-pressure-current-offline.md)) |
+| Retrieval | 48 new-wording questions | Expected source in top 6 for 40/44 (43/44 after the glossary fix) | 40/44 unseen ([report](docs/evaluation/retrieval-heldout-v1-comparison.md)) |
+| Period prediction | Marquette data, 159 women, fitted on Utah only | MAE 2.16 days, 81% within 3 days | External ([report](docs/evaluation/period-prediction.md)) |
+| Period prediction, after an ovulation test | Marquette, cross-validated | MAE 1.29 days, 88% within 2 days | Cross-validated |
+| PCOS self-check | Kerala dataset, 541 women | AUC 0.88 from home questions, 0.95 with follicle counts | Cross-validated ([report](docs/evaluation/pcos-results.md)) |
+| Anaemia eye check | Eyes-defy-anemia, Indian subjects | AUC 0.69, so kept as a demo only | Cross-validated ([report](docs/evaluation/anemia-results.md)) |
+
+The blind set shows the main weakness: offline triage misses conditions it has no rule for (kidney infection, deep
+vein clot, HIV exposure needing PEP). The Live AI run on that set is still pending because of API rate limits.
+
+## Period prediction
+
+The predictor follows the hierarchical idea of [Li et al. (2021)](https://arxiv.org/abs/2102.12439): each woman has
+her own typical cycle length and variability, drawn from a population distribution. A new user gets a sensible
+estimate from day one, and her own history takes over as she logs more cycles.
+
+| Situation | Estimate |
+|---|---|
+| Normal | Last start + her predicted cycle length, with an 80% range |
+| Positive ovulation test logged | Test day + her luteal phase (about 13 days) |
+| Period late | Re-forecast from the days still ahead; never shows a passed date |
+| Very late | No date; suggests a pregnancy test |
+
+It beats a 28-day calendar (Utah MAE 2.94 vs 3.69 days) and gains most with only 1 or 2 logged cycles. Symptoms are
+shown as hints but never move the date, and it must not be used as contraception.
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS v4, installable web app with an offline shell |
+| Backend | FastAPI, Pydantic, SQLAlchemy, SQLite |
+| Retrieval | `intfloat/multilingual-e5-small`, embedded Qdrant, BM25, Reciprocal Rank Fusion |
+| Language model | Groq `openai/gpt-oss-120b` with `gpt-oss-20b` fallback (Gemini also supported) |
+| Models | Hierarchical Bayes (period), logistic regression (triage classifier, PCOS, anaemia) |
+| Testing | pytest (393 tests), frozen evaluation sets with locks and code fingerprints |
 
 ## Quick start
 
-Prerequisites: Python 3.12, Node 22 with `pnpm` (or npm), about 2 GB of disk for CPU PyTorch and the embedding model, internet for the first run.
+You need Python 3.12, Node 22 with `pnpm`, and about 2 GB of disk for PyTorch and the embedding model.
 
-### 1. Backend
+**1. Backend**
 
 ```bash
 cd backend
-python3 -m venv .venv && source .venv/bin/activate      # or: uv venv .venv
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU-only wheel, avoids multi-GB CUDA downloads
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 
-cp ../.env.example .env            # then put your Gemini key in GEMINI_API_KEY
-python -m app.knowledge.ingest --offline   # builds the vector index from committed text snapshots (~1 min, downloads the embedding model once)
-uvicorn app.main:app --reload --port 8000
+cp ../.env.example .env                     # add your Groq key as GROQ_API_KEY
+python -m app.knowledge.ingest --offline    # builds the search index from committed snapshots
+uvicorn app.main:app --reload --port 8000   # API docs at http://127.0.0.1:8000/docs
 ```
 
-- `--offline` uses the committed extracted-text snapshots so the demo index is reproducible without network access.
-  Drop the flag to re-fetch from the publishers (cached, polite 1 s delay), or add `--refresh` to force re-download.
-- Without `GEMINI_API_KEY` the assistant still works in **retrieval-only mode** and the UI says so.
-- The embedded Qdrant store is single-process: stop the API before running ingestion or the evaluation script.
+Without a key the assistant still works in retrieval-only mode and says so.
 
-API docs: http://127.0.0.1:8000/docs
-
-### 2. Frontend
+**2. Frontend**
 
 ```bash
 cd frontend
 pnpm install
-pnpm dev          # http://127.0.0.1:5173 (proxies /api to the backend)
+pnpm dev        # http://127.0.0.1:5173
 ```
 
-### 3. Tests and evaluation
+**3. Tests**
 
 ```bash
-cd backend
-.venv/bin/python -m pytest -q                        # 25 tests, < 1 s
-.venv/bin/python -m evaluation.run_retrieval_eval    # retrieval metrics -> docs/evaluation/
-.venv/bin/python -m evaluation.run_retrieval_eval --with-answers   # also runs the full pipeline (needs a Gemini key) for manual review
+cd backend && .venv/bin/python -m pytest -q
 cd ../frontend && pnpm typecheck && pnpm build
 ```
 
-## Configuration
+<details>
+<summary><b>Evaluation commands</b></summary>
 
-All configuration is via environment variables (see [.env.example](.env.example)). Never commit `.env`.
+```bash
+cd backend
+.venv/bin/python -m evaluation.run_final_blind evaluation/final_blind_cases.json   # blind triage set (runs once)
+.venv/bin/python -m evaluation.run_triage_eval --calibrate     # triage: rules vs rules + semantic
+.venv/bin/python -m evaluation.run_pressure_eval --split test  # multi-turn family pressure
+.venv/bin/python -m evaluation.run_context_eval                # cycle-aware triage
+.venv/bin/python -m evaluation.run_retrieval_eval              # dense vs hybrid retrieval
+.venv/bin/python -m evaluation.run_period_eval                 # period prediction (needs pandas, openpyxl)
+.venv/bin/python -m evaluation.run_pcos_eval                   # PCOS (needs scikit-learn)
+```
+
+The period, PCOS and anaemia datasets are not committed; see [Datasets](#datasets-and-attribution) for where to get them.
+</details>
+
+<details>
+<summary><b>Configuration</b></summary>
+
+All settings come from environment variables; see [`.env.example`](.env.example). Never commit `.env`.
 
 | Variable | Purpose | Default |
-|----------|---------|---------|
-| `LLM_PROVIDER` | `gemini` or `none` | `gemini` |
-| `GEMINI_API_KEY` | Google AI Studio key (read from env only) | empty -> retrieval-only mode |
-| `GEMINI_MODEL` | model id | `gemini-3.8-flash` |
-| `EMBEDDING_MODEL` | any sentence-transformers id | `intfloat/multilingual-e5-small` |
-| `QDRANT_PATH` / `QDRANT_URL` | embedded store path, or a server URL | embedded `./data/runtime/qdrant` |
-| `RETRIEVAL_TOP_K`, `RETRIEVAL_MIN_SCORE*` | retrieval depth and per-language relevance gates | 6; en 0.83 / hinglish 0.80 / hi 0.78 |
-| `DATABASE_URL` | SQLAlchemy URL | SQLite `./data/runtime/sakhisahay.db` |
-| `AUTH_MODE` | `local` (single seeded user) | `local` |
+|---|---|---|
+| `LLM_PROVIDER` | `groq`, `gemini` or `none` | `groq` in the example file |
+| `GROQ_API_KEY` | GroqCloud key | empty: retrieval-only mode |
+| `GROQ_MODEL` / `GROQ_FALLBACK_MODEL` | Main and fallback model | `openai/gpt-oss-120b` / `openai/gpt-oss-20b` |
+| `EMBEDDING_MODEL` | Sentence-transformers model | `intfloat/multilingual-e5-small` |
+| `RETRIEVAL_MODE` | `hybrid` or `dense` | `hybrid` |
+| `RETRIEVAL_TOP_K` | Passages retrieved | 6 |
+| `DATABASE_URL` | SQLAlchemy URL | SQLite in `data/runtime/` |
+| `AUTH_MODE` | `local` demo or `session` for hosted accounts | `local` |
 
-## Repository layout
+</details>
+
+<details>
+<summary><b>Deployment</b></summary>
+
+The backend deploys to Cloud Run from `backend/Dockerfile` and the frontend to Vercel, with `/api` proxied on the same
+origin so the sign-in cookie stays first-party. Accounts are created with `python -m app.accounts --create "Name"`.
+Step-by-step guide: [docs/deploy.md](docs/deploy.md).
+</details>
+
+## Project structure
 
 ```
 backend/
   app/
-    api/          FastAPI routers: chat, tracker, insights, knowledge, doctors (demo), health
-    db/           SQLAlchemy models (users, period_records, symptom_records, knowledge_sources), session, init
-    knowledge/    manifest -> acquire -> extract (trafilatura / PyMuPDF) -> chunk -> ingest CLI
-    rag/          language, embeddings, vector_store, retriever, prompt_builder, llm/, citations, safety, pipeline
-    schemas/      Pydantic request/response models
-    services/     tracker_service, insights_service (descriptive statistics)
-  data/knowledge/ sources.yaml (manifest) + cache/ (committed text snapshots and extraction reports)
-  evaluation/     eval_questions.yaml (37 EN/HI/Hinglish questions) + run_retrieval_eval.py
+    triage/       rules, semantic matcher, classifiers, conversation safety, prepared guidance
+    rag/          language detection, retrieval, prompts, LLM providers, citation checks
+    cycles/       period prediction model and prior
+    pcos/         PCOS self-check model
+    anemia/       eyelid-colour demo model
+    knowledge/    source ingestion: fetch, extract, chunk, index
+    api/          FastAPI routes
+  data/knowledge/ source manifest and committed text snapshots
+  evaluation/     frozen test sets and evaluation scripts
   tests/          pytest suite
-frontend/
-  src/components  design-system primitives (Button, Card, Badge, Field, Dialog, Toast, Notice, EmptyState) + layout
-  src/features    dashboard, assistant, tracker, doctors, sources
-  src/styles      design tokens (Tailwind v4 @theme) and base styles
-docs/             architecture, roadmap, knowledge sources & research, evaluation results, demo script, screenshots
+frontend/src/
+  features/       welcome, onboarding, dashboard, assistant, tracker, checks, pcos, doctors, privacy, sources
+  components/     design-system components and layout
+docs/
+  evaluation/     every result in this README, with method and limits
 ```
 
-## Architecture in one paragraph
+## Privacy and safety
 
-A React + TypeScript + Vite + Tailwind v4 frontend talks to a FastAPI backend. Personal health records live in a
-relational database (SQLite now, PostgreSQL later) and never enter the vector database. Public knowledge is ingested
-by a separate CLI into an embedded Qdrant collection with full source metadata on every chunk. A chat request is
-screened for urgent phrases, language-detected, embedded with a multilingual model, matched against the collection,
-gated on similarity (per language), turned into a prompt that contains only retrieved evidence (plus, optionally and
-with per-request consent, a numeric summary of the user's own tracker records), answered by Gemini, and then every
-citation marker and URL in the answer is validated against what was actually retrieved. Full details and diagrams:
-[docs/architecture.md](docs/architecture.md).
+- Health records stay in the app's own database and never enter the search index or a model prompt unless she ticks "Use my tracker summary".
+- Logs hold counts and timings only, never questions, answers or symptoms.
+- With Live AI off, no message text is sent to any model (tested).
+- PCOS answers are discarded after scoring; the result is saved only if she chooses.
+- The visit summary is made when she asks and never stored or sent anywhere by the app.
+- She can download or delete all her data from the Privacy page.
 
-## Privacy and safety posture (honest version)
+## Limitations
 
-- Records are isolated per user at the query layer and tested; but there is **no login yet** (single local user).
-- Logs contain counts, modes and timings - never question text, answers, notes or symptom histories.
-- The assistant cannot cite anything outside [the source list](backend/data/knowledge/sources.yaml); invalid citations are stripped.
-- Safety screening is keyword-based and limited; it adds notices, it does not "understand" the situation.
-- Insights are descriptive statistics with their basis shown; nothing diagnoses or predicts.
-- This prototype is **not** clinically validated, not production-hardened, and not compliant with any regulation.
+- **No clinician review.** All triage labels were written by the team or by AI tools.
+- **Offline triage generalises poorly** to conditions without a rule (67% of urgent messages caught on the blind set).
+- **Training data is not Indian** for period prediction (North American cycle data), and PCOS comes from one Kerala dataset.
+- **Not production-hardened** and not compliant with any health-data regulation.
 
-## Limitations (mid-semester)
+More detail: [full project details](docs/project-details.md), [architecture](docs/architecture.md),
+[related work](docs/related-work.md), [evaluation reports](docs/evaluation/).
 
-- Generation quality in Hindi/Hinglish and the safety-probe answers have **not** been evaluated in CI because the build
-  environment had no Gemini key; `run_retrieval_eval.py --with-answers` produces the transcript for manual review.
-- Relevance gates were calibrated on the same 37 questions they are reported on; a held-out set is Phase 2 work.
-- 19 sources is a deliberately small, curated corpus. The NHM policy PDF text was captured through an external fetch
-  because nhm.gov.in timed out from the build machine (recorded transparently in its `.meta.json`).
-- No authentication, no PostgreSQL, no deployment, no cycle prediction, no real clinicians - all scheduled in the roadmap.
+## Datasets and attribution
 
-## Documentation
+- **Knowledge sources:** World Health Organization (CC BY-NC-SA 3.0 IGO), NHS website, US CDC (public domain), and the National Health Mission, Ministry of Health and Family Welfare, Government of India. Reproduced for non-commercial academic use; per-source notes are in `backend/data/knowledge/sources.yaml`.
+- **Period prediction:** Najmabadi S, Stanford J, *Menstrual Cycles Length of Women in the USA and Canada, 1990-2013*, The Hive, University of Utah, doi:10.7278/S50d-4gxs-s4hj (CC BY-NC 3.0); and Fehring RJ, [*Menstrual Cycle Data* (2012)](https://epublications.marquette.edu/data_nfp/7), Marquette University. Place both CSVs in `backend/data/cycles/raw/`.
+- **PCOS:** [Kerala PCOS dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos) (P. Kottarathil, Kaggle). Place the files in `backend/data/pcos/raw/`.
+- **Anaemia:** Eyes-defy-anemia, G. Dimauro, R. Maglietta, T. Bai, S. Kasiviswanathan, IEEE DataPort, doi:10.21227/t5s2-4j73 (CC BY 4.0). Only derived colour features are committed, no photos.
+- **Method:** Li K, Urteaga I, Shea A, Vitzthum VJ, Wiggins CH, Elhadad N, [*A generative, predictive model for menstrual cycle lengths that accounts for potential self-tracking artifacts in mobile health data*](https://arxiv.org/abs/2102.12439) (2021).
 
-- [docs/architecture.md](docs/architecture.md) - system, RAG, data model, privacy architecture
-- [docs/knowledge-sources.md](docs/knowledge-sources.md) - source manifest, verification and licensing notes, tracker research (Flo/Clue), medical reference rules
-- [docs/evaluation/](docs/evaluation/) - metric definitions and actual results
-- [docs/roadmap.md](docs/roadmap.md) - Phases 2-6 to the final project
-- [docs/demo-script.md](docs/demo-script.md) - mid-semester demonstration sequence and fallbacks
+SakhiSahay is not affiliated with or endorsed by any of these organisations.
 
-## Attribution
+---
 
-Knowledge content is reproduced for non-commercial academic use with attribution from the World Health Organization
-(publications under CC BY-NC-SA 3.0 IGO), the NHS website, the US CDC (public domain) and the National Health Mission,
-Ministry of Health & Family Welfare, Government of India. Full per-source notes are in the manifest. SakhiSahay is not
-affiliated with or endorsed by any of these organisations.
+<div align="center">
+
+Built by **Siddarth Valasubramanian** · B.Tech CSE, UPES Dehradun · [GitHub](https://github.com/SiddarthValas) · [LinkedIn](https://www.linkedin.com/in/siddarth-valasubramanian)
+
+</div>

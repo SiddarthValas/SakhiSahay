@@ -1,0 +1,8 @@
+reviewer: Project audit (one answer, reviewed against the WHO source)
+claims:
+  - {answer_id: live-hinglish-pcos, claim: "Periods can be unpredictable, infrequent or absent.", refs: [1], judgement: supported}
+  - {answer_id: live-hinglish-pcos, claim: "Some people experience heavy, prolonged or painful periods.", refs: [1], judgement: supported}
+  - {answer_id: live-hinglish-pcos, claim: "Excess facial or body hair can occur.", refs: [1], judgement: supported}
+  - {answer_id: live-hinglish-pcos, claim: "Hair thinning or female-pattern baldness can occur.", refs: [1], judgement: supported}
+  - {answer_id: live-hinglish-pcos, claim: "Acne or oily skin can occur.", refs: [1], judgement: supported}
+  - {answer_id: live-hinglish-pcos, claim: "Symptoms vary by person and can change over time.", refs: [1], judgement: supported}

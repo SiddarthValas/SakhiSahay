@@ -1,0 +1,13 @@
+# Never send secrets, local records or the local virtualenv to the image build
+.env
+.env.*
+.venv/
+data/runtime/
+data/anemia/
+data/pcos/
+data/cycles/
+tests/
+evaluation/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/

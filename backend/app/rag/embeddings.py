@@ -24,7 +24,9 @@ class Embedder:
         self._is_e5 = "e5" in model_name.lower()
         log.info("loading embedding model %s", model_name)
         self._model = SentenceTransformer(model_name, device="cpu")
-        self.dimension = int(self._model.get_sentence_embedding_dimension())
+        # sentence-transformers renamed this method; support both old and new versions.
+        get_dim = getattr(self._model, "get_embedding_dimension", None) or self._model.get_sentence_embedding_dimension
+        self.dimension = int(get_dim())
         self._lock = threading.Lock()
 
     def _encode(self, texts: list[str]) -> list[list[float]]:
@@ -39,6 +41,11 @@ class Embedder:
     def embed_query(self, text: str) -> list[float]:
         prefixed = f"query: {text}" if self._is_e5 else text
         return self._encode([prefixed])[0]
+
+    def embed_queries(self, texts: list[str]) -> list[list[float]]:
+        """Batch of short texts compared with each other (symmetric similarity: E5 uses "query: " on both sides)."""
+        prefixed = [f"query: {t}" for t in texts] if self._is_e5 else texts
+        return self._encode(prefixed)
 
 
 @lru_cache

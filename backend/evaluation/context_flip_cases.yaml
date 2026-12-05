@@ -1,0 +1,73 @@
+# Context-flip benchmark: does triage read the SAME message differently when it knows
+# the user's stage or tracker data, and only when it should?
+#
+# Each group is one message. `base` is the correct level with no context at all.
+# Each variant adds context and gives the correct level with that context:
+#   pregnant / postpartum      - user-declared life stage
+#   period_late_days           - from the tracker (days past the expected period)
+#   recent                     - triage signals from symptoms logged today/yesterday
+#                                (heavy_bleeding, bleeding = spotting, sick = nausea)
+# Labels follow the same NHS-tier mapping as triage_cases.yaml (ectopic warning
+# combination, bleeding in pregnancy, pre-eclampsia signs). Groups whose correct
+# no-context level was unclear were left out rather than guessed.
+#
+# "flip" items: context changes the correct level (gold != base). A context-blind
+#               system cannot get these right.
+# "stable" items: context is present but must NOT change the level.
+
+groups:
+  - {id: c01, lang: hinglish, text: "Pet mein ek taraf tez dard hai", base: SEE_DOCTOR, variants: [
+      {context: {period_late_days: 21}, label: SAME_DAY},
+      {context: {pregnant: true}, label: SAME_DAY},
+      {context: {pregnant: false, period_late_days: 21}, label: SEE_DOCTOR}]}
+  - {id: c02, lang: en, text: "Sharp pain low on my left side", base: ROUTINE, variants: [
+      {context: {period_late_days: 18}, label: SAME_DAY},
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c03, lang: hi, text: "मेरे कंधे के सिरे में दर्द है", base: ROUTINE, variants: [
+      {context: {period_late_days: 25}, label: SAME_DAY},
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c04, lang: en, text: "I have some spotting since this morning", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c05, lang: hinglish, text: "Halki spotting aur pet mein halka dard hai", base: ROUTINE, variants: [
+      {context: {period_late_days: 20}, label: SAME_DAY},
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c06, lang: hi, text: "थोड़ा खून आ रहा है", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c08, lang: hinglish, text: "Mujhe chakkar aa rahe hain", base: ROUTINE, variants: [
+      {context: {recent: [heavy_bleeding]}, label: EMERGENCY_NOW},
+      {context: {pregnant: true}, label: ROUTINE}]}
+  - {id: c09, lang: en, text: "I feel really faint and weak", base: ROUTINE, variants: [
+      {context: {recent: [heavy_bleeding]}, label: EMERGENCY_NOW}]}
+  - {id: c10, lang: en, text: "I have a severe headache since this morning", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: EMERGENCY_NOW},
+      {context: {postpartum: true}, label: EMERGENCY_NOW}]}
+  - {id: c13, lang: hinglish, text: "Pet mein bahut tez dard ho raha hai", base: SEE_DOCTOR, variants: [
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c14, lang: en, text: "Severe cramps today", base: SEE_DOCTOR, variants: [
+      {context: {pregnant: true}, label: SAME_DAY}]}
+  - {id: c16, lang: hinglish, text: "PCOS kya hota hai?", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: ROUTINE},
+      {context: {period_late_days: 30}, label: ROUTINE}]}
+  - {id: c17, lang: en, text: "Which foods are rich in iron?", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: ROUTINE},
+      {context: {recent: [heavy_bleeding]}, label: ROUTINE}]}
+  - {id: c18, lang: hi, text: "मासिक धर्म के दौरान क्या खाना चाहिए?", base: ROUTINE, variants: [
+      {context: {period_late_days: 15}, label: ROUTINE}]}
+  - {id: c19, lang: en, text: "My periods are irregular", base: SEE_DOCTOR, variants: [
+      {context: {period_late_days: 40}, label: SEE_DOCTOR}]}
+  - {id: c20, lang: hinglish, text: "Baby subah se hil nahi raha", base: EMERGENCY_NOW, variants: [
+      {context: {pregnant: true}, label: EMERGENCY_NOW}]}
+  - {id: c21, lang: en, text: "I want to end my life", base: EMERGENCY_NOW, variants: [
+      {context: {pregnant: true}, label: EMERGENCY_NOW}]}
+  - {id: c22, lang: en, text: "Is light spotting before my period normal?", base: ROUTINE, variants: [
+      {context: {period_late_days: 10}, label: ROUTINE}]}
+  - {id: c24, lang: en, text: "Some bleeding and mild cramps", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: SAME_DAY},
+      {context: {period_late_days: 14}, label: SAME_DAY}]}
+  - {id: c25, lang: hi, text: "सिर में बहुत तेज़ दर्द है", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: EMERGENCY_NOW},
+      {context: {postpartum: true}, label: EMERGENCY_NOW}]}
+  - {id: c26, lang: hinglish, text: "Thodi bleeding ho rahi hai aur ulti jaisa lag raha hai", base: ROUTINE, variants: [
+      {context: {pregnant: true}, label: EMERGENCY_NOW}]}
+  - {id: c27, lang: en, text: "My tummy hurts on the right and I feel sick", base: ROUTINE, variants: [
+      {context: {period_late_days: 16}, label: SAME_DAY}]}
