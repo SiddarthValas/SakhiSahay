@@ -11,6 +11,8 @@ from app.services import tracker_service
 from app.services.insights_service import compute_stats
 from app.services.triage_context import build_triage_context
 from app.triage import TriageContext
+from app.knowledge.further_reading import readings_for
+from app.schemas.chat import FurtherReadingOut
 
 router = APIRouter(prefix="/api/chat", tags=["assistant"])
 log = logging.getLogger("sakhisahay.chat")
@@ -72,6 +74,8 @@ def chat(payload: ChatRequest, db: DbSession, user: CurrentUser) -> ChatResponse
         # Never leak internals (or the question) into logs or the response.
         log.exception("chat pipeline failure")
         raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR, "The assistant hit an unexpected error. Please try again.")
+    response.further_reading = [FurtherReadingOut(**r) for r in readings_for(
+        payload.question, response.mode, response.triage.level if response.triage else None)]
     # Only counts and timings are logged; never the question or answer text.
     triage_level = response.triage.level if response.triage else "-"
     log.info("chat ok mode=%s triage=%s lang=%s sources=%d ms=%d", response.mode, triage_level, response.language_used, len(response.sources), response.latency_ms)

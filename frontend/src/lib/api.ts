@@ -11,6 +11,8 @@ import type {
   ChatResponse,
   HandOffs,
   Helpline,
+  FurtherReading,
+  JanAushadhiResult,
   Specialty,
   SummaryInput,
   VisitSummary,
@@ -143,8 +145,11 @@ export const api = {
     }),
 
   knowledgeSources: () => request<KnowledgeSource[]>("/api/knowledge/sources"),
+  furtherReading: () => request<FurtherReading[]>("/api/knowledge/further-reading"),
   doctorOptions: (city: string, specialty: Specialty) =>
     request<HandOffs>(`/api/doctors/options?city=${encodeURIComponent(city)}&specialty=${specialty}`),
   helplines: () => request<Helpline[]>("/api/doctors/helplines"),
+  janAushadhi: (q: string, city: string) =>
+    request<JanAushadhiResult>(`/api/medicines/jan-aushadhi?q=${encodeURIComponent(q)}&city=${encodeURIComponent(city)}`),
   visitSummary: (data: SummaryInput) => request<VisitSummary>("/api/summary", { method: "POST", body: JSON.stringify(data) }),
 };

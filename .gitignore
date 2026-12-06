@@ -53,7 +53,7 @@ Thumbs.db
 backend/evaluation/.cache/
 
 # Local working files
-Claude outputs/
 *.tsbuildinfo
 scripts/*.log
 outputs/
+_to_delete/

@@ -10,7 +10,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React_18-TypeScript-61DAFB?logo=react&logoColor=black)
 ![Tailwind](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/backend_tests-393_passing-2ea44f)
+![Tests](https://img.shields.io/badge/backend_tests-412_passing-2ea44f)
+![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
 
 </div>
 
@@ -29,6 +30,8 @@
 | **Predict** | Next-period prediction | A likely date with an 80% range, updated after a positive ovulation test or when the period is late. |
 | **Check** | PCOS self-check | 11 questions she can answer at home, with an optional ultrasound follicle count. Low, moderate or high, with the signs that drove it. |
 | **Consult** | Doctor Connect | A one-page visit summary she chooses the contents of, then free eSanjeevani video OPD, Practo or a nearby clinic. |
+| **Save** | Jan Aushadhi lookup | Checks whether a prescribed medicine is on the government's list of 2,111 generic medicines, and finds the nearest Jan Aushadhi Kendra (generics 50-90% cheaper, sanitary pads at Re 1). Links to compare on 1mg, PharmEasy and Apollo Pharmacy (their own search pages; no prices pulled, not affiliated). Never suggests a medicine. |
+| **Connect** | MCP server | SakhiSahay as read-only tools for Claude Desktop and other AI assistants: cycle overview, symptoms, cited answers, doctors, Jan Aushadhi. Every question still goes through the app's safety triage. |
 | **Stay private** | Privacy modes | Anonymous mode (nothing read or saved), discreet mode (opens as a plain "Notes" screen), PIN lock, and Live AI off (no text sent to any model). |
 
 ## Screenshots
@@ -85,7 +88,7 @@ outside the project and scored once without changes afterwards.
 | Period prediction | Marquette data, 159 women, fitted on Utah only | MAE 2.16 days, 81% within 3 days | External ([report](docs/evaluation/period-prediction.md)) |
 | Period prediction, after an ovulation test | Marquette, cross-validated | MAE 1.29 days, 88% within 2 days | Cross-validated |
 | PCOS self-check | Kerala dataset, 541 women | AUC 0.88 from home questions, 0.95 with follicle counts | Cross-validated ([report](docs/evaluation/pcos-results.md)) |
-| Anaemia eye check | Eyes-defy-anemia, Indian subjects | AUC 0.69, so kept as a demo only | Cross-validated ([report](docs/evaluation/anemia-results.md)) |
+| Anaemia eye check | Eyes-defy-anemia, Indian subjects | AUC 0.69, so kept as a demo only; pretrained CNN features did worse (0.58-0.64) | Cross-validated ([report](docs/evaluation/anemia-results.md), [CNN](docs/evaluation/anemia-cnn.md)) |
 
 The blind set shows the main weakness: offline triage misses conditions it has no rule for (kidney infection, deep
 vein clot, HIV exposure needing PEP). The Live AI run on that set is still pending because of API rate limits.
@@ -115,7 +118,8 @@ shown as hints but never move the date, and it must not be used as contraception
 | Retrieval | `intfloat/multilingual-e5-small`, embedded Qdrant, BM25, Reciprocal Rank Fusion |
 | Language model | Groq `openai/gpt-oss-120b` with `gpt-oss-20b` fallback (Gemini also supported) |
 | Models | Hierarchical Bayes (period), logistic regression (triage classifier, PCOS, anaemia) |
-| Testing | pytest (393 tests), frozen evaluation sets with locks and code fingerprints |
+| Integrations | Model Context Protocol server (`mcp` Python SDK), Jan Aushadhi generic-medicine list (PIB, Dec 2025) |
+| Testing | pytest (412 tests), frozen evaluation sets with locks and code fingerprints |
 
 ## Quick start
 
@@ -204,7 +208,9 @@ backend/
     cycles/       period prediction model and prior
     pcos/         PCOS self-check model
     anemia/       eyelid-colour demo model
-    knowledge/    source ingestion: fetch, extract, chunk, index
+    knowledge/    source ingestion: fetch, extract, chunk, index; linked-only Indian guidelines
+    medicines/    Jan Aushadhi list and lookup
+    mcp_server.py SakhiSahay as MCP tools
     api/          FastAPI routes
   data/knowledge/ source manifest and committed text snapshots
   evaluation/     frozen test sets and evaluation scripts
@@ -224,6 +230,7 @@ docs/
 - PCOS answers are discarded after scoring; the result is saved only if she chooses.
 - The visit summary is made when she asks and never stored or sent anywhere by the app.
 - She can download or delete all her data from the Privacy page.
+- The MCP server is read-only and only talks to the app on the same computer; the Jan Aushadhi lookup reads no records and sends nothing anywhere.
 
 ## Limitations
 
@@ -232,7 +239,7 @@ docs/
 - **Training data is not Indian** for period prediction (North American cycle data), and PCOS comes from one Kerala dataset.
 - **Not production-hardened** and not compliant with any health-data regulation.
 
-More detail: [full project details](docs/project-details.md), [architecture](docs/architecture.md),
+More detail: [full project details](docs/project-details.md), [architecture](docs/architecture.md), [MCP setup](docs/mcp.md),
 [related work](docs/related-work.md), [evaluation reports](docs/evaluation/).
 
 ## Datasets and attribution
@@ -240,6 +247,8 @@ More detail: [full project details](docs/project-details.md), [architecture](doc
 - **Knowledge sources:** World Health Organization (CC BY-NC-SA 3.0 IGO), NHS website, US CDC (public domain), and the National Health Mission, Ministry of Health and Family Welfare, Government of India. Reproduced for non-commercial academic use; per-source notes are in `backend/data/knowledge/sources.yaml`.
 - **Period prediction:** Najmabadi S, Stanford J, *Menstrual Cycles Length of Women in the USA and Canada, 1990-2013*, The Hive, University of Utah, doi:10.7278/S50d-4gxs-s4hj (CC BY-NC 3.0); and Fehring RJ, [*Menstrual Cycle Data* (2012)](https://epublications.marquette.edu/data_nfp/7), Marquette University. Place both CSVs in `backend/data/cycles/raw/`.
 - **PCOS:** [Kerala PCOS dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos) (P. Kottarathil, Kaggle). Place the files in `backend/data/pcos/raw/`.
+- **Jan Aushadhi:** *The list of 2110 generic medicines under PMBJP till 31.12.2025*, Annexure, Press Information Bureau, Government of India (parsed into `backend/data/medicines/jan_aushadhi_medicines.csv`; the PDF has 2,111 numbered rows).
+- **Indian guidelines, linked only:** ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification*. Their terms do not allow storing the text in a product, so the app links to them beside answers on their topic and never answers from them.
 - **Anaemia:** Eyes-defy-anemia, G. Dimauro, R. Maglietta, T. Bai, S. Kasiviswanathan, IEEE DataPort, doi:10.21227/t5s2-4j73 (CC BY 4.0). Only derived colour features are committed, no photos.
 - **Method:** Li K, Urteaga I, Shea A, Vitzthum VJ, Wiggins CH, Elhadad N, [*A generative, predictive model for menstrual cycle lengths that accounts for potential self-tracking artifacts in mobile health data*](https://arxiv.org/abs/2102.12439) (2021).
 

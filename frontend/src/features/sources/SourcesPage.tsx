@@ -16,6 +16,7 @@ const STEPS = [
 
 export function SourcesPage() {
   const { data, isLoading } = useQuery({ queryKey: ["knowledge", "sources"], queryFn: api.knowledgeSources });
+  const reading = useQuery({ queryKey: ["knowledge", "further-reading"], queryFn: api.furtherReading });
   const grouped = (data ?? []).reduce<Record<string, typeof data>>((acc, s) => {
     (acc[s.publisher] ??= []).push(s);
     return acc;
@@ -63,6 +64,32 @@ export function SourcesPage() {
           </ul>
         </section>
       ))}
+
+      {!!reading.data?.length && (
+        <section className="mb-8">
+          <h2 className="mb-1 text-xl font-semibold text-ink-900">Indian guidelines: linked, not indexed</h2>
+          <p className="mb-3 max-w-[72ch] text-sm text-ink-500">
+            Their terms do not allow storing the text in an app, so the assistant never answers from them. It links to them
+            beside answers on their topic so you can read the original.
+          </p>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {reading.data.map((r) => (
+              <li key={r.id} className="card p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone="amber">linked only</Badge>
+                  <Badge tone="neutral">{r.topic}</Badge>
+                </div>
+                <p className="mt-2 font-sans text-sm font-semibold text-ink-900">{r.title}</p>
+                <p className="mt-1 text-xs text-ink-500">{r.publisher}</p>
+                <p className="mt-2 text-xs leading-relaxed text-ink-500">{r.why}. {r.terms}</p>
+                <a href={r.url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-plum-700 underline decoration-plum-300 underline-offset-2">
+                  Open source <ExternalLink className="size-3.5" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

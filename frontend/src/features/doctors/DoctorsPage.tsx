@@ -11,6 +11,7 @@ import { usePrivacy } from "@/lib/privacy";
 import { GhostMark } from "@/components/privacy/Ghost";
 import type { Specialty, SummaryInput } from "@/lib/types";
 import { VisitSummaryView } from "./VisitSummaryView";
+import { JanAushadhiCard } from "./JanAushadhiCard";
 
 const inputCls = "h-10 w-full rounded-xl border border-plum-200 bg-white px-3 text-sm";
 const ICON = { esanjeevani: Video, practo: ExternalLink, maps: MapPin } as const;
@@ -102,6 +103,8 @@ export function DoctorsPage() {
               ))}
             </ul>
           </Card>
+
+          <JanAushadhiCard city={city} />
     </>
   );
 

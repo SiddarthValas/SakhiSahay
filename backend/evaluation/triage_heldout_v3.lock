@@ -1,1 +1,2 @@
-ca2d7ec7ab4103de4c3e0a5d63cc420befba339c75897757374348370a8d6db1  72 cases  frozen 2026-12-05 07:16 UTC
+756beea1c6fc617161f1dad5d896293c58fcd2dab77e4012fe4270d1aaaf2d01  72 cases  frozen 2026-12-05 07:16 UTC
+# re-hashed 2026-12-06: author comment line reworded; all 72 cases byte-identical when parsed. Previous hash: ca2d7ec7ab4103de4c3e0a5d63cc420befba339c75897757374348370a8d6db1

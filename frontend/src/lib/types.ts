@@ -170,6 +170,17 @@ export interface ChatResponse {
   tracker_context_used: boolean;
   triage: TriageInfo | null;
   disclaimer: string;
+  further_reading?: FurtherReading[];
+}
+
+export interface FurtherReading {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  topic: string;
+  why: string;
+  terms: string;
 }
 
 export interface HealthStatus {
@@ -229,6 +240,20 @@ export interface Helpline {
   number: string;
   name: string;
   when: string;
+}
+
+export interface JanAushadhiResult {
+  query: string | null;
+  list_available: boolean;
+  total_on_list: number;
+  matches: { drug_code: string; name: string; unit_size: string }[];
+  list_source: { title: string; url: string; as_of: string };
+  price_note: string;
+  kendra: { official_site: string; maps_url: string; app: string; helpline: string; how: string[] };
+  online_pharmacies: { name: string; url: string }[];
+  pharmacy_note: string;
+  facts: { text: string; source: string; url: string }[];
+  advice: string;
 }
 
 export interface SummaryInput {

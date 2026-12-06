@@ -79,4 +79,5 @@ still trains on both cohorts), because the app's users are Indian and pooled thr
   balance dropped India AUC from 0.71 to 0.60 and gray-world to 0.64, so colour is used as captured.
 - The deployed configuration was fixed before results were seen; a* alone performs about as well, which
   supports that the model is reading redness rather than artefacts.
+- Pretrained CNN features were tried as well (frozen ResNet-50 and EfficientNet-B0, PCA + logistic regression, same CV): India AUC 0.58-0.64 against 0.69 for the colour model, so none passed the rule fixed beforehand ([anemia-cnn.md](anemia-cnn.md)). With 93 Indian subjects the limit is data, not the model.
 - This is a screening prompt to get a blood test, never a diagnosis.

@@ -97,6 +97,18 @@ class TriageOut(BaseModel):
     symptom_eased: bool = False
 
 
+class FurtherReadingOut(BaseModel):
+    """An Indian guideline linked (not indexed) for the reader; it did not shape the answer."""
+
+    id: str
+    title: str
+    publisher: str
+    url: str
+    topic: str
+    why: str
+    terms: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     mode: ResponseMode
@@ -115,3 +127,4 @@ class ChatResponse(BaseModel):
     tracker_context_used: bool = False
     triage: TriageOut | None = None
     disclaimer: str
+    further_reading: list[FurtherReadingOut] = Field(default_factory=list)

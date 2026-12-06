@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_anemia, routes_auth, routes_chat, routes_pcos, routes_doctors, routes_privacy, routes_summary, routes_health, routes_insights, routes_knowledge, routes_tracker
+from app.api import routes_anemia, routes_auth, routes_chat, routes_pcos, routes_doctors, routes_privacy, routes_summary, routes_health, routes_insights, routes_knowledge, routes_tracker, routes_medicines
 from app.config import get_settings
 from app.db.init_db import init_db
 from app.logging_config import configure_logging
@@ -91,6 +91,7 @@ def create_app() -> FastAPI:
     app.include_router(routes_chat.router)
     app.include_router(routes_knowledge.router)
     app.include_router(routes_doctors.router)
+    app.include_router(routes_medicines.router)
     app.include_router(routes_anemia.router)
     app.include_router(routes_pcos.router)
     app.include_router(routes_summary.router)

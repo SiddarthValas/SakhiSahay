@@ -37,6 +37,12 @@ Requires further investigation before the final submission:
 - ACOG patient FAQs (Painful Periods, Heavy Menstrual Bleeding, PCOS, Endometriosis, The Menopause Years) are
   excellent but copyrighted; include only if ACOG permission or a quoting policy is established. Currently **not
   ingested**.
+- ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification* (Dec 2026):
+  **linked, not indexed.** NIN's copyright page says no part may be "stored or reproduced in any electronic format
+  for creating a product without the prior written permission"; the FOGSI booklet says unauthorised reproduction
+  or distribution is illegal (it is also sponsored by a drug company). The app stores none of their text and links
+  to them beside routine answers on their topic (`app/knowledge/further_reading.py`, Sources page). Permission
+  requests to NIN and FOGSI are the route to indexing them.
 - ICMR Standard Treatment Workflow "Heavy Menstrual Bleeding" is clinician-facing with drug dosing; **excluded** from
   the patient-facing assistant on purpose. Could support a future clinician-mode behind role-based access.
 - WHO guidelines (e.g. "WHO recommendations on maternal health, 2nd ed., 2025", 198 pages) are policy/programme

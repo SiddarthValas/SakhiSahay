@@ -43,8 +43,6 @@ hierarchical Bayesian period prediction, the PCOS check, Doctor Connect, discree
 anonymous modes, the redesigned interface, and frozen evaluation sets with results in
 docs/evaluation.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_017TWiAz4yHVenhzfYyW6LYf
 MSG
 
 echo "Pushing (GitHub may ask you to sign in)..."

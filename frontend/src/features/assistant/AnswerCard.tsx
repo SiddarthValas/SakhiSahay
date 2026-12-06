@@ -209,6 +209,23 @@ export function AnswerCard({ response, lang, speakId }: { response: ChatResponse
             </div>
           )}
           {response.triage && <WhyThisDecision triage={response.triage} />}
+
+        {!!response.further_reading?.length && (
+          <div className="border-t border-ivory-200 px-5 py-3">
+            <p className="text-xs font-medium text-ink-700">Read the Indian guideline</p>
+            <ul className="mt-1 space-y-1">
+              {response.further_reading.map((r) => (
+                <li key={r.id} className="text-sm">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-medium text-plum-800 underline decoration-plum-300 underline-offset-2">
+                    {r.title}
+                  </a>
+                  <span className="text-xs text-ink-500"> · {r.publisher}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1 text-xs text-ink-400">Linked for further reading only; this answer was not written from it.</p>
+          </div>
+        )}
         </div>
       </div>
     );
