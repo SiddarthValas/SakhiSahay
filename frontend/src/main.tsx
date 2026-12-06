@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { ToastProvider } from "./components/ui/Toast";
-import { AccountGate } from "./components/privacy/AccountGate";
+import { AuthProvider } from "./features/auth/AuthContext";
 import { PrivacyProvider } from "./lib/privacy";
 import { ThemeProvider } from "./lib/theme";
 import "./styles/globals.css";
@@ -18,11 +18,13 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ThemeProvider>
-        <PrivacyProvider>
-          <ToastProvider>
-            <AccountGate><App /></AccountGate>
-          </ToastProvider>
-        </PrivacyProvider>
+          <PrivacyProvider>
+            <ToastProvider>
+              <AuthProvider>
+                <App />
+              </AuthProvider>
+            </ToastProvider>
+          </PrivacyProvider>
         </ThemeProvider>
       </BrowserRouter>
     </QueryClientProvider>

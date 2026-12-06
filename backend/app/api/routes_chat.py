@@ -4,9 +4,10 @@ import logging
 
 from fastapi import APIRouter, HTTPException, status
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import DbSession, OptionalCurrentUser
 from app.rag.pipeline import KnowledgeIndexUnavailable, answer_question
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.rag.translator import translate_answer_text
+from app.schemas.chat import ChatRequest, ChatResponse, TranslateRequest, TranslateResponse
 from app.services import tracker_service
 from app.services.insights_service import compute_stats
 from app.services.triage_context import build_triage_context
@@ -44,14 +45,15 @@ def _tracker_context(db: DbSession, user_id: str) -> str | None:
 
 
 @router.post("", response_model=ChatResponse)
-def chat(payload: ChatRequest, db: DbSession, user: CurrentUser) -> ChatResponse:
+def chat(payload: ChatRequest, db: DbSession, user: OptionalCurrentUser) -> ChatResponse:
     """Answer a women's-health question with retrieved, cited evidence.
 
-    Synchronous on purpose: embedding and generation are blocking calls and
-    FastAPI runs sync handlers in a worker thread pool.
+    Anonymous visitors (user is None) can ask questions freely; tracker records
+    are only read when an authenticated user is signed in and not in anonymous mode.
     """
-    context = _tracker_context(db, user.id) if payload.include_tracker_context and not payload.anonymous else None
-    if payload.use_tracker_for_safety and not payload.anonymous:
+    can_read_tracker = user is not None and not payload.anonymous
+    context = _tracker_context(db, user.id) if payload.include_tracker_context and can_read_tracker else None
+    if payload.use_tracker_for_safety and can_read_tracker:
         triage_context = build_triage_context(db, user.id, payload.life_stage)
     else:
         triage_context = TriageContext(
@@ -74,9 +76,26 @@ def chat(payload: ChatRequest, db: DbSession, user: CurrentUser) -> ChatResponse
         # Never leak internals (or the question) into logs or the response.
         log.exception("chat pipeline failure")
         raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR, "The assistant hit an unexpected error. Please try again.")
+    cited = {s.source_id for s in response.sources}
     response.further_reading = [FurtherReadingOut(**r) for r in readings_for(
-        payload.question, response.mode, response.triage.level if response.triage else None)]
+        payload.question, response.mode, response.triage.level if response.triage else None) if r["id"] not in cited]
     # Only counts and timings are logged; never the question or answer text.
     triage_level = response.triage.level if response.triage else "-"
     log.info("chat ok mode=%s triage=%s lang=%s sources=%d ms=%d", response.mode, triage_level, response.language_used, len(response.sources), response.latency_ms)
     return response
+
+
+@router.post("/translate", response_model=TranslateResponse)
+def translate_answer(payload: TranslateRequest, _: OptionalCurrentUser) -> TranslateResponse:
+    """Seamlessly switch an existing assistant answer between English, Hinglish, and Hindi."""
+    translated, model, fallback = translate_answer_text(
+        payload.text,
+        payload.target_language,
+        allow_live_model=payload.allow_live_model,
+    )
+    return TranslateResponse(
+        translated_text=translated,
+        target_language=payload.target_language,
+        model=model,
+        fallback_reason=fallback,
+    )

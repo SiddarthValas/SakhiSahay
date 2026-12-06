@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { BookOpenText, CalendarHeart, ClipboardCheck, Droplets, Eye, MessageCircleHeart, Sparkles, Stethoscope } from "lucide-react";
+import { BookOpenText, CalendarHeart, ClipboardCheck, Droplets, MessageCircleHeart, Pill, Sparkles, Stethoscope } from "lucide-react";
+import { useAuth } from "@/features/auth/AuthContext";
+import { LoginRequiredCard } from "@/features/auth/AuthPages";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState, Skeleton } from "@/components/ui/EmptyState";
@@ -13,8 +15,10 @@ import { CycleBangle } from "./CycleBangle";
 import { InstallCard } from "@/components/install/InstallCard";
 import { AnonymousNotice } from "@/components/privacy/Ghost";
 import { loadProfile, type Goal } from "@/lib/profile";
+import { ComplicationAlerts } from "../tracker/ComplicationAlerts";
 import { CycleCalendar } from "../tracker/CycleCalendar";
 import { InsightCard } from "../tracker/InsightCards";
+import { TrendCharts } from "../tracker/TrendCharts";
 import { VISIT_NOTE_CHAT } from "../assistant/visitNote";
 
 const QUICK_QUESTIONS = ["What is a normal cycle length?", "PCOS ke symptoms kya hote hain?", "माहवारी में दर्द क्यों होता है?"];
@@ -47,8 +51,7 @@ const ACTIONS: Record<Goal | "symptom", { to: string; icon: typeof Droplets; tit
   track: { to: "/tracker", icon: Droplets, title: "Log a period", text: "Start or end date, flow optional" },
   symptom: { to: "/tracker", icon: CalendarHeart, title: "Log a symptom", text: "Cramps, fatigue, mood and more" },
   ask: { to: "/assistant", icon: MessageCircleHeart, title: "Ask a question", text: "Answers with real citations" },
-  pcos: { to: "/checks?tab=pcos", icon: ClipboardCheck, title: "PCOS self-check", text: "Two minutes, tells you if a test is worth it" },
-  anaemia: { to: "/checks?tab=eye", icon: Eye, title: "Anaemia research demo", text: "Compare two synthetic samples" },
+  pcos: { to: "/checks", icon: ClipboardCheck, title: "PCOS self-check", text: "Two minutes, tells you if a test is worth it" },
   doctor: { to: "/doctors", icon: Stethoscope, title: "Talk to a doctor", text: "eSanjeevani, Practo or nearby" },
 };
 
@@ -105,6 +108,7 @@ function RecordsHome() {
   const symptoms = useQuery({ queryKey: ["tracker", "symptoms"], queryFn: api.symptoms });
   const insights = useQuery({ queryKey: ["insights"], queryFn: api.insights });
   const { discreet } = usePrivacy().settings;
+  const due = useQuery({ queryKey: ["notifications", "due", discreet], queryFn: () => api.dueNotifications(discreet) });
   const profile = loadProfile();
   const hello = profile.name && !discreet ? `${greeting()}, ${profile.name}` : greeting();
   const bangle = bangleData(insights.data);
@@ -176,6 +180,26 @@ function RecordsHome() {
       </section>
       )}
 
+      {!discreet && !!insights.data?.alerts?.length && <ComplicationAlerts alerts={insights.data.alerts} compact />}
+
+      {!discreet && due.data?.notifications.some((n) => n.kind === "ovulation_window") && (
+        <div className="rounded-2xl border border-sage-200 bg-sage-50 px-4 py-3 text-sm text-sage-900">
+          {due.data.notifications
+            .filter((n) => n.kind === "ovulation_window")
+            .map((n) => (
+              <div key={n.id} className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-semibold">{n.title}</p>
+                  <p className="text-xs text-sage-800">{n.body}</p>
+                </div>
+                <Link to={n.action_url} className="rounded-xl bg-sage-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-800">
+                  {n.action_label}
+                </Link>
+              </div>
+            ))}
+        </div>
+      )}
+
       <section aria-labelledby="quick-actions">
         <h2 id="quick-actions" className="sr-only">
           Quick actions
@@ -217,7 +241,13 @@ function RecordsHome() {
                   <p className="text-xs text-ink-500">{stats?.completed_cycles ? `${stats.completed_cycles} cycles logged` : ""}</p>
                 </div>
               </div>
-              <CycleCalendar periods={periods.data ?? []} symptoms={symptoms.data ?? []} compact />
+              <CycleCalendar
+                periods={periods.data ?? []}
+                symptoms={symptoms.data ?? []}
+                fertileWindow={insights.data?.fertile_window}
+                planningPregnancy={insights.data?.planning_pregnancy ?? false}
+                compact
+              />
             </div>
           )}
         </Card>
@@ -256,6 +286,8 @@ function RecordsHome() {
         </div>
       </div>
 
+      {!discreet && <TrendCharts cycleTrend={insights.data?.cycle_trend ?? []} symptomTrend={insights.data?.symptom_trend ?? []} />}
+
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader title="Try the assistant" description="Three suggested questions in three languages." />
@@ -287,16 +319,25 @@ function RecordsHome() {
 
 export function DashboardPage() {
   const { anonymous } = usePrivacy();
-  if (!anonymous) return <RecordsHome />;
+  const { authenticated } = useAuth();
+  if (authenticated && !anonymous) return <RecordsHome />;
   return (
     <div className="space-y-8">
-      <AnonymousNotice
-        title="You are anonymous"
-        text="Your cycle ring, calendar and entries stay hidden, and nothing you do here is added to your records. Ask anything, try a check, or find a doctor."
-      />
-      <div className="grid gap-3 sm:grid-cols-3">
-        <QuickAction to={VISIT_NOTE_CHAT} icon={MessageCircleHeart} title="Something changed with my period" text="Ask a question and prepare a note for a doctor" />
-        <QuickAction to="/checks" icon={ClipboardCheck} title="Do a check" text="Eye check or PCOS check, result not saved" />
+      {authenticated ? (
+        <AnonymousNotice
+          title="You are anonymous"
+          text="Your cycle ring, calendar and entries stay hidden, and nothing you do here is added to your records. Ask anything, try the PCOS self-check, check medicines, or find a doctor."
+        />
+      ) : (
+        <LoginRequiredCard
+          title="Welcome to SakhiSahay"
+          description="You are browsing anonymously. Log in or sign up to track periods, view your cycle ring, and save records privately—or continue using public features below."
+        />
+      )}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <QuickAction to={VISIT_NOTE_CHAT} icon={MessageCircleHeart} title="Ask anonymously" text="Cited answers in English, Hindi & Hinglish" />
+        <QuickAction to="/checks" icon={ClipboardCheck} title="PCOS self-check" text="11 plain questions, result not saved" />
+        <QuickAction to="/medicines" icon={Pill} title="Medicines & Re 1 pads" text="Check Jan Aushadhi generics & Kendras" />
         <QuickAction to="/doctors" icon={Stethoscope} title="Find a doctor" text="eSanjeevani, Practo or a clinic near you" />
       </div>
     </div>

@@ -1,8 +1,5 @@
 import type {
   AccountSession,
-  AnemiaDemoSample,
-  AnemiaDemoResult,
-  AnemiaScreenRecord,
   PcosCheckInput,
   PcosCheckRecord,
   PcosCheckResult,
@@ -16,17 +13,21 @@ import type {
   Specialty,
   SummaryInput,
   VisitSummary,
+  DueNotificationsResponse,
   HealthStatus,
   InsightsResponse,
   KnowledgeSource,
+  Language,
   LanguageChoice,
   LifeStage,
+  NotificationPreferences,
   PeriodInput,
   PeriodRecord,
   SymptomCatalogueItem,
   SymptomInput,
   SymptomRecord,
   TrackerSummary,
+  TranslateResponse,
 } from "./types";
 
 export class ApiError extends Error {
@@ -46,6 +47,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, {
+      credentials: "include",
       ...init,
       headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     });
@@ -85,12 +87,26 @@ function safeJson(text: string) {
 export const api = {
   health: () => request<HealthStatus>("/api/health"),
   account: () => request<AccountSession>("/api/auth/session"),
-  signIn: (accessKey: string) => request<AccountSession>("/api/auth/sign-in", { method: "POST", body: JSON.stringify({ access_key: accessKey }) }),
-  signOut: () => request<void>("/api/auth/sign-out", { method: "POST" }),
-
-  anemiaDemo: (sample: AnemiaDemoSample) => request<AnemiaDemoResult>(`/api/anemia/demo/${sample}`),
-  anemiaHistory: () => request<AnemiaScreenRecord[]>("/api/anemia/history"),
-  anemiaClearHistory: () => request<void>("/api/anemia/history", { method: "DELETE" }),
+  signup: (email: string, password: string, displayName: string) =>
+    request<AccountSession>("/api/auth/signup", { method: "POST", body: JSON.stringify({ email, password, display_name: displayName }) }),
+  login: (email: string, password: string) =>
+    request<AccountSession>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: () => request<void>("/api/auth/logout", { method: "POST" }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<{ status: string }>("/api/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+    }),
+  forgotPassword: (email: string) =>
+    request<{ message: string; delivery: string }>("/api/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  resetPassword: (token: string, newPassword: string) =>
+    request<{ status: string }>("/api/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, new_password: newPassword }),
+    }),
 
   privacySummary: () => request<PrivacySummary>("/api/privacy/summary"),
   privacyExport: () => request<Record<string, unknown>>("/api/privacy/export"),
@@ -152,4 +168,19 @@ export const api = {
   janAushadhi: (q: string, city: string) =>
     request<JanAushadhiResult>(`/api/medicines/jan-aushadhi?q=${encodeURIComponent(q)}&city=${encodeURIComponent(city)}`),
   visitSummary: (data: SummaryInput) => request<VisitSummary>("/api/summary", { method: "POST", body: JSON.stringify(data) }),
+
+  notificationPreferences: () => request<NotificationPreferences>("/api/notifications/preferences"),
+  updateNotificationPreferences: (data: Partial<Omit<NotificationPreferences, "push_subscribed">>) =>
+    request<NotificationPreferences>("/api/notifications/preferences", { method: "PUT", body: JSON.stringify(data) }),
+  dueNotifications: (discreet = false) => request<DueNotificationsResponse>(`/api/notifications/due?discreet=${discreet ? "true" : "false"}`),
+  vapidPublicKey: () => request<{ public_key: string | null }>("/api/notifications/vapid-public-key"),
+  subscribePush: (data: { endpoint: string; p256dh: string; auth: string; notify_period?: boolean; notify_ovulation?: boolean; notify_complications?: boolean }) =>
+    request<NotificationPreferences>("/api/notifications/subscribe", { method: "POST", body: JSON.stringify(data) }),
+  unsubscribePush: () => request<void>("/api/notifications/subscribe", { method: "DELETE" }),
+
+  translateAnswer: (text: string, targetLanguage: Language, allowLiveModel = true) =>
+    request<TranslateResponse>("/api/chat/translate", {
+      method: "POST",
+      body: JSON.stringify({ text, target_language: targetLanguage, allow_live_model: allowLiveModel }),
+    }),
 };

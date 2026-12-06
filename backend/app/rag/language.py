@@ -28,6 +28,8 @@ _HINGLISH_MARKERS = {
     "mahwari", "masik", "dharm", "garbh", "garbhavastha", "pregnant", "pareshani", "takleef",
     "theek", "thik", "normal", "hona", "hone", "hogi", "hoga", "ilaj", "dawai", "dawa", "doctor",
     "jana", "jaana", "dikhana", "samajh", "matlab", "wajah", "kyuki", "kyunki", "agar", "phir",
+    "rhi", "rha", "rhe", "nhi", "krna", "btao", "lagta", "lgta", "chubhan", "kamzori", "chakkar",
+    "safed", "pani", "paani", "khujli", "jalan", "kamar", "thakke", "bukhar", "bukhaar",
 }
 # English words that also appear in the marker set are excluded above on purpose
 # (e.g. "the" is kept out of scoring by the ratio threshold and "to"/"me" are not markers).

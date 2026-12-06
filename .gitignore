@@ -57,3 +57,6 @@ backend/evaluation/.cache/
 scripts/*.log
 outputs/
 _to_delete/
+
+# Licensed text used with permission; indexed locally, never committed (see docs/knowledge-sources.md)
+backend/data/knowledge/local/

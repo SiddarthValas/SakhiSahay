@@ -347,7 +347,19 @@ def answer_question(
         raise KnowledgeIndexUnavailable("Knowledge index is empty. Run `python -m app.knowledge.ingest` first.")
 
     # Gate on the detected language: cross-lingual similarity is systematically lower.
-    result: RetrievalResult = retrieve(question, language=detected)
+    # For messy Hinglish/Hindi queries with sparse static glossary matches, optionally enrich BM25 with an English expansion.
+    query_expansion = None
+    if detected != "en" and allow_live_model:
+        from app.rag.glossary import english_bridge
+        from app.rag.translator import normalize_query_to_english
+
+        if len(english_bridge(question).split()) < 2:
+            query_expansion = normalize_query_to_english(question, detected, allow_live_model=allow_live_model)
+    result: RetrievalResult = (
+        retrieve(question, language=detected, query_expansion=query_expansion)
+        if query_expansion
+        else retrieve(question, language=detected)
+    )
     latency = lambda: int((time.perf_counter() - started) * 1000)  # noqa: E731
     common = {
         "language_detected": detected,

@@ -4,7 +4,7 @@
  */
 import type { LanguageChoice, LifeStage } from "./types";
 
-export type Goal = "track" | "ask" | "pcos" | "anaemia" | "doctor";
+export type Goal = "track" | "ask" | "pcos" | "doctor";
 
 export interface Profile {
   name?: string;

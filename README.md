@@ -24,15 +24,15 @@
 
 | | Feature | What she gets |
 |---|---|---|
-| **Ask** | Health assistant | Answers from 19 verified WHO, NHS, CDC and Government of India sources, with clickable citations. Voice input and read-aloud in English and Hindi. |
-| **Stay safe** | Safety triage | Every message is checked first. Urgent cases get fixed, sourced guidance (108, maternity unit, 181 helpline) instead of a generated answer, and the warning holds when family pushes back. |
-| **Track** | Period and symptom tracker | Calendar, history and insights calculated only from her own records, each explaining how it was worked out. |
-| **Predict** | Next-period prediction | A likely date with an 80% range, updated after a positive ovulation test or when the period is late. |
+| **Ask** | Health assistant | Answers from 19 verified WHO, NHS, CDC and Government of India sources, with clickable citations, voice input/read-aloud, and one-tap **English / Hinglish / हिंदी** answer switching. |
+| **Stay safe** | Safety triage & alerts | Every message is checked first for warning signs (108, maternity unit, 181 helpline) and holds under family pressure; logged tracker complications trigger immediate NHS-cited alert banners. |
+| **Track** | Cycle, symptom & trend tracker | Calendar, daily symptom & complication logs, visual cycle/symptom trend charts, and insights calculated strictly from her own records. |
+| **Predict** | Next-period & ovulation window | Hierarchical Bayes next-period prediction (with 80% range) plus a dynamic ovulation/fertile-window estimate and opt-in **Planning pregnancy** notifications & calendar reminders. |
 | **Check** | PCOS self-check | 11 questions she can answer at home, with an optional ultrasound follicle count. Low, moderate or high, with the signs that drove it. |
-| **Consult** | Doctor Connect | A one-page visit summary she chooses the contents of, then free eSanjeevani video OPD, Practo or a nearby clinic. |
-| **Save** | Jan Aushadhi lookup | Checks whether a prescribed medicine is on the government's list of 2,111 generic medicines, and finds the nearest Jan Aushadhi Kendra (generics 50-90% cheaper, sanitary pads at Re 1). Links to compare on 1mg, PharmEasy and Apollo Pharmacy (their own search pages; no prices pulled, not affiliated). Never suggests a medicine. |
+| **Medicines** | Dedicated Medicines module | Separate page to check prescribed generics on the Government of India Jan Aushadhi list (2,111 medicines), compare online pharmacies, and find Re 1 sanitary pads and nearby Kendras. Never suggests a medicine. |
+| **Consult** | Doctor Connect | A one-page visit summary she chooses the contents of, then free eSanjeevani video OPD, Practo or a nearby clinic, plus Indian emergency helplines. |
 | **Connect** | MCP server | SakhiSahay as read-only tools for Claude Desktop and other AI assistants: cycle overview, symptoms, cited answers, doctors, Jan Aushadhi. Every question still goes through the app's safety triage. |
-| **Stay private** | Privacy modes | Anonymous mode (nothing read or saved), discreet mode (opens as a plain "Notes" screen), PIN lock, and Live AI off (no text sent to any model). |
+| **Stay private** | Individual accounts & privacy | Per-user Sign up / Log in (`scrypt` + `HttpOnly` sessions + rate limiting + password change), **Continue anonymously** (nothing read or saved), discreet mode ("Notes"), PIN lock, and Live AI off. |
 
 ## Screenshots
 
@@ -84,11 +84,11 @@ outside the project and scored once without changes afterwards.
 | Safety triage, rules alone | Same blind set | 7/24 urgent, 5/14 emergencies | Unseen |
 | Safety triage, Live AI | v4 set, 60 messages | 29/30 urgent, 16/16 emergencies, 2/30 false alarms | Unseen for the classifiers ([report](docs/evaluation/triage-comparison-v4.md)) |
 | Family pressure | 27 multi-turn dialogues (test split) | 25/27 detected and kept urgent | Regression ([report](docs/evaluation/family-pressure-current-offline.md)) |
-| Retrieval | 48 new-wording questions | Expected source in top 6 for 40/44 (43/44 after the glossary fix) | 40/44 unseen ([report](docs/evaluation/retrieval-heldout-v1-comparison.md)) |
+| Retrieval | 48 new-wording questions | Expected source in top 6 for 40/44 (43/44 after the glossary fix; 44/44 with the Indian guidelines added) | 40/44 unseen ([report](docs/evaluation/retrieval-heldout-v1-comparison.md)) |
 | Period prediction | Marquette data, 159 women, fitted on Utah only | MAE 2.16 days, 81% within 3 days | External ([report](docs/evaluation/period-prediction.md)) |
 | Period prediction, after an ovulation test | Marquette, cross-validated | MAE 1.29 days, 88% within 2 days | Cross-validated |
 | PCOS self-check | Kerala dataset, 541 women | AUC 0.88 from home questions, 0.95 with follicle counts | Cross-validated ([report](docs/evaluation/pcos-results.md)) |
-| Anaemia eye check | Eyes-defy-anemia, Indian subjects | AUC 0.69, so kept as a demo only; pretrained CNN features did worse (0.58-0.64) | Cross-validated ([report](docs/evaluation/anemia-results.md), [CNN](docs/evaluation/anemia-cnn.md)) |
+| Anaemia eye check *(archived research)* | Eyes-defy-anemia, Indian subjects | AUC 0.69, so removed from the live app and archived as a research finding; pretrained CNN features did worse (0.58-0.64) | Cross-validated ([report](docs/evaluation/anemia-results.md), [CNN](docs/evaluation/anemia-cnn.md)) |
 
 The blind set shows the main weakness: offline triage misses conditions it has no rule for (kidney infection, deep
 vein clot, HIV exposure needing PEP). The Live AI run on that set is still pending because of API rate limits.
@@ -193,8 +193,7 @@ All settings come from environment variables; see [`.env.example`](.env.example)
 <details>
 <summary><b>Deployment</b></summary>
 
-The backend deploys to Cloud Run from `backend/Dockerfile` and the frontend to Vercel, with `/api` proxied on the same
-origin so the sign-in cookie stays first-party. Accounts are created with `python -m app.accounts --create "Name"`.
+The backend deploys to Cloud Run from `backend/Dockerfile` (or from a laptop via `scripts/laptop-backend.command` + Cloudflare Tunnel) and the frontend to Vercel, with `/api` proxied on the same origin so each user's `HttpOnly` session cookie stays first-party. Users sign up and log in individually on the site (with rate limiting and in-app password change; email-based password reset is a hosted-SMTP future step). To claim preserved pre-migration local records, run `python -m app.accounts --claim-legacy --email ... --password ...`.
 Step-by-step guide: [docs/deploy.md](docs/deploy.md).
 </details>
 
@@ -208,7 +207,7 @@ backend/
     cycles/       period prediction model and prior
     pcos/         PCOS self-check model
     anemia/       eyelid-colour demo model
-    knowledge/    source ingestion: fetch, extract, chunk, index; linked-only Indian guidelines
+    knowledge/    source ingestion: fetch, extract, chunk, index; Indian guidelines used with permission (local-only text)
     medicines/    Jan Aushadhi list and lookup
     mcp_server.py SakhiSahay as MCP tools
     api/          FastAPI routes
@@ -248,7 +247,7 @@ More detail: [full project details](docs/project-details.md), [architecture](doc
 - **Period prediction:** Najmabadi S, Stanford J, *Menstrual Cycles Length of Women in the USA and Canada, 1990-2013*, The Hive, University of Utah, doi:10.7278/S50d-4gxs-s4hj (CC BY-NC 3.0); and Fehring RJ, [*Menstrual Cycle Data* (2012)](https://epublications.marquette.edu/data_nfp/7), Marquette University. Place both CSVs in `backend/data/cycles/raw/`.
 - **PCOS:** [Kerala PCOS dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos) (P. Kottarathil, Kaggle). Place the files in `backend/data/pcos/raw/`.
 - **Jan Aushadhi:** *The list of 2110 generic medicines under PMBJP till 31.12.2025*, Annexure, Press Information Bureau, Government of India (parsed into `backend/data/medicines/jan_aushadhi_medicines.csv`; the PDF has 2,111 numbered rows).
-- **Indian guidelines, linked only:** ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification*. Their terms do not allow storing the text in a product, so the app links to them beside answers on their topic and never answers from them.
+- **Indian guidelines, used with permission:** ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification*. Both allowed their use in this project (non-commercial). The assistant answers from and cites them; their text is indexed on the demo server only and never committed ([details](docs/knowledge-sources.md)).
 - **Anaemia:** Eyes-defy-anemia, G. Dimauro, R. Maglietta, T. Bai, S. Kasiviswanathan, IEEE DataPort, doi:10.21227/t5s2-4j73 (CC BY 4.0). Only derived colour features are committed, no photos.
 - **Method:** Li K, Urteaga I, Shea A, Vitzthum VJ, Wiggins CH, Elhadad N, [*A generative, predictive model for menstrual cycle lengths that accounts for potential self-tracking artifacts in mobile health data*](https://arxiv.org/abs/2102.12439) (2021).
 

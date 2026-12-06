@@ -19,6 +19,7 @@ class SourceSpec(BaseModel):
     updated_date: str | None = None
     license_note: str | None = None
     min_chars: int = 800
+    local_only: bool = False  # text curated into data/knowledge/local/ (git-ignored); never fetched
 
 
 class Manifest(BaseModel):

@@ -171,3 +171,27 @@ sources:
     topic: menstrual_hygiene
     published_date: "2024-11"
     license_note: "Government of India publication (policy approved November 2024); reproduced for non-commercial academic use with attribution."
+
+  # ---------------------------------------------------------------- India (ICMR-NIN, FOGSI): used with permission
+  # Both bodies allowed use in this major project, including the public demo, provided it is not sold (Dec 2026).
+  # local_only: the text is curated from the PDFs by app/knowledge/curate_local.py into data/knowledge/local/
+  # (git-ignored) and indexed on the machine running the backend; it is never committed or fetched by ingest.
+  - id: icmr-nin-dietary-guidelines-2024
+    title: "Dietary Guidelines for Indians (2024)"
+    publisher: ICMR-National Institute of Nutrition, Hyderabad
+    url: https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf
+    doc_type: guideline
+    topic: nutrition
+    published_date: "2024"
+    local_only: true
+    license_note: "Copyright ICMR-NIN. Used with permission for the SakhiSahay major project (non-commercial); not redistributed."
+
+  - id: fogsi-pcos-lifestyle-2024
+    title: "FOGSI Focus: PCOS and Lifestyle Modification (practice points)"
+    publisher: Federation of Obstetric and Gynaecological Societies of India (FOGSI)
+    url: https://www.fogsi.org/wp-content/uploads/2024/11/Fogsi-Focus-PCOS-Practice-Points_PCOS-and-Lifestyle-Modification.pdf
+    doc_type: guideline
+    topic: pcos
+    published_date: "2024-11"
+    local_only: true
+    license_note: "Copyright FOGSI. Used with permission for the SakhiSahay major project (non-commercial); not redistributed."

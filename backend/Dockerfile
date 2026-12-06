@@ -19,6 +19,7 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 
 COPY app ./app
 COPY data/knowledge ./data/knowledge
+COPY data/medicines ./data/medicines
 
 # Build the vector index from the committed text snapshots (no network) into the image.
 RUN HF_HUB_OFFLINE=1 APP_ENV=development AUTH_MODE=local LLM_PROVIDER=none python -m app.knowledge.ingest --offline

@@ -83,10 +83,19 @@ def ingest(only: list[str] | None = None, rebuild: bool = False, refresh: bool =
         for spec in selected:
             log.info("[%s] acquiring", spec.id)
             try:
-                snapshot = cache_dir / f"{spec.id}.txt"
-                if offline and snapshot.exists():
+                if spec.local_only:
+                    local = settings.knowledge_dir / "local" / f"{spec.id}.txt"
+                    if not local.exists():
+                        # Licensed text kept off the public repo: not an error on a machine that does not have it.
+                        log.warning("[%s] skipped: no local text (see app/knowledge/curate_local.py)", spec.id)
+                        _upsert_registry(session, spec, status="not_on_this_server",
+                                         status_detail="licensed text is indexed only on the demo machine",
+                                         chunk_count=0)
+                        continue
+                snapshot = (settings.knowledge_dir / "local" if spec.local_only else cache_dir) / f"{spec.id}.txt"
+                if (offline or spec.local_only) and snapshot.exists():
                     text = snapshot.read_text(encoding="utf-8")
-                    meta = json.loads((cache_dir / f"{spec.id}.meta.json").read_text(encoding="utf-8"))
+                    meta = json.loads(snapshot.with_suffix(".meta.json").read_text(encoding="utf-8"))
                     accessed = meta.get("accessed_date")
                     report = meta
                 else:
@@ -110,7 +119,7 @@ def ingest(only: list[str] | None = None, rebuild: bool = False, refresh: bool =
 
                 chunks = chunk_text(text)
                 report["chunk_count"] = len(chunks)
-                _write_snapshot(cache_dir, spec, text, report)
+                _write_snapshot(snapshot.parent if spec.local_only else cache_dir, spec, text, report)
 
                 payloads = [
                     ChunkPayload(

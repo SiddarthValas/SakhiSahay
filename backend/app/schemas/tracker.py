@@ -25,6 +25,12 @@ SYMPTOM_CATALOGUE: list[dict[str, str]] = [
     {"key": "low_mood", "label": "Low mood", "group": "mood"},
     {"key": "sleep_changes", "label": "Sleep changes", "group": "mood"},
     {"key": "cravings", "label": "Cravings", "group": "body"},
+    # Complication / warning-sign tracking labels (trigger in-app alerts when logged).
+    {"key": "blood_clots", "label": "Large blood clots", "group": "complication"},
+    {"key": "pelvic_pain", "label": "Severe pelvic pain", "group": "complication"},
+    {"key": "fever", "label": "Fever or chills", "group": "complication"},
+    {"key": "unusual_discharge", "label": "Unusual discharge", "group": "complication"},
+    {"key": "dizziness", "label": "Dizziness or faintness", "group": "complication"},
     # Not a symptom: a positive ovulation (LH) test. It moves the next-period prediction (see app/cycles).
     {"key": "ovulation_test_positive", "label": "Positive ovulation test (LH)", "group": "cycle"},
 ]

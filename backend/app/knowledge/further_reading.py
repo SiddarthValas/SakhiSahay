@@ -1,11 +1,10 @@
-"""Indian guidelines that are linked, not indexed.
+"""Indian guidelines shown beside routine answers on their topic.
 
 The ICMR-NIN Dietary Guidelines for Indians (2024) and the FOGSI Focus PCOS lifestyle practice points are the
-Indian references a reader would expect, but their terms forbid what indexing does: NIN's says no part may be
-stored or reproduced in any electronic format for creating a product without written permission, and FOGSI's
-that unauthorised reproduction or distribution is illegal. So SakhiSahay stores none of their text. When a
-routine answer is about their topic, it adds a link to read the original. They never shape the answer itself.
-If either body grants permission, it can join data/knowledge/sources.yaml like any other source.
+Indian references a reader would expect. Both bodies allowed their use in this major project, including the public
+demo, provided it is not sold (December 2026). They are indexed on the machine that runs the backend (their text is
+kept off the public repository; see app/knowledge/curate_local.py), so answers can cite them. This module adds a
+link to the original beside routine answers on their topic, unless the answer already cites it.
 """
 from __future__ import annotations
 
@@ -32,7 +31,7 @@ READINGS = [
         url="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf",
         topic="Diet and nutrition, including pregnancy, breastfeeding, iron and weight",
         why="India's official dietary guidelines, with Indian foods and portion sizes",
-        terms="Linked, not indexed: NIN does not allow storing the text in a product without written permission.",
+        terms="Used with ICMR-NIN's permission for this project (non-commercial); the text is not redistributed.",
     ),
     Reading(
         id="fogsi-pcos-lifestyle-2024",
@@ -41,7 +40,7 @@ READINGS = [
         url="https://www.fogsi.org/wp-content/uploads/2024/11/Fogsi-Focus-PCOS-Practice-Points_PCOS-and-Lifestyle-Modification.pdf",
         topic="PCOS: diet, exercise, sleep and stress",
         why="Practice points from India's gynaecologists' federation; written for doctors",
-        terms="Linked, not indexed: the booklet does not allow reproduction or distribution.",
+        terms="Used with FOGSI's permission for this project (non-commercial); the text is not redistributed.",
     ),
 ]
 

@@ -1,30 +1,54 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, EyeOff, KeyRound, LogOut, ShieldCheck, Trash2 } from "lucide-react";
+import { Download, EyeOff, KeyRound, LogIn, LogOut, ShieldCheck, Trash2, UserPlus } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Dialog } from "@/components/ui/Dialog";
+import { GhostMark } from "@/components/privacy/Ghost";
+import { useAuth } from "@/features/auth/AuthContext";
 import { api } from "@/lib/api";
 import { pinSupported, usePrivacy } from "@/lib/privacy";
-import { GhostMark } from "@/components/privacy/Ghost";
-import { useAccount } from "@/components/privacy/AccountGate";
 import { clearProfile } from "@/lib/profile";
-import { Link } from "react-router-dom";
 
 const inputCls = "h-10 w-full rounded-xl border border-plum-200 bg-white px-3 text-sm";
 
 export function PrivacyPage() {
   const qc = useQueryClient();
-  const account = useAccount();
-  const signOut = useMutation({ mutationFn: () => account?.signOut() ?? Promise.resolve() });
+  const navigate = useNavigate();
+  const { authenticated, session, logout } = useAuth();
   const { settings, setDiscreet, setLockMinutes, setPin, removePin, lock, quickExit, anonymous, setAnonymous } = usePrivacy();
-  const summary = useQuery({ queryKey: ["privacy-summary"], queryFn: api.privacySummary, enabled: !anonymous });
+  const canAccessData = authenticated && !anonymous;
+
+  const signOut = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      setAnonymous(false);
+      navigate("/welcome", { replace: true });
+    },
+  });
+  const summary = useQuery({ queryKey: ["privacy-summary"], queryFn: api.privacySummary, enabled: canAccessData });
   const [pin1, setPin1] = useState("");
   const [pin2, setPin2] = useState("");
   const [pinMsg, setPinMsg] = useState("");
+  const [currPw, setCurrPw] = useState("");
+  const [newPw, setNewPw] = useState("");
+  const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmErase, setConfirmErase] = useState(false);
   const [typed, setTyped] = useState("");
+
+  const changePw = useMutation({
+    mutationFn: () => api.changePassword(currPw, newPw),
+    onSuccess: () => {
+      setCurrPw("");
+      setNewPw("");
+      setPwMsg({ ok: true, text: "Password updated. Other sessions on other devices have been signed out." });
+    },
+    onError: (err) => {
+      setPwMsg({ ok: false, text: err instanceof Error ? err.message : "Could not update password." });
+    },
+  });
 
   const exportData = useMutation({
     mutationFn: api.privacyExport,
@@ -117,8 +141,7 @@ export function PrivacyPage() {
             )}
             {pinMsg && <p className="mt-2 text-sm text-ink-700">{pinMsg}</p>}
             <p className="mt-3 text-xs text-ink-400">
-              The PIN is stored on this device as a salted hash. It locks the screen on this browser.
-              {account?.secured && " Use account sign-out to end your server session."}
+              The PIN is stored on this device as a salted hash. It locks the screen on this browser. Use Log out to end your server session.
             </p>
           </Card>
 
@@ -130,7 +153,7 @@ export function PrivacyPage() {
                 <p className="mt-1 text-sm leading-relaxed text-ink-500">
                   For this tab only: the app does not read your periods, symptoms or past checks, and saves nothing new. The Assistant
                   answers without your records, checks run without saving, and the home screen and tracker stay hidden. Safety checks
-                  still run on what you type. Live AI can still send your question to its provider. It ends when you close the tab.
+                  still run on what you type. It ends when you close the tab.
                 </p>
                 <label className="mt-3 flex items-center gap-2 text-sm font-medium text-ink-900">
                   <input type="checkbox" className="size-4" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
@@ -142,66 +165,100 @@ export function PrivacyPage() {
         </div>
 
         <div className="space-y-6">
-          {account?.secured && (
-            <Card>
-              <h2 className="text-base font-semibold text-ink-900">Account session</h2>
-              <Button variant="secondary" size="sm" className="mt-3" loading={signOut.isPending} onClick={() => signOut.mutate()}>
-                <LogOut className="size-4" aria-hidden /> Sign out
-              </Button>
-              {signOut.isError && <p role="alert" className="mt-2 text-sm text-danger-600">Could not sign out. Please try again.</p>}
-            </Card>
-          )}
+          <Card>
+            <h2 className="text-base font-semibold text-ink-900">Your account</h2>
+            {authenticated ? (
+              <div className="mt-2 space-y-3 text-sm text-ink-700">
+                <p>
+                  Signed in as <span className="font-semibold text-ink-900">{session.display_name}</span>
+                  {session.email ? ` (${session.email})` : ""}.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="secondary" size="sm" loading={signOut.isPending} onClick={() => signOut.mutate()}>
+                    <LogOut className="size-4" aria-hidden /> Log out
+                  </Button>
+                </div>
+                {signOut.isError && <p role="alert" className="text-sm text-danger-600">Could not log out. Please try again.</p>}
+                <details className="rounded-xl border border-ivory-200 bg-ivory-50/70 p-3">
+                  <summary className="cursor-pointer font-medium text-ink-900">Change password</summary>
+                  <div className="mt-3 grid gap-2">
+                    <input className={inputCls} type="password" autoComplete="current-password" placeholder="Current password" value={currPw} onChange={(e) => setCurrPw(e.target.value)} />
+                    <input className={inputCls} type="password" autoComplete="new-password" placeholder="New password (min 8 chars)" value={newPw} onChange={(e) => setNewPw(e.target.value)} />
+                    <Button size="sm" loading={changePw.isPending} disabled={!currPw || newPw.length < 8} onClick={() => { setPwMsg(null); changePw.mutate(); }}>
+                      Update password
+                    </Button>
+                    {pwMsg && <p className={`text-xs ${pwMsg.ok ? "text-sage-700" : "text-rose-700"}`}>{pwMsg.text}</p>}
+                  </div>
+                </details>
+              </div>
+            ) : (
+              <div className="mt-2 space-y-3 text-sm text-ink-600">
+                <p>You are not logged in. Log in or create an account to save your personal records privately.</p>
+                <div className="flex flex-wrap gap-2">
+                  <Link to="/login" className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-plum-700 px-3.5 text-sm font-semibold text-white hover:bg-plum-800">
+                    <LogIn className="size-4" aria-hidden /> Log in
+                  </Link>
+                  <Link to="/signup" className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-plum-200 px-3.5 text-sm font-semibold text-plum-800 hover:bg-plum-50">
+                    <UserPlus className="size-4" aria-hidden /> Sign up
+                  </Link>
+                </div>
+              </div>
+            )}
+          </Card>
+
           <Card>
             <h2 className="flex items-center gap-2 font-sans text-base font-semibold text-ink-900">
               <ShieldCheck className="size-5 text-plum-700" aria-hidden /> What is kept about you
             </h2>
-            {anonymous ? <p className="mt-3 text-sm text-ink-700">Leave anonymous mode to view or manage your saved records.</p> : (
-            <>
-            <ul className="mt-3 divide-y divide-plum-100 text-sm">
-              {summary.data?.stored.map((s) => (
-                <li key={s.key} className="flex items-start justify-between gap-4 py-2">
-                  <span className="text-ink-700">{s.what}</span>
-                  <span className="font-semibold text-ink-900">{s.count}</span>
-                </li>
-              ))}
-            </ul>
-            <h3 className="mt-5 text-sm font-semibold text-ink-900">What SakhiSahay does not store</h3>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-ink-700">
-              {summary.data?.never_stored.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-            </>
+            {!canAccessData ? (
+              <p className="mt-3 text-sm text-ink-700">
+                {authenticated ? "Leave anonymous mode to view or manage your saved records." : "Log in to view, export, or delete your saved records."}
+              </p>
+            ) : (
+              <>
+                <ul className="mt-3 divide-y divide-plum-100 text-sm">
+                  {summary.data?.stored.map((s) => (
+                    <li key={s.key} className="flex items-start justify-between gap-4 py-2">
+                      <span className="text-ink-700">{s.what}</span>
+                      <span className="font-semibold text-ink-900">{s.count}</span>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="mt-5 text-sm font-semibold text-ink-900">What SakhiSahay does not store</h3>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-ink-700">
+                  {summary.data?.never_stored.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              </>
             )}
             <p className="mt-3 text-sm text-ink-700">
               Live questions go to the model provider shown in the Assistant, such as Groq or Google Gemini. If you choose to
               share tracker context, cycle statistics and symptom counts are sent with the question. Turn off live AI to keep
-              your question within SakhiSahay. The provider handles live requests under its own data policy.
+              your question within SakhiSahay.
             </p>
-            <p className="mt-4 text-sm text-ink-700">
-              Your setup answers (name, language, what you want help with, pregnancy status) are kept on this phone only.{" "}
-              <Link to="/onboarding" className="font-medium text-plum-700 underline decoration-plum-300 underline-offset-2">Change them</Link>
-            </p>
-            {!anonymous && summary.data && <p className="mt-4 text-xs text-ink-400">{summary.data.rights_note}</p>}
+            {canAccessData && summary.data && <p className="mt-4 text-xs text-ink-400">{summary.data.rights_note}</p>}
           </Card>
 
-          {!anonymous && <Card>
-            <h2 className="font-sans text-base font-semibold text-ink-900">Take it with you, or delete it</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button variant="secondary" loading={exportData.isPending} onClick={() => exportData.mutate()}>
-                <Download className="size-4" aria-hidden /> Download my data
-              </Button>
-              <Button variant="danger" disabled={total === 0} onClick={() => setConfirmErase(true)}>
-                <Trash2 className="size-4" aria-hidden /> Delete everything
-              </Button>
-            </div>
-            {erase.isSuccess && <p className="mt-2 text-sm text-ink-700">Everything was deleted.</p>}
-          </Card>}
+          {canAccessData && (
+            <Card>
+              <h2 className="font-sans text-base font-semibold text-ink-900">Take it with you, or delete it</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button variant="secondary" loading={exportData.isPending} onClick={() => exportData.mutate()}>
+                  <Download className="size-4" aria-hidden /> Download my data
+                </Button>
+                <Button variant="danger" disabled={total === 0} onClick={() => setConfirmErase(true)}>
+                  <Trash2 className="size-4" aria-hidden /> Delete everything
+                </Button>
+              </div>
+              {erase.isSuccess && <p className="mt-2 text-sm text-ink-700">Everything was deleted.</p>}
+            </Card>
+          )}
         </div>
       </div>
 
       <Dialog
-        open={confirmErase && !anonymous}
+        open={confirmErase && canAccessData}
         onClose={() => setConfirmErase(false)}
         title="Delete everything?"
         description={`This permanently deletes all ${total} records: periods, symptoms and saved check results. It cannot be undone. Type DELETE to confirm.`}

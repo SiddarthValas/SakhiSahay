@@ -45,14 +45,6 @@ class DataRequirement(BaseModel):
     message: str
 
 
-class InsightsResponse(BaseModel):
-    stats: CycleStats
-    insights: list[Insight]
-    requirements: list[DataRequirement]
-    prediction: "PeriodPrediction | None" = None
-    generated_from: str = "Your stored records only. Nothing here is a diagnosis."
-
-
 PredictionStatus = Literal["upcoming", "due", "later_than_usual", "period_now"]
 
 
@@ -75,4 +67,70 @@ class PeriodPrediction(BaseModel):
     method: Literal["history", "ovulation", "late_update"] = "history"
 
 
-InsightsResponse.model_rebuild()
+FertileWindowStatus = Literal["upcoming", "active", "passed", "confirmed_lh"]
+
+
+class FertileWindow(BaseModel):
+    """Dynamic ovulation & fertile-window estimate derived from her predicted cycle length and luteal phase."""
+
+    window_start: date
+    window_end: date
+    estimated_ovulation: date
+    cycle_day_start: int
+    cycle_day_end: int
+    estimated_ovulation_day: int
+    status: FertileWindowStatus
+    days_until_start: int
+    prompt_lh_test: bool
+    basis: str
+    planning_note: str
+    disclaimer: str = "Estimated fertile window for awareness and pregnancy planning only. Do not use as contraception."
+
+
+AlertSeverity = Literal["advisory", "urgent"]
+AlertCategory = Literal["bleeding", "cycle", "pain", "infection", "late_period", "general"]
+
+
+class ComplicationAlert(BaseModel):
+    """Proactive alert derived from logged periods, symptoms, or complications."""
+
+    id: str
+    severity: AlertSeverity
+    category: AlertCategory
+    title: str
+    message: str
+    recommended_action: str
+    source_url: str | None = None
+    source_label: str | None = None
+
+
+class CycleTrendPoint(BaseModel):
+    """One completed cycle for dashboard trend visualisation."""
+
+    start_date: date
+    length_days: int
+    period_days: int | None = None
+    normal_range: bool = True
+
+
+class SymptomTrendPoint(BaseModel):
+    """Aggregated symptom count in the last 90 days for dashboard visualisation."""
+
+    symptom: str
+    label: str
+    group: str
+    days: int
+    severe_days: int = 0
+
+
+class InsightsResponse(BaseModel):
+    stats: CycleStats
+    insights: list[Insight]
+    requirements: list[DataRequirement]
+    prediction: PeriodPrediction | None = None
+    fertile_window: FertileWindow | None = None
+    alerts: list[ComplicationAlert] = []
+    planning_pregnancy: bool = False
+    cycle_trend: list[CycleTrendPoint] = []
+    symptom_trend: list[SymptomTrendPoint] = []
+    generated_from: str = "Your stored records only. Nothing here is a diagnosis."

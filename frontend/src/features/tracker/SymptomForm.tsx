@@ -6,7 +6,14 @@ import { cn } from "@/lib/cn";
 import { todayIso } from "@/lib/dates";
 import type { SymptomCatalogueItem, SymptomInput, SymptomRecord } from "@/lib/types";
 
-const GROUP_LABEL: Record<string, string> = { pain: "Pain", body: "Body", bleeding: "Bleeding", mood: "Mood & sleep", cycle: "Cycle" };
+const GROUP_LABEL: Record<string, string> = {
+  pain: "Pain",
+  body: "Body",
+  bleeding: "Bleeding",
+  mood: "Mood & sleep",
+  complication: "Complications & warning signs",
+  cycle: "Cycle & ovulation",
+};
 const SEVERITY = [
   { value: 1, label: "Mild" },
   { value: 2, label: "Moderate" },

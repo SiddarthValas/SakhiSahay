@@ -91,3 +91,15 @@ export function pillEvent(time: string, label: string, discreet: boolean): CalEv
     alarmMinutesBefore: 0,
   };
 }
+
+/** Estimated fertile / ovulation window for pregnancy planning, with an alert the evening before. */
+export function ovulationEvent(windowStart: string, windowEnd: string, estimatedOvulation: string, discreet: boolean): CalEvent {
+  return {
+    title: discreet ? "Cycle reminder" : "Fertile / ovulation window (SakhiSahay)",
+    details: discreet
+      ? ""
+      : `Estimated fertile window: ${format(parseISO(windowStart), "d MMM")} to ${format(parseISO(windowEnd), "d MMM")} (estimated ovulation around ${format(parseISO(estimatedOvulation), "d MMM")}). Consider logging an ovulation (LH) test strip.`,
+    allDay: { start: windowStart, endExclusive: format(addDays(parseISO(windowEnd), 1), "yyyy-MM-dd") },
+    alarmMinutesBefore: 15 * 60,
+  };
+}

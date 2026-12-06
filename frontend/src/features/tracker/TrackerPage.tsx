@@ -10,10 +10,15 @@ import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { usePrivacy } from "@/lib/privacy";
 import { AnonymousNotice } from "@/components/privacy/Ghost";
+import { useAuth } from "@/features/auth/AuthContext";
+import { LoginRequiredCard } from "@/features/auth/AuthPages";
 import { fmtDate } from "@/lib/dates";
 import type { PeriodRecord, SymptomRecord } from "@/lib/types";
+import { ComplicationAlerts } from "./ComplicationAlerts";
+import { FertileWindowCard } from "./FertileWindowCard";
 import { PredictionCard } from "./PredictionCard";
 import { Reminders } from "./Reminders";
+import { TrendCharts } from "./TrendCharts";
 import { CycleCalendar } from "./CycleCalendar";
 import { PeriodHistory, SymptomHistory } from "./HistoryLists";
 import { InsightsPanel } from "./InsightCards";
@@ -84,15 +89,33 @@ function TrackerRecords() {
           <Skeleton className="h-96" />
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-6">
+          {!!insights.data?.alerts?.length && <ComplicationAlerts alerts={insights.data.alerts} />}
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-6">
             <Card>
               <CardHeader title="Your recorded months" description="Select a day to pre-fill the log form." />
-              <CycleCalendar periods={periods.data ?? []} symptoms={symptoms.data ?? []} selected={selectedDate} onSelect={setSelectedDate} />
+              <CycleCalendar
+                periods={periods.data ?? []}
+                symptoms={symptoms.data ?? []}
+                fertileWindow={insights.data?.fertile_window}
+                planningPregnancy={insights.data?.planning_pregnancy ?? false}
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+              />
             </Card>
 
             {insights.data?.prediction && <PredictionCard prediction={insights.data.prediction} />}
-            <Reminders prediction={insights.data?.prediction} />
+            <FertileWindowCard
+              fertileWindow={insights.data?.fertile_window}
+              planningPregnancy={insights.data?.planning_pregnancy ?? false}
+              onLogOvulationTest={() => setTab("symptom")}
+            />
+            <Reminders
+              prediction={insights.data?.prediction}
+              fertileWindow={insights.data?.fertile_window}
+              planningPregnancy={insights.data?.planning_pregnancy ?? false}
+            />
 
             {stats && (
               <Card>
@@ -110,6 +133,8 @@ function TrackerRecords() {
                 )}
               </Card>
             )}
+
+            <TrendCharts cycleTrend={insights.data?.cycle_trend ?? []} symptomTrend={insights.data?.symptom_trend ?? []} />
 
             <Card>
               <CardHeader title="What your records show" description="Each insight explains how it was computed." />
@@ -186,6 +211,7 @@ function TrackerRecords() {
             </div>
           </div>
         </div>
+        </div>
       )}
 
       <Dialog open={!!editingPeriod} onClose={() => setEditingPeriod(null)} title="Edit period">
@@ -241,11 +267,22 @@ function TrackerRecords() {
 
 export function TrackerPage() {
   const { anonymous } = usePrivacy();
-  if (!anonymous) return <TrackerRecords />;
-  return (
-    <AnonymousNotice
-      title="Your tracker is hidden"
-      text="In anonymous mode your periods and symptoms are not shown and nothing new is saved. Turn anonymous mode off to log today."
-    />
-  );
+  const { authenticated } = useAuth();
+  if (!authenticated) {
+    return (
+      <LoginRequiredCard
+        title="Log in to track your cycle & symptoms"
+        description="Period logs, symptom history, ovulation estimates, and complication alerts are stored privately in your own account. Log in or sign up to start tracking."
+      />
+    );
+  }
+  if (anonymous) {
+    return (
+      <AnonymousNotice
+        title="Your tracker is hidden"
+        text="In anonymous mode your periods and symptoms are not shown and nothing new is saved. Turn anonymous mode off to log today."
+      />
+    );
+  }
+  return <TrackerRecords />;
 }

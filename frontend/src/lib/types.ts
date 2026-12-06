@@ -96,12 +96,91 @@ export interface PeriodPrediction {
   method: "history" | "ovulation" | "late_update";
 }
 
+export type FertileWindowStatus = "upcoming" | "active" | "passed" | "confirmed_lh";
+
+export interface FertileWindow {
+  window_start: string;
+  window_end: string;
+  estimated_ovulation: string;
+  cycle_day_start: number;
+  cycle_day_end: number;
+  estimated_ovulation_day: number;
+  status: FertileWindowStatus;
+  days_until_start: number;
+  prompt_lh_test: boolean;
+  basis: string;
+  planning_note: string;
+  disclaimer: string;
+}
+
+export interface ComplicationAlert {
+  id: string;
+  severity: "advisory" | "urgent";
+  category: "bleeding" | "cycle" | "pain" | "infection" | "late_period" | "general";
+  title: string;
+  message: string;
+  recommended_action: string;
+  source_url: string | null;
+  source_label: string | null;
+}
+
+export interface CycleTrendPoint {
+  start_date: string;
+  length_days: number;
+  period_days: number | null;
+  normal_range: boolean;
+}
+
+export interface SymptomTrendPoint {
+  symptom: string;
+  label: string;
+  group: string;
+  days: number;
+  severe_days: number;
+}
+
 export interface InsightsResponse {
   stats: CycleStats;
   insights: Insight[];
   requirements: DataRequirement[];
   prediction: PeriodPrediction | null;
+  fertile_window: FertileWindow | null;
+  alerts: ComplicationAlert[];
+  planning_pregnancy: boolean;
+  cycle_trend: CycleTrendPoint[];
+  symptom_trend: SymptomTrendPoint[];
   generated_from: string;
+}
+
+export interface NotificationPreferences {
+  planning_pregnancy: boolean;
+  notify_period: boolean;
+  notify_ovulation: boolean;
+  notify_complications: boolean;
+  push_subscribed: boolean;
+}
+
+export interface DueNotification {
+  id: string;
+  kind: "period_upcoming" | "ovulation_window" | "complication_alert";
+  severity: "info" | "advisory" | "urgent";
+  title: string;
+  body: string;
+  action_url: string;
+  action_label: string;
+}
+
+export interface DueNotificationsResponse {
+  generated_on: string;
+  planning_pregnancy: boolean;
+  notifications: DueNotification[];
+}
+
+export interface TranslateResponse {
+  translated_text: string;
+  target_language: Language;
+  model: string | null;
+  fallback_reason: string | null;
 }
 
 export type LanguageChoice = "auto" | "en" | "hi" | "hinglish";
@@ -199,7 +278,10 @@ export interface HealthStatus {
 
 export interface AccountSession {
   mode: "local" | "session";
+  authenticated: boolean;
   account_id: string | null;
+  display_name: string | null;
+  email: string | null;
 }
 
 export interface KnowledgeSource {
@@ -293,28 +375,7 @@ export interface VisitSummary {
   note: string;
 }
 
-// ---------------------------------------------------------------- anemia screening
-export type AnemiaPhotoZone = "unlikely" | "borderline" | "likely";
-export type AnemiaOutcome = "no_clear_signs" | "consider_test" | "get_tested";
 export type AdviceLanguage = "en" | "hi" | "hinglish";
-
-export type AnemiaDemoSample = "redder" | "paler";
-
-export interface AnemiaDemoResult {
-  sample: AnemiaDemoSample;
-  photo_zone: AnemiaPhotoZone;
-  probability: number;
-  photo_factors: { feature: string; contribution: number }[];
-}
-
-export interface AnemiaScreenRecord {
-  id: string;
-  created_at: string;
-  probability: number;
-  photo_zone: AnemiaPhotoZone;
-  outcome: AnemiaOutcome;
-  tracker_factors: string[];
-}
 
 // ---------------------------------------------------------------- PCOS self-check
 export type PcosZone = "low" | "moderate" | "high";

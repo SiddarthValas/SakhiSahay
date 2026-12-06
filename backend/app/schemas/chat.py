@@ -98,7 +98,7 @@ class TriageOut(BaseModel):
 
 
 class FurtherReadingOut(BaseModel):
-    """An Indian guideline linked (not indexed) for the reader; it did not shape the answer."""
+    """An Indian guideline on the question's topic, linked for the reader when the answer does not already cite it."""
 
     id: str
     title: str
@@ -128,3 +128,29 @@ class ChatResponse(BaseModel):
     triage: TriageOut | None = None
     disclaimer: str
     further_reading: list[FurtherReadingOut] = Field(default_factory=list)
+
+
+class TranslateRequest(BaseModel):
+    text: str = Field(min_length=2, max_length=6000)
+    target_language: Language
+    allow_live_model: bool = True
+
+
+class TranslateResponse(BaseModel):
+    translated_text: str
+    target_language: Language
+    model: str | None = None
+    fallback_reason: str | None = None
+
+
+class TranslateRequest(BaseModel):
+    text: str = Field(min_length=2, max_length=6000)
+    target_language: Language
+    allow_live_model: bool = True
+
+
+class TranslateResponse(BaseModel):
+    translated_text: str
+    target_language: Language
+    model: str | None = None
+    fallback_reason: str | None = None

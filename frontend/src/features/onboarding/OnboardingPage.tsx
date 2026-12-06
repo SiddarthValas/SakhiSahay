@@ -4,6 +4,7 @@ import { addDays, format, parseISO } from "date-fns";
 import { ArrowLeft, Check, Minus, Plus } from "lucide-react";
 import { Mark } from "@/components/layout/AppShell";
 import { GhostMark } from "@/components/privacy/Ghost";
+import { useAuth } from "@/features/auth/AuthContext";
 import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { usePrivacy } from "@/lib/privacy";
@@ -17,7 +18,6 @@ const GOALS: { key: Goal; label: string }[] = [
   { key: "track", label: "Know when my period is coming" },
   { key: "ask", label: "Ask health questions privately" },
   { key: "pcos", label: "Check for signs of PCOS" },
-  { key: "anaemia", label: "Explore anaemia research" },
   { key: "doctor", label: "Talk to a doctor" },
 ];
 
@@ -65,11 +65,13 @@ function Option({ selected, onClick, children, multi = false }: { selected: bool
 /** Flo-style setup: one question per screen, every question can be skipped, nothing is required. */
 export function OnboardingPage() {
   const navigate = useNavigate();
+  const { authenticated, session } = useAuth();
   const { setAnonymous, setDiscreet, anonymous } = usePrivacy();
   const initial = useMemo(loadProfile, []);
-  const [step, setStep] = useState<Step>("start");
+  const prefilledName = initial.name ?? (authenticated && session.display_name && session.display_name !== "Friend" ? session.display_name : "");
+  const [step, setStep] = useState<Step>(() => (authenticated ? (prefilledName ? "goals" : "name") : "start"));
   const [dir, setDir] = useState(1);
-  const [name, setName] = useState(initial.name ?? "");
+  const [name, setName] = useState(prefilledName);
   const [goals, setGoals] = useState<Goal[]>(initial.goals ?? []);
   const [language, setLanguage] = useState<LanguageChoice | null>(initial.language ?? null);
   const [stage, setStage] = useState<LifeStage | "skip" | null>(initial.lifeStage === undefined ? null : initial.lifeStage ?? "skip");

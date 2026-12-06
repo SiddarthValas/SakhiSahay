@@ -13,10 +13,18 @@ from collections import Counter
 from datetime import date, timedelta
 from statistics import mean, median
 
-from app.cycles.forecast import build_prediction
+from app.cycles.forecast import build_fertile_window, build_prediction
 from app.db import models
-from app.schemas.insights import CycleStats, DataRequirement, Insight, InsightsResponse
+from app.schemas.insights import (
+    CycleStats,
+    CycleTrendPoint,
+    DataRequirement,
+    Insight,
+    InsightsResponse,
+    SymptomTrendPoint,
+)
 from app.schemas.tracker import SYMPTOM_CATALOGUE
+from app.services.alerts_service import evaluate_complication_alerts
 
 MIN_CYCLES_FOR_LENGTH = 2  # cycles, i.e. 3 logged period starts
 MIN_PERIODS_FOR_DURATION = 2
@@ -64,10 +72,53 @@ def _cycle_windows(starts: list[date]) -> list[tuple[date, date]]:
     return [(a, b) for a, b in zip(ordered, ordered[1:])]
 
 
+SYMPTOM_GROUPS = {s["key"]: s["group"] for s in SYMPTOM_CATALOGUE}
+
+
+def _build_cycle_trend(periods: list[models.PeriodRecord]) -> list[CycleTrendPoint]:
+    ordered = sorted(periods, key=lambda p: p.start_date)
+    points: list[CycleTrendPoint] = []
+    for a, b in zip(ordered, ordered[1:]):
+        length = (b.start_date - a.start_date).days
+        dur = (a.end_date - a.start_date).days + 1 if a.end_date is not None else None
+        points.append(
+            CycleTrendPoint(
+                start_date=a.start_date,
+                length_days=length,
+                period_days=dur,
+                normal_range=21 <= length <= 35,
+            )
+        )
+    return points[-8:]
+
+
+def _build_symptom_trend(symptoms: list[models.SymptomRecord], today: date) -> list[SymptomTrendPoint]:
+    since = today - timedelta(days=RECENT_WINDOW_DAYS)
+    recent = [s for s in symptoms if s.record_date >= since and s.symptom != "ovulation_test_positive"]
+    days_by_key: dict[str, set[date]] = {}
+    severe_by_key: dict[str, set[date]] = {}
+    for s in recent:
+        days_by_key.setdefault(s.symptom, set()).add(s.record_date)
+        if (s.severity or 0) >= 3:
+            severe_by_key.setdefault(s.symptom, set()).add(s.record_date)
+    ranked = sorted(days_by_key.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:8]
+    return [
+        SymptomTrendPoint(
+            symptom=key,
+            label=SYMPTOM_LABELS.get(key, key),
+            group=SYMPTOM_GROUPS.get(key, "body"),
+            days=len(days),
+            severe_days=len(severe_by_key.get(key, set())),
+        )
+        for key, days in ranked
+    ]
+
+
 def build_insights(
     periods: list[models.PeriodRecord],
     symptoms: list[models.SymptomRecord],
     today: date | None = None,
+    planning_pregnancy: bool = False,
 ) -> InsightsResponse:
     today = today or date.today()
     stats = compute_stats(periods, today)
@@ -238,9 +289,17 @@ def build_insights(
             DataRequirement(metric="symptoms", message="Log symptoms on a few days to see which ones recur for you.")
         )
 
+    prediction = build_prediction(periods, symptoms, today)
+    fertile_window = build_fertile_window(periods, symptoms, prediction, today)
+    alerts = evaluate_complication_alerts(periods, symptoms, prediction, today)
     return InsightsResponse(
         stats=stats,
         insights=insights,
         requirements=requirements,
-        prediction=build_prediction(periods, symptoms, today),
+        prediction=prediction,
+        fertile_window=fertile_window,
+        alerts=alerts,
+        planning_pregnancy=planning_pregnancy,
+        cycle_trend=_build_cycle_trend(periods),
+        symptom_trend=_build_symptom_trend(symptoms, today),
     )

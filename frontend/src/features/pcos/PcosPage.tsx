@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
+import { useAuth } from "@/features/auth/AuthContext";
 import { api, ApiError } from "@/lib/api";
 import { usePrivacy } from "@/lib/privacy";
 import { adviceLanguage } from "@/lib/profile";
@@ -83,7 +84,8 @@ function ResultCard({ r }: { r: PcosCheckResult }) {
 
 export function PcosPage() {
   const qc = useQueryClient();
-  const anon = usePrivacy().anonymous;
+  const { authenticated } = useAuth();
+  const anon = usePrivacy().anonymous || !authenticated;
   const prefill = useQuery({ queryKey: ["pcos-prefill"], queryFn: api.pcosPrefill, enabled: !anon });
   const history = useQuery({ queryKey: ["pcos-history"], queryFn: api.pcosHistory, enabled: !anon });
   const [age, setAge] = useState("");

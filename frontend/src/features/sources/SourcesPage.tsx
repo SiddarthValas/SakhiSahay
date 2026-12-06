@@ -49,7 +49,7 @@ export function SourcesPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="plum">{s.doc_type.replace("_", " ")}</Badge>
                   <Badge tone="neutral">{s.topic.replace("_", " ")}</Badge>
-                  <Badge tone={s.status === "indexed" ? "sage" : "danger"}>{s.status === "indexed" ? `${s.chunk_count} passages` : s.status}</Badge>
+                  <Badge tone={s.status === "indexed" ? "sage" : s.status === "not_on_this_server" ? "neutral" : "danger"}>{s.status === "indexed" ? `${s.chunk_count} passages` : s.status === "not_on_this_server" ? "not on this server" : s.status}</Badge>
                 </div>
                 <p className="mt-2 font-sans text-sm font-semibold text-ink-900">{s.title}</p>
                 <p className="mt-1 text-xs text-ink-500">
@@ -67,16 +67,16 @@ export function SourcesPage() {
 
       {!!reading.data?.length && (
         <section className="mb-8">
-          <h2 className="mb-1 text-xl font-semibold text-ink-900">Indian guidelines: linked, not indexed</h2>
+          <h2 className="mb-1 text-xl font-semibold text-ink-900">Indian guidelines, used with permission</h2>
           <p className="mb-3 max-w-[72ch] text-sm text-ink-500">
-            Their terms do not allow storing the text in an app, so the assistant never answers from them. It links to them
-            beside answers on their topic so you can read the original.
+            ICMR-NIN and FOGSI allowed their use in this project. The assistant answers from them and cites them, and links
+            the original beside answers on their topic. Their text is kept on the demo server only, never published.
           </p>
           <ul className="grid gap-3 md:grid-cols-2">
             {reading.data.map((r) => (
               <li key={r.id} className="card p-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="amber">linked only</Badge>
+                  <Badge tone="sage">with permission</Badge>
                   <Badge tone="neutral">{r.topic}</Badge>
                 </div>
                 <p className="mt-2 font-sans text-sm font-semibold text-ink-900">{r.title}</p>

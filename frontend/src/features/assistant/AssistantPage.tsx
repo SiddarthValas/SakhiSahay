@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useAuth } from "@/features/auth/AuthContext";
 import { usePrivacy } from "@/lib/privacy";
 import { loadProfile } from "@/lib/profile";
 import { useQuery } from "@tanstack/react-query";
@@ -65,7 +66,8 @@ export function AssistantPage() {
   const [includeTracker, setIncludeTracker] = useState(false);
   const [allowLiveModel, setAllowLiveModel] = useState(!periodChange);
   const [anonChoice, setAnonymous] = useState(periodChange);
-  const appAnonymous = usePrivacy().anonymous;
+  const { authenticated } = useAuth();
+  const appAnonymous = usePrivacy().anonymous || !authenticated;
   const anonymous = anonChoice || appAnonymous;
   const [lifeStage, setLifeStage] = useState<LifeStage | null>(() => (anonymous ? null : loadProfile().lifeStage ?? null));
   const [input, setInput] = useState("");

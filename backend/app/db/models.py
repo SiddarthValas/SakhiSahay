@@ -18,15 +18,19 @@ def _now() -> datetime:
 
 
 class User(Base):
-    """A provisioned account or the seeded local demo user."""
+    """An individual user account (or a preserved legacy account)."""
 
     __tablename__ = "users"
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    email: Mapped[str | None] = mapped_column(String(254), unique=True, index=True, nullable=True)
+    password_hash: Mapped[str | None] = mapped_column(String(256), nullable=True)
     display_name: Mapped[str] = mapped_column(String(80), default="Friend")
     preferred_language: Mapped[str] = mapped_column(String(12), default="en")
     # Consent flag for the (future) personalised-assistant feature. Defaults to off.
     consent_personalisation: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Opt-in flag for pregnancy planning: enables dynamic ovulation / fertile-window prompts & reminders.
+    planning_pregnancy: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
@@ -40,6 +44,9 @@ class User(Base):
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
     pcos_checks: Mapped[list["PcosCheck"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
+    )
+    push_subscriptions: Mapped[list["PushSubscription"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
 
@@ -56,8 +63,19 @@ class AccountSession(Base):
 
     digest: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    access_key_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    access_key_digest: Mapped[str | None] = mapped_column(String(64), nullable=True)
     expires_at: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
+
+
+class PasswordResetToken(Base):
+    """Single-use, 15-minute password reset token (stored as SHA-256 digest only)."""
+
+    __tablename__ = "password_reset_tokens"
+
+    digest: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    expires_at: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class PeriodRecord(Base):
@@ -152,3 +170,23 @@ class KnowledgeSource(Base):
     status: Mapped[str] = mapped_column(String(20), default="pending")  # indexed | failed | pending
     status_detail: Mapped[str | None] = mapped_column(Text, nullable=True)
     ingested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class PushSubscription(Base):
+    """Web Push subscription and notification preferences for a user."""
+
+    __tablename__ = "push_subscriptions"
+    __table_args__ = (Index("ix_push_user", "user_id"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    endpoint: Mapped[str] = mapped_column(Text, nullable=False)
+    p256dh: Mapped[str] = mapped_column(String(256), nullable=False)
+    auth: Mapped[str] = mapped_column(String(128), nullable=False)
+    notify_period: Mapped[bool] = mapped_column(Boolean, default=True)
+    notify_ovulation: Mapped[bool] = mapped_column(Boolean, default=True)
+    notify_complications: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+    user: Mapped[User] = relationship(back_populates="push_subscriptions")

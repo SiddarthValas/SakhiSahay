@@ -3,7 +3,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import delete, select
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, OptionalCurrentUser
 from app.db import models
 from app.pcos.screen import ULTRASOUND_NOT_USED, Derived, NotScorable, advice, derive_from_tracker, score
 from app.schemas.pcos import PcosCheckOut, PcosCheckRequest, PcosCheckResponse, TrackerPrefill
@@ -24,14 +24,16 @@ def prefill(db: DbSession, user: CurrentUser) -> TrackerPrefill:
 
 
 @router.post("/check", response_model=PcosCheckResponse)
-def check(req: PcosCheckRequest, db: DbSession, user: CurrentUser) -> PcosCheckResponse:
-    derived = derive_from_tracker(tracker_service.list_periods(db, user.id)) if req.use_tracker else Derived()
+def check(req: PcosCheckRequest, db: DbSession, user: OptionalCurrentUser) -> PcosCheckResponse:
+    if user is None and (req.save_result or req.use_tracker):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please log in to use your tracker or save check results.")
+    derived = derive_from_tracker(tracker_service.list_periods(db, user.id)) if (req.use_tracker and user is not None) else Derived()
     try:
         r = score(req.model_dump(), derived)
     except NotScorable as e:
         raise HTTPException(422, {"code": str(e), "message": NOT_SCORABLE[str(e)]}) from e
     saved_id = None
-    if req.save_result:
+    if req.save_result and user is not None:
         rec = models.PcosCheck(user_id=user.id, probability=r.probability, zone=r.zone)
         db.add(rec)
         db.commit()

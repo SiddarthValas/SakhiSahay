@@ -48,5 +48,5 @@ class FurtherReading(BaseModel):
 
 @router.get("/further-reading", response_model=list[FurtherReading])
 def further_reading():
-    """Indian guidelines that are linked, not indexed (their terms do not allow storing the text)."""
+    """Indian guidelines used with permission and linked beside answers on their topic."""
     return all_readings()

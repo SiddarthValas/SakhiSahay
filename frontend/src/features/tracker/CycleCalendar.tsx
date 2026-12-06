@@ -2,19 +2,23 @@ import { useMemo, useState } from "react";
 import { addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameDay, isSameMonth, isToday, isWithinInterval, parseISO, startOfMonth, startOfWeek, subMonths } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { PeriodRecord, SymptomRecord } from "@/lib/types";
+import type { FertileWindow, PeriodRecord, SymptomRecord } from "@/lib/types";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 export function CycleCalendar({
   periods,
   symptoms,
+  fertileWindow,
+  planningPregnancy = false,
   selected,
   onSelect,
   compact = false,
 }: {
   periods: PeriodRecord[];
   symptoms: SymptomRecord[];
+  fertileWindow?: FertileWindow | null;
+  planningPregnancy?: boolean;
   selected?: string | null;
   onSelect?: (iso: string) => void;
   compact?: boolean;
@@ -31,13 +35,28 @@ export function CycleCalendar({
     () => periods.map((p) => ({ start: parseISO(p.start_date), end: p.end_date ? parseISO(p.end_date) : parseISO(p.start_date), open: !p.end_date, startIso: p.start_date })),
     [periods],
   );
+  const fertileRange = useMemo(
+    () =>
+      planningPregnancy && fertileWindow
+        ? {
+            start: parseISO(fertileWindow.window_start),
+            end: parseISO(fertileWindow.window_end),
+            ovulation: parseISO(fertileWindow.estimated_ovulation),
+          }
+        : null,
+    [planningPregnancy, fertileWindow],
+  );
 
   function dayState(day: Date) {
     const inPeriod = intervals.find((i) => isWithinInterval(day, { start: i.start, end: i.end }));
+    const inFertile = fertileRange ? isWithinInterval(day, { start: fertileRange.start, end: fertileRange.end }) : false;
+    const isOvulation = fertileRange ? isSameDay(day, fertileRange.ovulation) : false;
     return {
       period: !!inPeriod,
       periodStart: !!inPeriod && isSameDay(day, inPeriod.start),
       ongoing: !!inPeriod?.open,
+      fertile: !inPeriod && inFertile,
+      ovulation: !inPeriod && isOvulation,
       symptom: symptomDays.has(format(day, "yyyy-MM-dd")),
     };
   }
@@ -70,7 +89,14 @@ export function CycleCalendar({
           const outside = !isSameMonth(day, month);
           const isSelected = selected === iso;
           const future = day > new Date();
-          const label = [format(day, "d MMMM yyyy"), s.periodStart ? "period start" : s.period ? "period day" : "", s.symptom ? "symptoms logged" : ""].filter(Boolean).join(", ");
+          const label = [
+            format(day, "d MMMM yyyy"),
+            s.periodStart ? "period start" : s.period ? "period day" : "",
+            s.ovulation ? "estimated ovulation day" : s.fertile ? "estimated fertile window" : "",
+            s.symptom ? "symptoms logged" : "",
+          ]
+            .filter(Boolean)
+            .join(", ");
           return (
             <button
               key={iso}
@@ -83,14 +109,16 @@ export function CycleCalendar({
                 "relative mx-auto flex flex-col items-center justify-center rounded-xl text-sm transition-colors",
                 compact ? "size-8" : "size-10 sm:size-11",
                 outside && "text-ink-300",
-                !outside && !s.period && "text-ink-700",
+                !outside && !s.period && !s.fertile && "text-ink-700",
                 s.period && !outside && "bg-plum-700 text-white",
                 s.period && outside && "bg-plum-200 text-white",
+                s.fertile && !outside && "bg-sage-100 text-sage-900",
+                s.ovulation && !outside && "ring-2 ring-sage-600 font-semibold",
                 s.ongoing && "ring-2 ring-rose-300 ring-offset-1",
                 isSelected && !s.period && "bg-lavender-200 text-lavender-700",
                 isToday(day) && !s.period && "font-bold text-plum-800",
                 onSelect && !future && "hover:bg-plum-100",
-                future && "cursor-default opacity-50",
+                future && !s.fertile && "cursor-default opacity-50",
               )}
             >
               <span>{format(day, "d")}</span>
@@ -103,6 +131,9 @@ export function CycleCalendar({
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.7rem] text-ink-500">
         <li className="flex items-center gap-1.5"><span className="size-3 rounded-md bg-plum-700" aria-hidden /> Recorded period day</li>
         <li className="flex items-center gap-1.5"><span className="size-3 rounded-md ring-2 ring-rose-300" aria-hidden /> Ongoing (no end date yet)</li>
+        {planningPregnancy && fertileWindow && (
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-md bg-sage-100 ring-1 ring-sage-600" aria-hidden /> Estimated fertile / ovulation window</li>
+        )}
         <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-rose-500" aria-hidden /> Symptom logged</li>
         <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-sage-500" aria-hidden /> Today</li>
       </ul>

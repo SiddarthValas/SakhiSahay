@@ -1,4 +1,4 @@
-"""ICMR-NIN and FOGSI are linked, never indexed, and only beside routine answers on their topic."""
+"""ICMR-NIN and FOGSI: indexed locally with permission, never committed, and linked beside routine answers."""
 from __future__ import annotations
 
 import yaml
@@ -26,11 +26,22 @@ def test_never_beside_urgent_replies():
     assert ids("pcos and fainting", mode="llm", level="SAME_DAY") == []
 
 
-def test_not_in_the_index_manifest():
+def test_in_the_manifest_as_local_only():
     manifest = yaml.safe_load((get_settings().knowledge_dir / "sources.yaml").read_text(encoding="utf-8"))
-    indexed = {s["id"] for s in manifest["sources"]}
-    assert not indexed & {r.id for r in READINGS}
-    assert all(r["terms"].startswith("Linked, not indexed") for r in all_readings())
+    local = {s["id"] for s in manifest["sources"] if s.get("local_only")}
+    assert local == {r.id for r in READINGS}
+    assert all("permission" in r["terms"] for r in all_readings())
+
+
+def test_licensed_text_is_git_ignored():
+    import subprocess
+    from app.config import BACKEND_DIR
+
+    for r in READINGS:
+        path = BACKEND_DIR / "data" / "knowledge" / "local" / f"{r.id}.txt"
+        res = subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=BACKEND_DIR, capture_output=True)
+        assert res.returncode == 0, f"{path} must be git-ignored"
+        assert not (BACKEND_DIR / "data" / "knowledge" / "cache" / f"{r.id}.txt").exists()
 
 
 def test_chat_response_field_and_route(client):

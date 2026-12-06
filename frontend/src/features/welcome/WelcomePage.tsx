@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { CalendarHeart, ClipboardCheck, Languages, LockKeyhole, Stethoscope } from "lucide-react";
+import { CalendarHeart, ClipboardCheck, Languages, LockKeyhole, Pill, Stethoscope } from "lucide-react";
 import { Mark } from "@/components/layout/AppShell";
 import { GhostMark } from "@/components/privacy/Ghost";
+import { useAuth } from "@/features/auth/AuthContext";
 import { usePrivacy } from "@/lib/privacy";
 import { markOnboarded } from "@/lib/profile";
-import { VISIT_NOTE_CHAT } from "../assistant/visitNote";
 
 export const WELCOMED_KEY = "ss.welcomed";
 
@@ -26,8 +26,13 @@ const FEATURES = [
   },
   {
     icon: ClipboardCheck,
-    title: "Check, without guessing",
-    text: "Try the exploratory PCOS questionnaire or see how the anaemia research model scores sample inputs.",
+    title: "Check PCOS signs, without guessing",
+    text: "Answer 11 plain questions at home (with optional ultrasound follicle counts) to see whether it is worth booking a gynaecologist.",
+  },
+  {
+    icon: Pill,
+    title: "Check prescribed generics & Re 1 pads",
+    text: "Look up prescribed medicines on the Government of India Jan Aushadhi list and find the nearest Kendra.",
   },
   {
     icon: Stethoscope,
@@ -48,9 +53,10 @@ export function WelcomePage() {
   const [origin, setOrigin] = useState("8% 50%");
 
   const navigate = useNavigate();
+  const { authenticated } = useAuth();
   const { setAnonymous } = usePrivacy();
-  const enter = (anon = false) => {
-    if (anon) setAnonymous(true);
+  const enterAnonymously = () => {
+    setAnonymous(true);
     markOnboarded();
     navigate("/", { replace: true });
   };
@@ -63,12 +69,10 @@ export function WelcomePage() {
     };
   }, []);
 
-  // zoom into the middle of the S
   useLayoutEffect(() => {
     const place = () => {
       const w = word.current, l = letter.current;
       if (!w || !l) return;
-      // offset* ignore the current transform, so this works mid-zoom too
       const ox = l.offsetLeft - w.clientLeft + l.offsetWidth * 0.5;
       const oy = l.offsetTop - w.clientTop + l.offsetHeight * 0.52;
       setOrigin(`${ox}px ${oy}px`);
@@ -109,21 +113,31 @@ export function WelcomePage() {
   return (
     <div className="bg-[#1a0a16] text-white">
       <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-10">
-        <span className="hidden items-center gap-2.5 rounded-full bg-[#1a0a16]/70 py-1.5 pl-2 pr-4 ring-1 ring-white/10 backdrop-blur-md sm:flex" style={{ opacity: after }}>
+        <span className="flex items-center gap-2.5 rounded-full bg-[#1a0a16]/75 py-1.5 pl-2 pr-4 ring-1 ring-white/10 backdrop-blur-md">
           <Mark className="size-7 text-white" />
           <span className="font-display text-lg font-semibold">SakhiSahay</span>
         </span>
         <div className="ml-auto flex flex-wrap justify-end gap-2">
-          <Link to={VISIT_NOTE_CHAT} className="rounded-full bg-[#3a1632] px-3 py-2 text-sm font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-[#582348]">
-            Something changed with my period
-          </Link>
-          <button type="button" onClick={() => enter()} className="rounded-full bg-[#1a0a16]/70 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-[#3a1632]">
-            Skip to the app
-          </button>
+          {authenticated ? (
+            <Link to="/" className="rounded-full bg-[#d4317a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b8246a]">
+              Open app
+            </Link>
+          ) : (
+            <>
+              <Link to="/login" className="rounded-full bg-[#1a0a16]/75 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-[#3a1632]">
+                Log in
+              </Link>
+              <Link to="/signup" className="rounded-full bg-[#d4317a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b8246a]">
+                Sign up
+              </Link>
+              <button type="button" onClick={enterAnonymously} className="rounded-full bg-[#3a1632]/90 px-3.5 py-2 text-sm font-medium text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-[#582348]">
+                Continue anonymously
+              </button>
+            </>
+          )}
         </div>
       </header>
 
-      {/* scroll track: the sticky stage stays put while the name zooms out */}
       <div ref={track} className="relative h-[320vh] motion-reduce:h-screen">
         <div className="grain sticky top-0 flex h-screen items-center justify-center overflow-hidden">
           <div className="pointer-events-none absolute left-1/2 top-1/2 size-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4317a] opacity-[0.16] blur-[120px]" style={{ opacity: 0.06 + after * 0.14 }} aria-hidden />
@@ -141,12 +155,23 @@ export function WelcomePage() {
               A health companion for Indian women. Track your cycle, ask in your own language, and know when to see a doctor.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3" style={{ opacity: after, pointerEvents: after > 0.5 ? "auto" : "none" }}>
-              <Link to="/onboarding" className="inline-flex h-12 items-center rounded-full bg-[#d4317a] px-6 text-base font-semibold text-white shadow-[0_14px_40px_-14px_rgba(212,49,122,0.95)] transition-colors hover:bg-[#b8246a]">
-                Get started
-              </Link>
-              <button type="button" onClick={() => enter(true)} className="inline-flex h-12 items-center gap-2 rounded-full pl-3 pr-6 text-base font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/10">
-                <GhostMark className="size-8 text-white" /> Use anonymously
-              </button>
+              {authenticated ? (
+                <Link to="/" className="inline-flex h-12 items-center rounded-full bg-[#d4317a] px-6 text-base font-semibold text-white shadow-[0_14px_40px_-14px_rgba(212,49,122,0.95)] transition-colors hover:bg-[#b8246a]">
+                  Open my dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link to="/signup" className="inline-flex h-12 items-center rounded-full bg-[#d4317a] px-6 text-base font-semibold text-white shadow-[0_14px_40px_-14px_rgba(212,49,122,0.95)] transition-colors hover:bg-[#b8246a]">
+                    Sign up
+                  </Link>
+                  <Link to="/login" className="inline-flex h-12 items-center rounded-full bg-white/10 px-6 text-base font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/15">
+                    Log in
+                  </Link>
+                  <button type="button" onClick={enterAnonymously} className="inline-flex h-12 items-center gap-2 rounded-full pl-3 pr-6 text-base font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/10">
+                    <GhostMark className="size-8 text-white" /> Continue anonymously
+                  </button>
+                </>
+              )}
             </div>
           </div>
           <p className="absolute bottom-8 left-1/2 -translate-x-1/2 text-sm text-white/70 motion-reduce:hidden" style={{ opacity: 1 - clamp(p * 8) }}>
@@ -200,9 +225,16 @@ export function WelcomePage() {
       <footer className="bg-[#1a0a16] px-5 py-20 text-center sm:px-10">
         <Mark className="mx-auto size-14 text-white" />
         <p className="mx-auto mt-6 max-w-[30ch] font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Your cycle, your questions, your pace.</p>
-        <Link to="/onboarding" className="mt-9 inline-flex h-12 items-center rounded-full bg-[#d4317a] px-7 text-base font-semibold text-white transition-colors hover:bg-[#b8246a]">
-          Get started
-        </Link>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link to={authenticated ? "/" : "/signup"} className="inline-flex h-12 items-center rounded-full bg-[#d4317a] px-7 text-base font-semibold text-white transition-colors hover:bg-[#b8246a]">
+            {authenticated ? "Open app" : "Sign up"}
+          </Link>
+          {!authenticated && (
+            <button type="button" onClick={enterAnonymously} className="inline-flex h-12 items-center rounded-full px-6 text-base font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/10">
+              Continue anonymously
+            </button>
+          )}
+        </div>
         <p className="mx-auto mt-14 max-w-[64ch] text-sm leading-relaxed text-white/60">
           SakhiSahay gives health information and screening, not a diagnosis. In an emergency call 108 (ambulance) or 112. Women's helpline: 181.
         </p>

@@ -82,6 +82,7 @@ def _hybrid_rank(
     min_score: float,
     rrf_k: int,
     language: str = "en",
+    query_expansion: str | None = None,
 ) -> list[ScoredChunk]:
     from app.rag.lexical import get_lexical_index
 
@@ -90,7 +91,13 @@ def _hybrid_rank(
     if language != "en" and get_settings().retrieval_glossary_enabled:
         from app.rag.glossary import english_bridge
 
-        keyword_query = f"{question} {english_bridge(question)}"
+        bridge = english_bridge(question)
+        parts = [question]
+        if bridge:
+            parts.append(bridge)
+        if query_expansion:
+            parts.append(query_expansion)
+        keyword_query = " ".join(parts)
     lexical = index.search(keyword_query, top_k=candidates)
 
     by_id: dict[str, ScoredChunk] = {c.payload.chunk_id: c for c in dense}
@@ -127,6 +134,7 @@ def retrieve(
     language: str = "en",
     mode: str | None = None,
     reranker_model: str | None = None,
+    query_expansion: str | None = None,
 ) -> RetrievalResult:
     """mode / reranker_model override the settings (used by the evaluation to compare configurations)."""
     settings = get_settings()
@@ -148,7 +156,7 @@ def retrieve(
         return RetrievalResult(chunks=[], weak=weak, best_score=best, min_score=min_score, method=mode)
 
     if mode == "hybrid":
-        ranked = _hybrid_rank(question, vector, dense, candidates, min_score, settings.rrf_k, language)
+        ranked = _hybrid_rank(question, vector, dense, candidates, min_score, settings.rrf_k, language, query_expansion)
         method = "hybrid"
         if reranker_model:
             ranked = _rerank(question, ranked, reranker_model, settings.rerank_candidates)

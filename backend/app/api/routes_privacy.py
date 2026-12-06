@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api/privacy", tags=["privacy"])
 NEVER_STORED = [
     "Assistant questions and answers in SakhiSahay (live requests go to the configured model provider)",
     "Earlier chat messages sent for conversation safety",
-    "Eyelid photos (the research demo uses built-in samples)",
+    "User photos or uploaded images (never stored)",
     "Your PCOS self-check answers (only the result band, if you choose to save it)",
     "Visit summaries (made when you ask, never kept)",
 ]
@@ -84,5 +84,7 @@ def erase_all(db: DbSession, user: CurrentUser) -> dict[str, int]:
     counts = {}
     for key, (model, _) in STORED.items():
         counts[key] = db.execute(delete(model).where(model.user_id == user.id)).rowcount or 0
+    db.execute(delete(models.PushSubscription).where(models.PushSubscription.user_id == user.id))
+    user.planning_pregnancy = False
     db.commit()
     return counts

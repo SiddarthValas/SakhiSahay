@@ -14,4 +14,4 @@ router = APIRouter(prefix="/api/insights", tags=["insights"])
 def get_insights(db: DbSession, user: CurrentUser) -> InsightsResponse:
     periods = tracker_service.list_periods(db, user.id)
     symptoms = tracker_service.list_symptoms(db, user.id)
-    return build_insights(periods, symptoms)
+    return build_insights(periods, symptoms, planning_pregnancy=bool(user.planning_pregnancy))

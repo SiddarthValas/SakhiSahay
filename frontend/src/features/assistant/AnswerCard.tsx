@@ -1,11 +1,18 @@
 import { useMemo, useState } from "react";
 import { ListenButton } from "@/components/voice/ListenButton";
 import ReactMarkdown from "react-markdown";
-import { ChevronDown, ExternalLink, Sparkles, SearchX, ScrollText, ShieldCheck, Siren } from "lucide-react";
+import { ChevronDown, ExternalLink, Languages, Sparkles, SearchX, ScrollText, ShieldCheck, Siren } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Notice } from "@/components/ui/Notice";
+import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import type { ChatResponse, SourceRef, TriageInfo } from "@/lib/types";
+import type { ChatResponse, Language, SourceRef, TriageInfo } from "@/lib/types";
+
+const SWITCH_LANGS: { value: Language; label: string }[] = [
+  { value: "en", label: "English" },
+  { value: "hinglish", label: "Hinglish" },
+  { value: "hi", label: "हिंदी" },
+];
 
 const PUBLISHER_TONE: Record<string, "plum" | "lavender" | "sage" | "rose" | "neutral"> = {
   "World Health Organization": "plum",
@@ -166,17 +173,49 @@ function SourceItem({ source, highlighted }: { source: SourceRef; highlighted: b
 }
 
 export function AnswerCard({ response, lang, speakId }: { response: ChatResponse; lang: string; speakId?: string }) {
+  const [activeLang, setActiveLang] = useState<Language>(response.language_used);
+  const [translations, setTranslations] = useState<Partial<Record<Language, string>>>(() => ({
+    [response.language_used]: response.answer,
+  }));
+  const [translating, setTranslating] = useState(false);
+  const [translateNote, setTranslateNote] = useState<string | null>(null);
+
+  const displayedAnswer = translations[activeLang] ?? response.answer;
+
+  async function switchLanguage(target: Language) {
+    if (target === activeLang || translating) return;
+    setTranslateNote(null);
+    if (translations[target]) {
+      setActiveLang(target);
+      return;
+    }
+    setTranslating(true);
+    try {
+      const res = await api.translateAnswer(response.answer, target, true);
+      if (res.fallback_reason) {
+        setTranslateNote(res.fallback_reason);
+      } else {
+        setTranslations((prev) => ({ ...prev, [target]: res.translated_text }));
+        setActiveLang(target);
+      }
+    } catch {
+      setTranslateNote("Could not switch language right now.");
+    } finally {
+      setTranslating(false);
+    }
+  }
+
   const listen = speakId ? (
     <ListenButton
       id={speakId}
-      text={response.mode === "triage_template" ? `${response.triage?.title ?? ""}. ${response.answer}` : response.answer}
-      language={response.language_used}
+      text={response.mode === "triage_template" ? `${response.triage?.title ?? ""}. ${displayedAnswer}` : displayedAnswer}
+      language={activeLang}
     />
   ) : null;
   const [highlight, setHighlight] = useState<number | null>(null);
   const [showSources, setShowSources] = useState(response.mode !== "llm");
 
-  const markdown = useMemo(() => response.answer.replace(/\[S(\d{1,2})\]/g, (_m, n) => `[${n}](#cite-${n})`), [response.answer]);
+  const markdown = useMemo(() => displayedAnswer.replace(/\[S(\d{1,2})\]/g, (_m, n) => `[${n}](#cite-${n})`), [displayedAnswer]);
   const urgent = response.safety.notices.filter((n) => n.level === "urgent");
   const advisory = response.safety.notices.filter((n) => n.level === "advisory");
 
@@ -256,10 +295,32 @@ export function AnswerCard({ response, lang, speakId }: { response: ChatResponse
               Used your tracker summary
             </Badge>
           )}
+          {(response.mode === "llm" || response.mode === "curated_guidance") && (
+            <div className="inline-flex items-center gap-1 rounded-full border border-ivory-300 bg-white px-2 py-0.5 text-[0.7rem]" role="group" aria-label="Switch answer language">
+              <Languages className="size-3 text-plum-600" aria-hidden />
+              {SWITCH_LANGS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  disabled={translating}
+                  onClick={() => switchLanguage(opt.value)}
+                  aria-pressed={activeLang === opt.value}
+                  className={cn(
+                    "rounded-full px-2 py-0.5 font-medium transition-colors",
+                    activeLang === opt.value ? "bg-plum-700 text-white" : "text-ink-600 hover:bg-plum-50",
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
           <span className="ml-auto flex items-center gap-3 text-xs text-ink-400">{listen}{(response.latency_ms / 1000).toFixed(1)} s</span>
         </div>
 
-        <div className="px-5 py-4" lang={lang}>
+        <div className="px-5 py-4" lang={activeLang === "hi" ? "hi" : lang}>
+          {translating && <p className="mb-2 text-xs text-plum-700">Switching language…</p>}
+          {translateNote && <p className="mb-2 text-xs text-amber-700">{translateNote}</p>}
           <div className="prose-answer">
             <ReactMarkdown
               components={{

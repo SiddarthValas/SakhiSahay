@@ -222,6 +222,7 @@ export const DISCREET_LABELS: Record<string, string> = {
   Assistant: "Ask",
   Tracker: "Calendar",
   Checks: "Checks",
+  Medicines: "Items",
   "Doctor Connect": "Help",
   Sources: "Library",
 };

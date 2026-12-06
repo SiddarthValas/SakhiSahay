@@ -37,12 +37,24 @@ Requires further investigation before the final submission:
 - ACOG patient FAQs (Painful Periods, Heavy Menstrual Bleeding, PCOS, Endometriosis, The Menopause Years) are
   excellent but copyrighted; include only if ACOG permission or a quoting policy is established. Currently **not
   ingested**.
-- ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification* (Dec 2026):
-  **linked, not indexed.** NIN's copyright page says no part may be "stored or reproduced in any electronic format
-  for creating a product without the prior written permission"; the FOGSI booklet says unauthorised reproduction
-  or distribution is illegal (it is also sponsored by a drug company). The app stores none of their text and links
-  to them beside routine answers on their topic (`app/knowledge/further_reading.py`, Sources page). Permission
-  requests to NIN and FOGSI are the route to indexing them.
+- ICMR-NIN *Dietary Guidelines for Indians* (2024) and FOGSI Focus *PCOS and Lifestyle Modification*:
+  **indexed with permission (December 2026).** Both bodies allowed their use in this major project, including the
+  public demo, provided it is not sold. Keep the permission emails with the project records. Their terms otherwise
+  forbid electronic storage (NIN) and reproduction or distribution (FOGSI), so the permission covers use in the app,
+  not republishing:
+  - The text is curated from the PDFs by `app/knowledge/curate_local.py` into `backend/data/knowledge/local/`, which
+    is git-ignored, and indexed only on the machine that runs the backend (`local_only: true` in `sources.yaml`).
+    The public repository holds the selection rules, not the text. A server without the text skips them and shows
+    "not on this server" on the Sources page.
+  - Kept: ICMR-NIN's diet and nutrition scenario and guidelines 1, 2, 3, 5, 9 and 10 (balanced diet, pregnancy and
+    lactation, breastfeeding, adolescents, weight, physical activity); FOGSI's lifestyle sections and lifestyle
+    practice points. Left out: doses and supplements (the app gives no dosing), statistics, tables, diet charts,
+    annexures, and NIN guidelines on topics outside women's health.
+  - Answers cite them like any other source; `app/knowledge/further_reading.py` also links the original beside
+    routine answers on their topic when the answer does not already cite it.
+  - Retrieval on the frozen held-out set with them added: hybrid 44/44 (was 43/44; the gain is a side effect of BM25
+    statistics), dense 38/44 (unchanged), out-of-scope gating unchanged
+    ([report](evaluation/retrieval-heldout-v1-with-indian-guidelines-comparison.md)).
 - ICMR Standard Treatment Workflow "Heavy Menstrual Bleeding" is clinician-facing with drug dosing; **excluded** from
   the patient-facing assistant on purpose. Could support a future clinician-mode behind role-based access.
 - WHO guidelines (e.g. "WHO recommendations on maternal health, 2nd ed., 2025", 198 pages) are policy/programme
